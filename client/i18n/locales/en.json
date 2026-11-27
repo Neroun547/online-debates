@@ -398,10 +398,47 @@
 		"female": "Female"
 	},
 	"chatRules": {
-		"title": "Chat rules",
+		"title": "Community Rules 💬",
+		"introduction": "Our site is a place to meet people, have conversations, and share ideas. Follow these simple rules to help everyone feel welcome.",
 		"rules": {
-			"first": "Do not insult the person you are speaking with."
-		}
+			"respectOthers": {
+				"title": "Respect others.",
+				"description": "Insults, humiliation, harassment, and discrimination are not acceptable. Criticize ideas, not people."
+			},
+			"respectBoundaries": {
+				"title": "Respect personal boundaries.",
+				"description": "Don’t pressure anyone to talk, send unwanted sexual messages, or bypass blocks. “No” means “no.”"
+			},
+			"protectPrivacy": {
+				"title": "Protect privacy.",
+				"description": "Don’t share someone else’s phone number, address, photos, or private conversations without permission. Be careful when sharing your own personal information."
+			},
+			"beHonest": {
+				"title": "Be honest.",
+				"description": "Don’t impersonate other people or site staff. Nicknames are welcome; scams are not."
+			},
+			"noSpam": {
+				"title": "Don’t spam.",
+				"description": "Mass messaging, unsolicited advertising, repetitive posts, and suspicious links are prohibited."
+			},
+			"noHarmfulContent": {
+				"title": "Don’t post harmful content.",
+				"description": "Threats, incitement to violence, sexual exploitation, and content encouraging harm to yourself or others are prohibited."
+			},
+			"followTopic": {
+				"title": "Follow the topic and format.",
+				"description": "Read the room or chat description. Don’t deliberately disrupt discussions or provoke others."
+			},
+			"reportViolations": {
+				"title": "Report violations.",
+				"description": "Use the report button and block the user if needed. Don’t respond to harassment with harassment."
+			}
+		},
+		"moderation": {
+			"title": "Moderation:",
+			"description": "Depending on the severity and frequency of a violation, moderators may remove content, issue a warning, restrict access, or ban an account. Serious violations may result in a ban without warning. If you believe a decision was mistaken, contact the site administrators to request a review."
+		},
+		"mainRule": "The main rule: communicate in a way that makes others want to join the conversation."
 	},
 	"privacyPolicy": {
 		"title": "Privacy policy"

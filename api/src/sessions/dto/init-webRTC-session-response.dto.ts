@@ -1,9 +1,4 @@
-import {
-    DtlsParameters,
-    IceCandidate,
-    IceParameters,
-    RtpCapabilities,
-} from "mediasoup/types";
+import { DtlsParameters, IceCandidate, IceParameters, RtpCapabilities } from "mediasoup/types";
 
 export interface InitWebRTCSessionResponseInterface {
     transportId: string;

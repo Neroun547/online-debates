@@ -1,8 +1,4 @@
-import {
-    createParamDecorator,
-    ExecutionContext,
-    UnauthorizedException,
-} from "@nestjs/common";
+import { createParamDecorator, ExecutionContext, UnauthorizedException } from "@nestjs/common";
 import { UserDomainInterface } from "src/db/user/interfaces/user.interfaces";
 
 export const User = createParamDecorator<UserDomainInterface>(
@@ -18,8 +14,7 @@ export const User = createParamDecorator<UserDomainInterface>(
             email: request.user.email,
             status: request.user.status,
             timezone: request.user.timezone,
-            isAvailableForPermanentSessions:
-                request.user.isAvailableForPermanentSessions,
+            isAvailableForPermanentSessions: request.user.isAvailableForPermanentSessions,
             language: request.user.language,
             avatarFilename: request.user.avatarFilename,
             age: request.user.age,

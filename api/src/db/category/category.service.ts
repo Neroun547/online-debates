@@ -1,19 +1,14 @@
 import { Injectable } from "@nestjs/common";
 import { Repository } from "typeorm";
 import { Category } from "./category.entity";
-import {
-    CategoryDomainInterface,
-    CategoryInterface,
-} from "./interfaces/category.interfaces";
+import { CategoryDomainInterface, CategoryInterface } from "./interfaces/category.interfaces";
 import { CategoryMapper } from "./category.mapper";
 import { InjectRepository } from "@nestjs/typeorm";
 import { Slots } from "../slots/slots.entity";
 
 @Injectable()
 export class CategoryServiceDb {
-    constructor(
-        @InjectRepository(Category) private repository: Repository<Category>,
-    ) {}
+    constructor(@InjectRepository(Category) private repository: Repository<Category>) {}
 
     async getCategoriesWithTheLargestNumberOfUsers(
         limit: number,
@@ -52,9 +47,7 @@ export class CategoryServiceDb {
 
         await this.repository.save(model);
     }
-    async saveAndReturn(
-        data: CategoryInterface,
-    ): Promise<CategoryDomainInterface> {
+    async saveAndReturn(data: CategoryInterface): Promise<CategoryDomainInterface> {
         const model = CategoryMapper.toSave(data);
 
         return CategoryMapper.toDomain(await this.repository.save(model));

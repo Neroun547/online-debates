@@ -17,10 +17,7 @@ export class CategoriesService {
     async getCategoryById(id: number): Promise<CategoryDomainInterface | null> {
         return await this.categoriesServiceDb.findById(id);
     }
-    async getWithPagination(
-        page: number,
-        limit: number,
-    ): Promise<GetCategoriesResponseDto> {
+    async getWithPagination(page: number, limit: number): Promise<GetCategoriesResponseDto> {
         const currentSkipElements = page * limit;
         const count = await this.categoriesServiceDb.countAll();
         const data = await this.categoriesServiceDb.findWith5TheMostPopularSubjects(page, limit);
@@ -30,17 +27,12 @@ export class CategoriesService {
             isLoadMoreAvailable: count > currentSkipElements,
         };
     }
-    async getWithPaginationForAdmin(
-        page: number,
-        limit: number,
-        searchName?: string,
-    ) {
-        const data =
-            await this.categoriesServiceDb.findWithSubjectsAndSearchByName(
-                page,
-                limit,
-                searchName,
-            );
+    async getWithPaginationForAdmin(page: number, limit: number, searchName?: string) {
+        const data = await this.categoriesServiceDb.findWithSubjectsAndSearchByName(
+            page,
+            limit,
+            searchName,
+        );
         const count = await this.categoriesServiceDb.countAll();
 
         return {
@@ -52,7 +44,7 @@ export class CategoriesService {
         const savedData = await this.categoriesServiceDb.saveAndReturn({
             name: body.translateNameEn,
             priority: body.priority,
-            emoji: body.emoji ? body.emoji : null
+            emoji: body.emoji ? body.emoji : null,
         });
 
         await this.categoriesTranslatesServiceDb.saveMany([
@@ -93,7 +85,7 @@ export class CategoriesService {
         await this.categoriesServiceDb.updateById(id, {
             priority: body.priority,
             name: body.translateNameEn,
-            emoji: body.emoji ? body.emoji : null
+            emoji: body.emoji ? body.emoji : null,
         });
 
         await this.categoriesTranslatesServiceDb.upsertMany([
@@ -117,11 +109,7 @@ export class CategoriesService {
             },
         ]);
     }
-    async getTheMostPopularCategories(
-        count: number,
-    ): Promise<CategoryDomainInterface[]> {
-        return await this.categoriesServiceDb.getCategoriesWithTheLargestNumberOfUsers(
-            count,
-        );
+    async getTheMostPopularCategories(count: number): Promise<CategoryDomainInterface[]> {
+        return await this.categoriesServiceDb.getCategoriesWithTheLargestNumberOfUsers(count);
     }
 }

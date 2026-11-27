@@ -9,10 +9,7 @@ import { DateTime } from "luxon";
 import { SlotsMapper } from "../slots/slots.mapper";
 import { Sessions } from "../sessions/sessions.entity";
 import { SlotsServiceDb } from "../slots/slots.service";
-import {
-    getDateForSlot,
-    getDateStringForSaveSlot,
-} from "src/slots/utils/utils";
+import { getDateForSlot, getDateStringForSaveSlot } from "src/slots/utils/utils";
 import { SlotsLock } from "../slots-lock/slots-lock.entity";
 import { SlotsLockMapper } from "../slots-lock/slots-lock.mapper";
 import { User } from "../user/user.entity";
@@ -62,10 +59,10 @@ export class SlotsTemplatesServiceDb {
             await tx
                 .createQueryBuilder(SlotsLock, "slotsLock")
                 .setLock("pessimistic_write")
-                .where(
-                    "slotsLock.userId = :userId AND slotsLock.subjectId = :subjectId",
-                    { userId: userId, subjectId: subjectId },
-                )
+                .where("slotsLock.userId = :userId AND slotsLock.subjectId = :subjectId", {
+                    userId: userId,
+                    subjectId: subjectId,
+                })
                 .getOneOrFail();
 
             const now = new Date();
@@ -90,23 +87,14 @@ export class SlotsTemplatesServiceDb {
                     });
 
                     if (!sessionInDb) {
-                        promisesDeleteSlots.push(
-                            tx.delete(Slots, { id: slot.id }),
-                        );
+                        promisesDeleteSlots.push(tx.delete(Slots, { id: slot.id }));
                     }
-                    if (
-                        slot.slotsTemplateId !== null &&
-                        slot.slotsTemplateId !== undefined
-                    ) {
+                    if (slot.slotsTemplateId !== null && slot.slotsTemplateId !== undefined) {
                         templatesId.push(slot.slotsTemplateId);
                     }
                 }
                 await Promise.all(promisesDeleteSlots);
-                await Promise.all(
-                    templatesId.map((id) =>
-                        tx.delete(SlotsTemplates, { id: id }),
-                    ),
-                );
+                await Promise.all(templatesId.map((id) => tx.delete(SlotsTemplates, { id: id })));
             }
             // Re-run slots template delete
             await tx.delete(SlotsTemplates, {
@@ -149,11 +137,7 @@ export class SlotsTemplatesServiceDb {
                             tx,
                         );
 
-                    if (
-                        countConflictSlotByDateRange > 0 ||
-                        !dateForTemplateSlot ||
-                        !userInDb
-                    ) {
+                    if (countConflictSlotByDateRange > 0 || !dateForTemplateSlot || !userInDb) {
                         continue;
                     }
                     const slot = SlotsMapper.toSave({
@@ -202,9 +186,7 @@ export class SlotsTemplatesServiceDb {
         }> = [];
 
         for (const templateSlot of data) {
-            const alreadyInArr = weekdayArr.find(
-                (item) => item.weekday === templateSlot.weekday,
-            );
+            const alreadyInArr = weekdayArr.find((item) => item.weekday === templateSlot.weekday);
 
             if (alreadyInArr) {
                 alreadyInArr.intervals.push({

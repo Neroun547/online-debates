@@ -50,10 +50,7 @@ export class UserController {
         @Body() body: UpdateUserOnlineStatusDto,
         @User() user: UserDomainInterface,
     ) {
-        await this.usersService.updateIsOnlineStatusByUserId(
-            user.id,
-            body.status,
-        );
+        await this.usersService.updateIsOnlineStatusByUserId(user.id, body.status);
 
         return;
     }
@@ -85,9 +82,7 @@ export class UserController {
     }
 
     @UseGuards(AuthGuard)
-    @UseInterceptors(
-        FileInterceptor("file", { dest: process.env.BASE_USER_AVATAR_PATH }),
-    )
+    @UseInterceptors(FileInterceptor("file", { dest: process.env.BASE_USER_AVATAR_PATH }))
     @Patch("avatar")
     async updateUserAvatar(
         @UploadedFile(new AvatarFileValidationPipe())
@@ -98,10 +93,7 @@ export class UserController {
     }
 
     @Patch("password-recovery/:hash")
-    async passwordRecovery(
-        @Body() body: PasswordRecoveryDto,
-        @Param("hash") hash: string,
-    ) {
+    async passwordRecovery(@Body() body: PasswordRecoveryDto, @Param("hash") hash: string) {
         await this.usersService.passwordRecovery(body.password, hash);
 
         return;
@@ -109,10 +101,7 @@ export class UserController {
 
     @UseGuards(AuthGuard)
     @Patch("password")
-    async updatePassword(
-        @Body() body: UpdateUserPassword,
-        @User() user: UserDomainInterface,
-    ) {
+    async updatePassword(@Body() body: UpdateUserPassword, @User() user: UserDomainInterface) {
         if (body.newPassword.trim() !== body.confirmNewPassword.trim()) {
             throw new BadRequestException({
                 message: "New password and confirm password not the same",
@@ -141,8 +130,7 @@ export class UserController {
             oldEmail: user.email,
             oldUsername: user.username,
             oldTimeZone: user.timezone,
-            isAvailableForPermanentSessions:
-                body.isAvailableForPermanentSessions,
+            isAvailableForPermanentSessions: body.isAvailableForPermanentSessions,
         });
 
         return { token: result.token, isMailSent: result.isMailSent };
@@ -178,8 +166,7 @@ export class UserController {
             username: user.username,
             email: user.email,
             timezone: user.timezone,
-            isAvailableForPermanentSessions:
-                user.isAvailableForPermanentSessions,
+            isAvailableForPermanentSessions: user.isAvailableForPermanentSessions,
             age: user.age,
             description: user.description,
             sex: user.sex,

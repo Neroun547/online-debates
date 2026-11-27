@@ -1,9 +1,6 @@
 import { SlotsMapper } from "../slots/slots.mapper";
 import { UserMapper } from "../user/user.mapper";
-import {
-    SessionsDomainInterface,
-    SessionsInterface,
-} from "./interfaces/sessions.interfaces";
+import { SessionsDomainInterface, SessionsInterface } from "./interfaces/sessions.interfaces";
 import { Sessions } from "./sessions.entity";
 
 export class SessionsMapper {
@@ -16,12 +13,8 @@ export class SessionsMapper {
             customerId: model.customerId,
             createdAt: model.createdAt,
             slot: model.slot ? SlotsMapper.toDomain(model.slot) : undefined,
-            creator: model.creator
-                ? UserMapper.toDomain(model.creator)
-                : undefined,
-            customer: model.customer
-                ? UserMapper.toDomain(model.customer)
-                : undefined,
+            creator: model.creator ? UserMapper.toDomain(model.creator) : undefined,
+            customer: model.customer ? UserMapper.toDomain(model.customer) : undefined,
             subjectId: model.subjectId,
         };
     }

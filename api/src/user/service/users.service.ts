@@ -37,9 +37,7 @@ export class UserService {
         private authService: AuthService,
     ) {}
 
-    async findByIdWithSubjects(
-        id: number,
-    ): Promise<FindByIdWithSubjectsResponseDto> {
+    async findByIdWithSubjects(id: number): Promise<FindByIdWithSubjectsResponseDto> {
         const user = await this.usersServiceDb.findByIdWithSubjects(id);
 
         if (!user) {
@@ -52,8 +50,7 @@ export class UserService {
             age: user.age,
             subjects: user.subjects,
             email: user.email,
-            isAvailableForPermanentSessions:
-                user.isAvailableForPermanentSessions,
+            isAvailableForPermanentSessions: user.isAvailableForPermanentSessions,
             timezone: user.timezone,
             status: user.status,
             sex: user.sex,
@@ -88,22 +85,16 @@ export class UserService {
     async updateIsOnlineStatusByUserId(id: number, status: UserStatus) {
         await this.usersServiceDb.updateById(id, { status: status });
     }
-    async updateUserPassword(params: {
-        userId: number;
-        newPassword: string;
-        oldPassword: string;
-    }) {
-        const userInDb: UserInterface | null =
-            await this.usersServiceDb.findByIdWithSecureParams(params.userId);
+    async updateUserPassword(params: { userId: number; newPassword: string; oldPassword: string }) {
+        const userInDb: UserInterface | null = await this.usersServiceDb.findByIdWithSecureParams(
+            params.userId,
+        );
 
         if (!userInDb) {
             throw new NotFoundException({ message: "User not found" });
         }
-        const passwordHashAlg = this.configService.getOrThrow(
-            "PASSWORD_HASH_ALGORITHM",
-        );
-        const passwordHashKey =
-            this.configService.getOrThrow("PASSWORD_HASH_KEY");
+        const passwordHashAlg = this.configService.getOrThrow("PASSWORD_HASH_ALGORITHM");
+        const passwordHashKey = this.configService.getOrThrow("PASSWORD_HASH_KEY");
 
         const oldPasswordHash = createHmac(passwordHashAlg, passwordHashKey)
             .update(params.oldPassword)
@@ -138,11 +129,10 @@ export class UserService {
         let isMailSent: boolean = false;
 
         if (params.email && params.email !== params.oldEmail) {
-            const userWithTheSameEmailInDb =
-                await this.usersServiceDb.findByEmailAndNotId(
-                    params.email,
-                    params.userId,
-                );
+            const userWithTheSameEmailInDb = await this.usersServiceDb.findByEmailAndNotId(
+                params.email,
+                params.userId,
+            );
 
             if (userWithTheSameEmailInDb) {
                 throw new BadRequestException({
@@ -150,12 +140,8 @@ export class UserService {
                 });
             }
             try {
-                const mailFrom = this.configService.getOrThrow(
-                    "CHANGE_EMAIL_MAIL_FROM",
-                );
-                const mailSubject = this.configService.getOrThrow(
-                    "CHANGE_EMAIL_MAIL_SUBJECT",
-                );
+                const mailFrom = this.configService.getOrThrow("CHANGE_EMAIL_MAIL_FROM");
+                const mailSubject = this.configService.getOrThrow("CHANGE_EMAIL_MAIL_SUBJECT");
                 const newEmailConfirmLink = this.configService.getOrThrow(
                     "CHANGE_EMAIL_MAIL_CONFIRM_LINK",
                 );
@@ -198,8 +184,7 @@ export class UserService {
             updateData.timezone = params.timezone;
         }
         if (typeof params.isAvailableForPermanentSessions === "boolean") {
-            updateData.isAvailableForPermanentSessions =
-                params.isAvailableForPermanentSessions;
+            updateData.isAvailableForPermanentSessions = params.isAvailableForPermanentSessions;
         }
         if (Object.keys(updateData).length) {
             if (updateData.username) {
@@ -243,8 +228,7 @@ export class UserService {
         return { token: newToken, isMailSent: isMailSent };
     }
     async confirmNewEmail(hash: string): Promise<string> {
-        let parsedDataFromCache: { userId: number; email: string } | undefined =
-            undefined;
+        let parsedDataFromCache: { userId: number; email: string } | undefined = undefined;
         const dataInCache = await this.cacheManager.get(hash);
 
         if (!dataInCache) {
@@ -260,25 +244,21 @@ export class UserService {
         if (!parsedDataFromCache) {
             throw new NotFoundException({ message: "Link expired" });
         }
-        const userInDb = await this.usersServiceDb.findById(
-            Number(parsedDataFromCache.userId),
-        );
+        const userInDb = await this.usersServiceDb.findById(Number(parsedDataFromCache.userId));
 
         if (!userInDb) {
             throw new NotFoundException({ message: "User not found" });
         }
-        await this.usersServiceDb.updateById(
-            Number(parsedDataFromCache.userId),
-            { email: parsedDataFromCache.email },
-        );
+        await this.usersServiceDb.updateById(Number(parsedDataFromCache.userId), {
+            email: parsedDataFromCache.email,
+        });
 
         const newToken = await this.authService.generateJwtToken({
             id: userInDb.id,
             email: parsedDataFromCache.email,
             username: userInDb.username,
             timezone: userInDb.timezone,
-            isAvailableForPermanentSessions:
-                userInDb.isAvailableForPermanentSessions,
+            isAvailableForPermanentSessions: userInDb.isAvailableForPermanentSessions,
             language: userInDb.language,
             status: userInDb.status,
             avatarFilename: userInDb.avatarFilename,
@@ -309,11 +289,10 @@ export class UserService {
     }
 
     async createUser(params: CreateUserRequestDto) {
-        const userInDb =
-            await this.usersServiceDb.findByEmailOrUsernameTwoSeparateParams(
-                params.email,
-                params.username,
-            );
+        const userInDb = await this.usersServiceDb.findByEmailOrUsernameTwoSeparateParams(
+            params.email,
+            params.username,
+        );
 
         if (userInDb) {
             throw new BadRequestException({
@@ -357,11 +336,7 @@ export class UserService {
             "PASSWORD_RECOVERY_LETTER_TTL",
         );
 
-        await this.cacheManager.set(
-            randomHash,
-            userInDb.id,
-            Number(passwordRecoveryLetterTTL),
-        );
+        await this.cacheManager.set(randomHash, userInDb.id, Number(passwordRecoveryLetterTTL));
 
         const passwordRecoveryMailFrom = this.configService.getOrThrow(
             "PASSWORD_RECOVERY_MAIL_FROM",
@@ -400,10 +375,7 @@ export class UserService {
             password: newPasswordHash,
         });
         this.cacheManager.del(hash).catch((error) => {
-            console.log(
-                "passwordRecovery: delete data from Redis error",
-                error,
-            );
+            console.log("passwordRecovery: delete data from Redis error", error);
         });
     }
 
@@ -417,16 +389,14 @@ export class UserService {
         description: string;
         sex: UserSex;
     }) {
-        const userWithTheSameEmailInDb =
-            await this.usersServiceDb.findByEmailAndNotId(
-                params.email,
-                params.userId,
-            );
-        const userWithTheSameUsernameInDb =
-            await this.usersServiceDb.findByUsernameAndNotId(
-                params.username,
-                params.userId,
-            );
+        const userWithTheSameEmailInDb = await this.usersServiceDb.findByEmailAndNotId(
+            params.email,
+            params.userId,
+        );
+        const userWithTheSameUsernameInDb = await this.usersServiceDb.findByUsernameAndNotId(
+            params.username,
+            params.userId,
+        );
 
         if (userWithTheSameEmailInDb) {
             throw new BadRequestException({
@@ -441,12 +411,9 @@ export class UserService {
 
         await this.usersServiceDb.updateById(params.userId, {
             password:
-                typeof params.password === "string" &&
-                params.password.length >= 8
+                typeof params.password === "string" && params.password.length >= 8
                     ? createHmac(
-                          this.configService.getOrThrow(
-                              "PASSWORD_HASH_ALGORITHM",
-                          ),
+                          this.configService.getOrThrow("PASSWORD_HASH_ALGORITHM"),
                           this.configService.getOrThrow("PASSWORD_HASH_KEY"),
                       )
                           .update(params.password)
@@ -465,16 +432,11 @@ export class UserService {
         user: UserDomainInterface,
         filename: string | null,
     ): Promise<{ token: string; avatarFilename: string | null }> {
-        const oldFilename = await this.usersServiceDb.updateUserAvatar(
-            user.id,
-            filename,
-        );
+        const oldFilename = await this.usersServiceDb.updateUserAvatar(user.id, filename);
 
         if (oldFilename) {
             unlink(
-                this.configService.getOrThrow("BASE_USER_AVATAR_PATH") +
-                    "/" +
-                    oldFilename,
+                this.configService.getOrThrow("BASE_USER_AVATAR_PATH") + "/" + oldFilename,
             ).catch((error) => {
                 console.log("Delete old file error", error);
             });
@@ -488,8 +450,7 @@ export class UserService {
                 timezone: user.timezone,
                 language: user.language,
                 avatarFilename: filename,
-                isAvailableForPermanentSessions:
-                    user.isAvailableForPermanentSessions,
+                isAvailableForPermanentSessions: user.isAvailableForPermanentSessions,
                 age: user.age,
                 description: user.description,
                 sex: user.sex,
@@ -498,9 +459,7 @@ export class UserService {
         };
     }
 
-    async findUsers(
-        params: FindUsersRequestDto,
-    ): Promise<FindUsersResponseDto> {
+    async findUsers(params: FindUsersRequestDto): Promise<FindUsersResponseDto> {
         const data = await this.usersServiceDb.findUsers(params);
         const count = await this.usersServiceDb.count(params);
 

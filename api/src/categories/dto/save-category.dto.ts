@@ -7,7 +7,7 @@ export class SaveCategoryDto {
     @IsOptional()
     @Length(1, 255)
     @IsString()
-    emoji?: string;  
+    emoji?: string;
 
     @IsString()
     @Length(1, 500)

@@ -15,15 +15,12 @@ export class UserMapper {
             status: user.status,
             timezone: user.timezone,
             language: user.language,
-            isAvailableForPermanentSessions:
-                user.isAvailableForPermanentSessions,
+            isAvailableForPermanentSessions: user.isAvailableForPermanentSessions,
             avatarFilename: user.avatarFilename,
             age: user.age,
             description: user.description,
             subjects: user.subjects
-                ? user.subjects.map((subject) =>
-                      SubjectMapper.toDomain(subject),
-                  )
+                ? user.subjects.map((subject) => SubjectMapper.toDomain(subject))
                 : undefined,
             sex: user.sex,
         };
@@ -39,14 +36,11 @@ export class UserMapper {
             timezone: user.timezone,
             language: user.language,
             avatarFilename: user.avatarFilename,
-            isAvailableForPermanentSessions:
-                user.isAvailableForPermanentSessions,
+            isAvailableForPermanentSessions: user.isAvailableForPermanentSessions,
             age: user.age,
             description: user.description,
             subjects: user.subjects
-                ? user.subjects.map((subject) =>
-                      SubjectMapper.toDomain(subject),
-                  )
+                ? user.subjects.map((subject) => SubjectMapper.toDomain(subject))
                 : undefined,
             sex: user.sex,
         };

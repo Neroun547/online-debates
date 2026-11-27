@@ -5,9 +5,7 @@ import {
 } from "./interfaces/categories-translates.interfaces";
 
 export class CategoriesTranslatesMapper {
-    static toDomain(
-        model: CategoriesTranslates,
-    ): CategoriesTranslatesDomainInterface {
+    static toDomain(model: CategoriesTranslates): CategoriesTranslatesDomainInterface {
         return {
             id: model.id,
             property: model.property,
@@ -17,9 +15,7 @@ export class CategoriesTranslatesMapper {
         };
     }
 
-    static toSave(
-        data: CategoriesTranslatesSaveInterface,
-    ): CategoriesTranslates {
+    static toSave(data: CategoriesTranslatesSaveInterface): CategoriesTranslates {
         const model = new CategoriesTranslates();
 
         model.categoryId = data.categoryId;

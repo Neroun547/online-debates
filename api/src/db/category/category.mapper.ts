@@ -1,10 +1,7 @@
 import { SubjectMapper } from "../subjects/subject.mapper";
 import { CategoriesTranslatesMapper } from "../translates/categories/categories-translates.mapper";
 import { Category } from "./category.entity";
-import {
-    CategoryDomainInterface,
-    CategoryInterface,
-} from "./interfaces/category.interfaces";
+import { CategoryDomainInterface, CategoryInterface } from "./interfaces/category.interfaces";
 
 export class CategoryMapper {
     static toDomain(model: Category): CategoryDomainInterface {
@@ -13,15 +10,9 @@ export class CategoryMapper {
                 CategoriesTranslatesMapper.toDomain(item),
             );
 
-            const translateNameEn = translates.find(
-                (item) => item.language === "en",
-            );
-            const translateNameUk = translates.find(
-                (item) => item.language === "uk",
-            );
-            const translateNameRu = translates.find(
-                (item) => item.language === "ru",
-            );
+            const translateNameEn = translates.find((item) => item.language === "en");
+            const translateNameUk = translates.find((item) => item.language === "uk");
+            const translateNameRu = translates.find((item) => item.language === "ru");
 
             return {
                 id: model.id,

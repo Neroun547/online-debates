@@ -1,12 +1,5 @@
 import { Type } from "class-transformer";
-import {
-    IsEnum,
-    IsInt,
-    IsOptional,
-    IsString,
-    Length,
-    Max,
-} from "class-validator";
+import { IsEnum, IsInt, IsOptional, IsString, Length, Max } from "class-validator";
 
 export enum FindUsersRequestSexParamEnum {
     MALE = "male",

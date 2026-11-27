@@ -10,8 +10,6 @@ export class AddedCreatedAtDate1788714579720 implements MigrationInterface {
     }
 
     public async down(queryRunner: QueryRunner): Promise<void> {
-        await queryRunner.query(
-            `ALTER TABLE \`support\` DROP COLUMN \`createdAt\``,
-        );
+        await queryRunner.query(`ALTER TABLE \`support\` DROP COLUMN \`createdAt\``);
     }
 }

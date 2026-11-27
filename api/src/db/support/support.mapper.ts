@@ -1,7 +1,4 @@
-import {
-    SupportDomainInterface,
-    SupportInterface,
-} from "./interfaces/support.interfaces";
+import { SupportDomainInterface, SupportInterface } from "./interfaces/support.interfaces";
 import { Support } from "./support.entity";
 
 export class SupportMapper {

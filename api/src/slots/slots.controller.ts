@@ -35,10 +35,7 @@ export class SlotsController {
 
     @HttpCode(HttpStatus.CREATED)
     @Post("single-slot")
-    async createSingleSlot(
-        @Body() body: CreateSingleSlotDto,
-        @User() user: UserDomainInterface,
-    ) {
+    async createSingleSlot(@Body() body: CreateSingleSlotDto, @User() user: UserDomainInterface) {
         await this.slotsService.saveSingleSlot(body, user.id);
 
         return;

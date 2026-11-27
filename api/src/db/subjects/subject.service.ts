@@ -2,10 +2,7 @@ import { Injectable } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
 import { Subject } from "./subject.entity";
 import { EntityManager, Repository } from "typeorm";
-import {
-    SubjectDomainInterface,
-    SubjectInterface,
-} from "./interfaces/subject.interfaces";
+import { SubjectDomainInterface, SubjectInterface } from "./interfaces/subject.interfaces";
 import { SubjectMapper } from "./subject.mapper";
 import { SlotsLockMapper } from "../slots-lock/slots-lock.mapper";
 
@@ -16,10 +13,7 @@ export class SubjectServiceDb {
         private em: EntityManager,
     ) {}
 
-    async findWithUserAndCategory(
-        page: number,
-        limit: number,
-    ): Promise<SubjectDomainInterface[]> {
+    async findWithUserAndCategory(page: number, limit: number): Promise<SubjectDomainInterface[]> {
         const data = await this.repository.find({
             skip: (page - 1) * limit,
             take: limit,
@@ -28,15 +22,10 @@ export class SubjectServiceDb {
 
         return data.map((item) => SubjectMapper.toDomain(item));
     }
-    async deleteByCategoryIdAndId(
-        id: number,
-        categoryId: number,
-    ): Promise<void> {
+    async deleteByCategoryIdAndId(id: number, categoryId: number): Promise<void> {
         await this.repository.delete({ id: id, categoryId: categoryId });
     }
-    async findByIdWithCategoryAndUser(
-        id: number,
-    ): Promise<SubjectDomainInterface | null> {
+    async findByIdWithCategoryAndUser(id: number): Promise<SubjectDomainInterface | null> {
         const data = await this.repository.findOne({
             where: { id: id },
             relations: { user: true, category: true },
@@ -47,10 +36,7 @@ export class SubjectServiceDb {
         }
         return SubjectMapper.toDomain(data);
     }
-    async countByCategoryIdAndId(
-        categoryId: number,
-        subjectId: number,
-    ): Promise<number> {
+    async countByCategoryIdAndId(categoryId: number, subjectId: number): Promise<number> {
         return await this.repository.count({
             where: { categoryId: categoryId, id: subjectId },
         });
@@ -58,10 +44,7 @@ export class SubjectServiceDb {
     async countAll(): Promise<number> {
         return await this.repository.count();
     }
-    async countByCategoryIdAndUserId(
-        userId: number,
-        categoryId: number,
-    ): Promise<number> {
+    async countByCategoryIdAndUserId(userId: number, categoryId: number): Promise<number> {
         return await this.repository.count({
             where: { userId: userId, categoryId: categoryId },
         });

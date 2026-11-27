@@ -2,24 +2,15 @@ import { Injectable } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
 import { Messages } from "./messages.entity";
 import { Repository } from "typeorm";
-import {
-    MessagesDomainInterface,
-    MessagesInterface,
-} from "./interfaces/messages.interfaces";
+import { MessagesDomainInterface, MessagesInterface } from "./interfaces/messages.interfaces";
 import { MessagesMapper } from "./messages.mapper";
 
 @Injectable()
 export class MessagesServiceDb {
-    constructor(
-        @InjectRepository(Messages) private repository: Repository<Messages>,
-    ) {}
+    constructor(@InjectRepository(Messages) private repository: Repository<Messages>) {}
 
-    async saveAndReturn(
-        data: MessagesInterface,
-    ): Promise<MessagesDomainInterface> {
-        const savedModel = await this.repository.save(
-            MessagesMapper.toSave(data),
-        );
+    async saveAndReturn(data: MessagesInterface): Promise<MessagesDomainInterface> {
+        const savedModel = await this.repository.save(MessagesMapper.toSave(data));
 
         return MessagesMapper.toDomain(savedModel);
     }

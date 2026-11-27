@@ -10,8 +10,6 @@ export class AddedLanguageToTranslates1790332012207 implements MigrationInterfac
     }
 
     public async down(queryRunner: QueryRunner): Promise<void> {
-        await queryRunner.query(
-            `ALTER TABLE \`categories_translates\` DROP COLUMN \`language\``,
-        );
+        await queryRunner.query(`ALTER TABLE \`categories_translates\` DROP COLUMN \`language\``);
     }
 }

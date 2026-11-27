@@ -1,10 +1,4 @@
-import {
-    BadRequestException,
-    Body,
-    Controller,
-    Patch,
-    UseGuards,
-} from "@nestjs/common";
+import { BadRequestException, Body, Controller, Patch, UseGuards } from "@nestjs/common";
 import { AdminAuthGuard } from "./auth/admin-auth.guard";
 import { AdminService } from "./service/admin.service";
 import { UpdateAdminEmailDto } from "./dto/update-admin-email.dto";

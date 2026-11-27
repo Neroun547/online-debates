@@ -5,7 +5,7 @@ export class UpdateCategoryDto {
     @Length(1, 255)
     @IsString()
     emoji?: string;
-  
+
     @IsString()
     @Length(1, 500)
     translateNameUk!: string;

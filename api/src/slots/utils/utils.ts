@@ -35,10 +35,8 @@ export function parseStartTimeAndEndTimeForCustomer(
     startTime: string;
     endTime: string;
 } {
-    const parsedStartTime =
-        DateTime.fromJSDate(startTime).toFormat("yyyy-MM-dd HH:mm");
-    const parsedEndTime =
-        DateTime.fromJSDate(endTime).toFormat("yyyy-MM-dd HH:mm");
+    const parsedStartTime = DateTime.fromJSDate(startTime).toFormat("yyyy-MM-dd HH:mm");
+    const parsedEndTime = DateTime.fromJSDate(endTime).toFormat("yyyy-MM-dd HH:mm");
 
     return {
         startTime: DateTime.fromFormat(parsedStartTime, "yyyy-MM-dd HH:mm", {
@@ -62,11 +60,7 @@ export function parseDateForCustomer(time: Date, timezone: string): string {
         .toFormat("yyyy-MM-dd");
 }
 
-export function getDateStringForSaveSlot(
-    dateForSlot: string,
-    time: string,
-    timezone: string,
-) {
+export function getDateStringForSaveSlot(dateForSlot: string, time: string, timezone: string) {
     return DateTime.fromFormat(dateForSlot + " " + time, "yyyy-MM-dd HH:mm", {
         zone: timezone,
     })

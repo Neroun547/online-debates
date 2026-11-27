@@ -22,11 +22,7 @@ import { SessionsModuleDb } from "src/db/sessions/sessions.module";
         SessionsModule,
         SessionsModuleDb,
     ],
-    controllers: [
-        SlotsController,
-        UsersSlotsController,
-        BookingSlotsController,
-    ],
+    controllers: [SlotsController, UsersSlotsController, BookingSlotsController],
     providers: [SlotsService, SlotsSchedule],
 })
 export class SlotsModule {}

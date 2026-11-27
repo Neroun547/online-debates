@@ -23,13 +23,9 @@ export class AdminService {
         if (!adminInDb) {
             throw new NotFoundException({ message: "Admin not found" });
         }
-        const adminInDbWithTheSameEmail =
-            await this.adminServiceDb.findByEmail(newEmail);
+        const adminInDbWithTheSameEmail = await this.adminServiceDb.findByEmail(newEmail);
 
-        if (
-            adminInDbWithTheSameEmail &&
-            adminInDb.id !== adminInDbWithTheSameEmail.id
-        ) {
+        if (adminInDbWithTheSameEmail && adminInDb.id !== adminInDbWithTheSameEmail.id) {
             throw new BadRequestException({
                 message: "Admin with the same email already exists in db",
             });
@@ -41,9 +37,7 @@ export class AdminService {
         oldPassword: string;
         newPassword: string;
     }) {
-        const adminInDb = await this.adminServiceDb.findByIdWithSecureParams(
-            params.adminId,
-        );
+        const adminInDb = await this.adminServiceDb.findByIdWithSecureParams(params.adminId);
 
         if (!adminInDb) {
             throw new NotFoundException({ message: "Admin not found" });
@@ -56,12 +50,8 @@ export class AdminService {
         if (!isOldPasswordValid) {
             throw new ForbiddenException({ message: "Old password not valid" });
         }
-        const hashAlg = this.configService.getOrThrow(
-            "ADMIN_AUTH_HASH_ALGORITHM",
-        );
-        const hashKey = this.configService.getOrThrow(
-            "ADMIN_AUTH_PASSWORD_SECRET",
-        );
+        const hashAlg = this.configService.getOrThrow("ADMIN_AUTH_HASH_ALGORITHM");
+        const hashKey = this.configService.getOrThrow("ADMIN_AUTH_PASSWORD_SECRET");
 
         const newPasswordHash = createHmac(hashAlg, hashKey)
             .update(params.newPassword)

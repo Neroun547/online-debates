@@ -26,10 +26,7 @@ export class AdminSubjectsController {
     constructor(private subjectsService: SubjectsService) {}
 
     @Delete()
-    async deleteSubject(
-        @Query() query: DeleteSubjectDto,
-        @Admin() admin: AdminDomainInterface,
-    ) {
+    async deleteSubject(@Query() query: DeleteSubjectDto, @Admin() admin: AdminDomainInterface) {
         await this.subjectsService.deleteSubjectFromAdmin({
             subjectId: query.subjectId,
             categoryId: query.categoryId,
@@ -41,18 +38,13 @@ export class AdminSubjectsController {
 
     @Post()
     async createSubject(@Body() body: CreateSubjectDto) {
-        await this.subjectsService.adminCreateSubject(
-            body.name,
-            body.categoryId,
-        );
+        await this.subjectsService.adminCreateSubject(body.name, body.categoryId);
 
         return;
     }
 
     @Get()
-    async getSubjects(
-        @Query() query: GetSubjectsRequestDto,
-    ): Promise<GetSubjectsResponseDto> {
+    async getSubjects(@Query() query: GetSubjectsRequestDto): Promise<GetSubjectsResponseDto> {
         const result = await this.subjectsService.getSubjects({
             page: query.page,
             limit: query.limit,

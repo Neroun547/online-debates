@@ -19,9 +19,7 @@ export class AddedSlotToSessions1786288265940 implements MigrationInterface {
         await queryRunner.query(
             `ALTER TABLE \`sessions\` DROP FOREIGN KEY \`FK_36e3e89b665d2b8f0b13e0eba9b\``,
         );
-        await queryRunner.query(
-            `DROP INDEX \`REL_36e3e89b665d2b8f0b13e0eba9\` ON \`sessions\``,
-        );
+        await queryRunner.query(`DROP INDEX \`REL_36e3e89b665d2b8f0b13e0eba9\` ON \`sessions\``);
         await queryRunner.query(
             `ALTER TABLE \`sessions\` DROP INDEX \`IDX_36e3e89b665d2b8f0b13e0eba9\``,
         );

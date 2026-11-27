@@ -20,22 +20,13 @@ export class SubjectsService {
         private adminServiceDb: AdminServiceDb,
     ) {}
 
-    async getUsersBySubjectId(
-        subjectId: number,
-        page: number,
-        limit: number,
-        userId: number,
-    ) {
+    async getUsersBySubjectId(subjectId: number, page: number, limit: number, userId: number) {
         const subjectInDb = await this.subjectsServiceDb.findById(subjectId);
 
         if (!subjectInDb) {
             throw new NotFoundException({ message: "Subject not found" });
         }
-        const data = await this.usersServiceDb.findInSubject(
-            subjectId,
-            page,
-            limit,
-        );
+        const data = await this.usersServiceDb.findInSubject(subjectId, page, limit);
 
         return Promise.all(
             data.map(async (user: UserDomainInterface) => {
@@ -47,8 +38,7 @@ export class SubjectsService {
                 }
                 return {
                     ...user,
-                    isAvailableForPermanentSessions:
-                        user.isAvailableForPermanentSessions,
+                    isAvailableForPermanentSessions: user.isAvailableForPermanentSessions,
                 };
             }),
         );
@@ -56,8 +46,7 @@ export class SubjectsService {
     async getSubjectWithUserAndCategoryById(
         id: number,
     ): Promise<GetSubjectByIdWithCategoryAndUserResponseDto> {
-        const subjectInDb =
-            await this.subjectsServiceDb.findByIdWithCategoryAndUser(id);
+        const subjectInDb = await this.subjectsServiceDb.findByIdWithCategoryAndUser(id);
 
         if (!subjectInDb) {
             throw new NotFoundException({ message: "Subject not found" });
@@ -75,24 +64,19 @@ export class SubjectsService {
             params.categoryId,
             params.userId,
         );
-        const data =
-            await this.subjectsServiceDb.findWithCategoryAndUserByCategoryIdAndUserId(
-                params.page,
-                params.limit,
-                params.categoryId,
-                params.userId,
-            );
+        const data = await this.subjectsServiceDb.findWithCategoryAndUserByCategoryIdAndUserId(
+            params.page,
+            params.limit,
+            params.categoryId,
+            params.userId,
+        );
 
         return {
             data: data,
             isLoadMoreAvailable: countByCategory > currentSkipElements,
         };
     }
-    async createSubject(
-        name: string,
-        categoryId: number,
-        userId: number | null,
-    ) {
+    async createSubject(name: string, categoryId: number, userId: number | null) {
         const categoryInDb = await this.categoryServiceDb.findById(categoryId);
 
         if (!categoryInDb) {
@@ -122,35 +106,24 @@ export class SubjectsService {
         subjectId: number,
         data: UpdateSubjectDto,
     ) {
-        const countInDb = await this.subjectsServiceDb.countByUserIdAndId(
-            subjectId,
-            userId,
-        );
+        const countInDb = await this.subjectsServiceDb.countByUserIdAndId(subjectId, userId);
 
         if (countInDb <= 0) {
             throw new NotFoundException({ message: "Subject not found" });
         }
-        const categoryCountInDb =
-            await this.categoryServiceDb.countById(categoryId);
+        const categoryCountInDb = await this.categoryServiceDb.countById(categoryId);
 
         if (categoryCountInDb <= 0) {
             throw new NotFoundException({ message: "Category not found" });
         }
-        await this.subjectsServiceDb.updateByCategoryIdUserIdAndId(
-            subjectId,
-            userId,
-            {
-                name: data.name,
-                categoryId: categoryId,
-                userId: userId,
-            },
-        );
+        await this.subjectsServiceDb.updateByCategoryIdUserIdAndId(subjectId, userId, {
+            name: data.name,
+            categoryId: categoryId,
+            userId: userId,
+        });
     }
     async deleteSubjectById(id: number, userId: number) {
-        const countInDb = await this.subjectsServiceDb.countByUserIdAndId(
-            id,
-            userId,
-        );
+        const countInDb = await this.subjectsServiceDb.countByUserIdAndId(id, userId);
 
         if (countInDb <= 0) {
             throw new NotFoundException({ message: "Subject not found" });
@@ -168,16 +141,10 @@ export class SubjectsService {
         if (!adminInDb) {
             throw new NotFoundException({ message: "Admin not found" });
         }
-        await this.subjectsServiceDb.deleteByCategoryIdAndId(
-            params.subjectId,
-            params.categoryId,
-        );
+        await this.subjectsServiceDb.deleteByCategoryIdAndId(params.subjectId, params.categoryId);
     }
 
-    async getSubjects(params: {
-        page: number;
-        limit: number;
-    }): Promise<GetSubjectsResponseDto> {
+    async getSubjects(params: { page: number; limit: number }): Promise<GetSubjectsResponseDto> {
         const subjects = await this.subjectsServiceDb.findWithUserAndCategory(
             params.page,
             params.limit,
@@ -208,10 +175,7 @@ export class SubjectsService {
         userId: number | undefined,
     ): Promise<number> {
         if (categoryId !== undefined && userId !== undefined) {
-            return await this.subjectsServiceDb.countByCategoryIdAndUserId(
-                userId,
-                categoryId,
-            );
+            return await this.subjectsServiceDb.countByCategoryIdAndUserId(userId, categoryId);
         } else if (categoryId !== undefined) {
             return await this.subjectsServiceDb.countByCategoryId(categoryId);
         } else if (userId !== undefined) {

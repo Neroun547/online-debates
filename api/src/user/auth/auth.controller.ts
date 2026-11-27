@@ -25,9 +25,7 @@ export class AuthController {
 
     @UseGuards(AuthGuard)
     @Post("refresh-token")
-    async refreshAuthToken(
-        @User() user: UserDomainInterface,
-    ): Promise<AuthResponseDto> {
+    async refreshAuthToken(@User() user: UserDomainInterface): Promise<AuthResponseDto> {
         return await this.authService.refreshAuthToken(user.id);
     }
 }

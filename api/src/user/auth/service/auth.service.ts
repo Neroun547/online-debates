@@ -28,17 +28,14 @@ export class AuthService {
             },
             {
                 secret: this.configService.getOrThrow("USER_AUTH_JWT_SECRET"),
-                expiresIn: this.configService.getOrThrow(
-                    "USER_AUTH_JWT_EXPIRES_IN",
-                ),
+                expiresIn: this.configService.getOrThrow("USER_AUTH_JWT_EXPIRES_IN"),
             },
         );
     }
     async auth(body: AuthDto): Promise<AuthResponseDto> {
-        const userInDb =
-            await this.usersServiceDb.findByEmailOrUsernameWithSecureParams(
-                body.usernameOrEmail,
-            );
+        const userInDb = await this.usersServiceDb.findByEmailOrUsernameWithSecureParams(
+            body.usernameOrEmail,
+        );
 
         if (!userInDb) {
             throw new NotFoundException({ message: "User not found" });
@@ -56,8 +53,7 @@ export class AuthService {
             email: userInDb.email,
             username: userInDb.username,
             timezone: userInDb.timezone,
-            isAvailableForPermanentSessions:
-                userInDb.isAvailableForPermanentSessions,
+            isAvailableForPermanentSessions: userInDb.isAvailableForPermanentSessions,
             status: UserStatus.ONLINE,
             language: userInDb.language,
             avatarFilename: userInDb.avatarFilename,
@@ -91,8 +87,7 @@ export class AuthService {
             timezone: userInDb.timezone,
             language: userInDb.language,
             avatarFilename: userInDb.avatarFilename,
-            isAvailableForPermanentSessions:
-                userInDb.isAvailableForPermanentSessions,
+            isAvailableForPermanentSessions: userInDb.isAvailableForPermanentSessions,
             age: userInDb.age,
             description: userInDb.description,
             sex: userInDb.sex,
@@ -108,13 +103,9 @@ export class AuthService {
     }
     private checkPassword(hash: string, password: string): boolean {
         const hashKey = this.configService.getOrThrow("PASSWORD_HASH_KEY");
-        const hashAlg = this.configService.getOrThrow(
-            "PASSWORD_HASH_ALGORITHM",
-        );
+        const hashAlg = this.configService.getOrThrow("PASSWORD_HASH_ALGORITHM");
 
-        const passwordToHash = createHmac(hashAlg, hashKey)
-            .update(password)
-            .digest("hex");
+        const passwordToHash = createHmac(hashAlg, hashKey).update(password).digest("hex");
 
         return hash === passwordToHash;
     }

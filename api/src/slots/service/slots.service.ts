@@ -42,13 +42,12 @@ export class SlotsService {
         if (!userInDb) {
             throw new NotFoundException({ message: "User not found" });
         }
-        const data =
-            await this.slotsServiceDb.getAvailableDatesForSlotsByUserIdAndSubjectId(
-                slotCreatorUserId,
-                subjectId,
-                dateFrom,
-                dateTo,
-            );
+        const data = await this.slotsServiceDb.getAvailableDatesForSlotsByUserIdAndSubjectId(
+            slotCreatorUserId,
+            subjectId,
+            dateFrom,
+            dateTo,
+        );
 
         return data.map((item) => ({
             date: parseDateForCustomer(item.startTime, userInDb.timezone),
@@ -67,9 +66,7 @@ export class SlotsService {
                 message: "Customer id and author id cannot be the same",
             });
         }
-        const customerInDb = await this.usersServiceDb.findById(
-            params.customerId,
-        );
+        const customerInDb = await this.usersServiceDb.findById(params.customerId);
 
         if (!customerInDb) {
             throw new NotFoundException({ message: "User not found" });
@@ -119,11 +116,10 @@ export class SlotsService {
         if (!userInDb) {
             throw new NotFoundException({ message: "User not found" });
         }
-        const slotInDb =
-            await this.slotsServiceDb.findSingleSlotByUserIdAndSlotIdWithSession(
-                userId,
-                slotId,
-            );
+        const slotInDb = await this.slotsServiceDb.findSingleSlotByUserIdAndSlotIdWithSession(
+            userId,
+            slotId,
+        );
 
         if (!slotInDb) {
             throw new NotFoundException({ message: "Slot not found" });
@@ -137,17 +133,12 @@ export class SlotsService {
     }
 
     async saveSingleSlot(body: CreateSingleSlotDto, userId: number) {
-        const subjectInDb = await this.subjectServiceDb.findById(
-            body.subjectId,
-        );
+        const subjectInDb = await this.subjectServiceDb.findById(body.subjectId);
 
         if (!subjectInDb) {
             throw new NotFoundException({ message: "Subject not found" });
         }
-        this.validateSingleSlotTime(
-            new Date(body.startTime),
-            new Date(body.endTime),
-        );
+        this.validateSingleSlotTime(new Date(body.startTime), new Date(body.endTime));
 
         await this.slotsServiceDb.saveSingleSlot({
             startTime: body.startTime,
@@ -163,28 +154,22 @@ export class SlotsService {
         if (!userInDb) {
             throw new NotFoundException({ message: "User not found" });
         }
-        return await this.slotsTemplatesServiceDb.findByUserIdAndSubjectId(
-            userId,
-            subjectId,
-        );
+        return await this.slotsTemplatesServiceDb.findByUserIdAndSubjectId(userId, subjectId);
     }
 
     async saveTemplate(data: CreateSlotsTemplateDto, userId: number) {
         for (const slot of data.slots) {
             this.validateSlotTime(slot.startTime, slot.endTime);
         }
-        const countCategoriesInDb = await this.categoryServiceDb.countById(
-            data.categoryId,
-        );
+        const countCategoriesInDb = await this.categoryServiceDb.countById(data.categoryId);
 
         if (countCategoriesInDb <= 0) {
             throw new NotFoundException({ message: "Category not found" });
         }
-        const countSubjectsInDb =
-            await this.subjectServiceDb.countByCategoryIdAndId(
-                data.categoryId,
-                data.subjectId,
-            );
+        const countSubjectsInDb = await this.subjectServiceDb.countByCategoryIdAndId(
+            data.categoryId,
+            data.subjectId,
+        );
 
         if (countSubjectsInDb <= 0) {
             throw new NotFoundException({ message: "Subject not found" });
@@ -222,9 +207,7 @@ export class SlotsService {
         page: number;
         limit: number;
     }) {
-        const subjectInDb = await this.subjectServiceDb.findById(
-            params.subjectId,
-        );
+        const subjectInDb = await this.subjectServiceDb.findById(params.subjectId);
 
         if (!subjectInDb) {
             throw new NotFoundException({ message: "Subject not found" });

@@ -1,12 +1,4 @@
-import {
-    Body,
-    Controller,
-    Get,
-    Param,
-    ParseIntPipe,
-    Post,
-    UseGuards,
-} from "@nestjs/common";
+import { Body, Controller, Get, Param, ParseIntPipe, Post, UseGuards } from "@nestjs/common";
 import { WebRTCService } from "src/integrations/webRTC/webRTC.service";
 import { AuthGuard } from "src/user/auth/auth.guard";
 import { SessionsGateway } from "./sessions.gateway";
@@ -42,11 +34,7 @@ export class WebRTCController {
         @Body() body: InitWebRTCSessionRequestDto,
         @User() user: UserDomainInterface,
     ): Promise<InitWebRTCSessionResponseInterface> {
-        const transport = await this.webRTCService.initSession(
-            sessionId,
-            body.direction,
-            user.id,
-        );
+        const transport = await this.webRTCService.initSession(sessionId, body.direction, user.id);
 
         return transport;
     }
@@ -57,12 +45,7 @@ export class WebRTCController {
         @User() user: UserDomainInterface,
         @Body() body: TransportConnectRequestDto,
     ) {
-        await this.webRTCService.transportConnect(
-            body,
-            sessionId,
-            body.direction,
-            user.id,
-        );
+        await this.webRTCService.transportConnect(body, sessionId, body.direction, user.id);
 
         return;
     }
@@ -73,11 +56,7 @@ export class WebRTCController {
         @User() user: UserDomainInterface,
         @Body() body: TransportProduceDataRequestDto,
     ) {
-        const result = await this.webRTCService.produceData(
-            body,
-            sessionId,
-            user.id,
-        );
+        const result = await this.webRTCService.produceData(body, sessionId, user.id);
 
         return { id: result };
     }
@@ -88,11 +67,7 @@ export class WebRTCController {
         @User() user: UserDomainInterface,
         @Body() body: TransportProduceRequestDto,
     ) {
-        const result = await this.webRTCService.produce(
-            body,
-            sessionId,
-            user.id,
-        );
+        const result = await this.webRTCService.produce(body, sessionId, user.id);
 
         if (result) {
             this.sessionsGateway.emitNewProducer({

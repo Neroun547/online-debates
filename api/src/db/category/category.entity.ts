@@ -19,9 +19,6 @@ export class Category {
     @OneToMany(() => Subject, (subject: Subject) => subject.category)
     subjects?: Subject[];
 
-    @OneToMany(
-        () => CategoriesTranslates,
-        (translate: CategoriesTranslates) => translate.category,
-    )
+    @OneToMany(() => CategoriesTranslates, (translate: CategoriesTranslates) => translate.category)
     translates!: CategoriesTranslates[];
 }

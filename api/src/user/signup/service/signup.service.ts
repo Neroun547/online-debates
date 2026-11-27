@@ -24,11 +24,10 @@ export class SignupService {
     ) {}
 
     async signup(body: SignupDto): Promise<void> {
-        const userInDb =
-            await this.userServiceDb.findByEmailOrUsernameTwoSeparateParams(
-                body.email,
-                body.username,
-            );
+        const userInDb = await this.userServiceDb.findByEmailOrUsernameTwoSeparateParams(
+            body.email,
+            body.username,
+        );
 
         if (userInDb) {
             throw new BadRequestException({
@@ -39,15 +38,9 @@ export class SignupService {
             const randomHash = crypto
                 .createHmac("sha256", String(Date.now() + Math.random() * 1000))
                 .digest("hex");
-            const mailFrom = this.configService.getOrThrow(
-                "SIGNUP_CONFIRM_MAIL_FROM",
-            );
-            const mailSubject = this.configService.getOrThrow(
-                "SIGNUP_CONFIRM_MAIL_SUBJECT",
-            );
-            const baseUrl = this.configService.getOrThrow(
-                "SIGNUP_CONFIRM_MAIL_LINK",
-            );
+            const mailFrom = this.configService.getOrThrow("SIGNUP_CONFIRM_MAIL_FROM");
+            const mailSubject = this.configService.getOrThrow("SIGNUP_CONFIRM_MAIL_SUBJECT");
+            const baseUrl = this.configService.getOrThrow("SIGNUP_CONFIRM_MAIL_LINK");
             const passwordHash = crypto
                 .createHmac(
                     this.configService.getOrThrow("PASSWORD_HASH_ALGORITHM"),
@@ -56,30 +49,25 @@ export class SignupService {
                 .update(body.password)
                 .digest("hex");
 
-            const createdUser: UserDomainInterface =
-                await this.userServiceDb.saveAndReturn({
-                    username: body.username,
-                    email: body.email,
-                    password: passwordHash,
-                    isConfirmed: false,
-                    status: UserStatus.OFFLINE,
-                    timezone: body.timezone,
-                    isAvailableForPermanentSessions: true,
-                    language: null,
-                    avatarFilename: null,
-                    description: body.description ? body.description : null,
-                    age: body.age,
-                    sex: body.sex,
-                });
+            const createdUser: UserDomainInterface = await this.userServiceDb.saveAndReturn({
+                username: body.username,
+                email: body.email,
+                password: passwordHash,
+                isConfirmed: false,
+                status: UserStatus.OFFLINE,
+                timezone: body.timezone,
+                isAvailableForPermanentSessions: true,
+                language: null,
+                avatarFilename: null,
+                description: body.description ? body.description : null,
+                age: body.age,
+                sex: body.sex,
+            });
 
             await this.cacheManager.set(
                 randomHash,
                 createdUser.id,
-                Number(
-                    this.configService.getOrThrow(
-                        "SIGNUP_CONFIRM_ACCOUNT_LETTER_TTL",
-                    ),
-                ),
+                Number(this.configService.getOrThrow("SIGNUP_CONFIRM_ACCOUNT_LETTER_TTL")),
             );
 
             await this.mailerService.sendMailWithHtml({
@@ -102,9 +90,7 @@ export class SignupService {
         if (!userIdInStore) {
             throw new NotFoundException({ message: "User not found" });
         }
-        const userInDb = await this.userServiceDb.findById(
-            Number(userIdInStore),
-        );
+        const userInDb = await this.userServiceDb.findById(Number(userIdInStore));
 
         if (!userInDb) {
             throw new NotFoundException({ message: "User not found" });

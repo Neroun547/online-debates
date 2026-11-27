@@ -2,10 +2,7 @@ import { CategoryMapper } from "../category/category.mapper";
 import { CategoryDomainInterface } from "../category/interfaces/category.interfaces";
 import { UserDomainInterface } from "../user/interfaces/user.interfaces";
 import { UserMapper } from "../user/user.mapper";
-import {
-    SubjectDomainInterface,
-    SubjectInterface,
-} from "./interfaces/subject.interfaces";
+import { SubjectDomainInterface, SubjectInterface } from "./interfaces/subject.interfaces";
 import { Subject } from "./subject.entity";
 
 export class SubjectMapper {

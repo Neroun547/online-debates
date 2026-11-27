@@ -1,8 +1,4 @@
-import {
-    BadRequestException,
-    Injectable,
-    NotFoundException,
-} from "@nestjs/common";
+import { BadRequestException, Injectable, NotFoundException } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import * as mediasoup from "mediasoup";
 import { InitWebRTCSessionResponseInterface } from "src/sessions/dto/init-webRTC-session-response.dto";
@@ -205,11 +201,7 @@ export class WebRTCService {
         }
     }
 
-    async produce(
-        body,
-        sessionId: number,
-        userId: number,
-    ): Promise<string | undefined> {
+    async produce(body, sessionId: number, userId: number): Promise<string | undefined> {
         const transporters = this.getTransporters(userId, sessionId);
 
         if (!transporters) {
@@ -262,11 +254,7 @@ export class WebRTCService {
         return dataProducer.id;
     }
 
-    async resumeConsume(params: {
-        consumerId: string;
-        sessionId: number;
-        userId: number;
-    }) {
+    async resumeConsume(params: { consumerId: string; sessionId: number; userId: number }) {
         const room = rooms.get(params.sessionId);
 
         if (!room) {
@@ -360,10 +348,7 @@ export class WebRTCService {
         }
     }
 
-    private getTransporters(
-        userId: number,
-        sessionId: number,
-    ): UserTransporters | null {
+    private getTransporters(userId: number, sessionId: number): UserTransporters | null {
         const room = rooms.get(sessionId);
 
         if (!room) {

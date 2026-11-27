@@ -1,12 +1,4 @@
-import {
-    Controller,
-    Get,
-    Param,
-    ParseIntPipe,
-    Query,
-    Req,
-    UseGuards,
-} from "@nestjs/common";
+import { Controller, Get, Param, ParseIntPipe, Query, Req, UseGuards } from "@nestjs/common";
 import { SessionsService } from "./service/sessions.service";
 import { AuthGuard } from "src/user/auth/auth.guard";
 import { GetMessagesRequestDto } from "./dto/get-messages-request.dto";

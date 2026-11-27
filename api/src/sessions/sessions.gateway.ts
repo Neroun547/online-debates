@@ -14,10 +14,7 @@ import { Server, Socket } from "socket.io";
 import { SessionsServiceDb } from "src/db/sessions/sessions.service";
 import { WebRTCService } from "src/integrations/webRTC/webRTC.service";
 import { SessionsService } from "./service/sessions.service";
-import {
-    generateCacheKeyForUserOnlineStatus,
-    parseMessageDateForRecipient,
-} from "./utils/utils";
+import { generateCacheKeyForUserOnlineStatus, parseMessageDateForRecipient } from "./utils/utils";
 import { MessagesDomainInterface } from "src/db/messages/interfaces/messages.interfaces";
 import * as dotenv from "dotenv";
 import { MailerService } from "src/integrations/mailer/mailer.service";
@@ -63,10 +60,7 @@ interface ClientToServerEvents {
 interface ServerToClientEvents {
     "session:error": (payload: { message: string }) => void;
     "session:new-producer": (payload: NewProducerPayload) => void;
-    "session:chat:message": (payload: {
-        message: string;
-        createdAt: string;
-    }) => void;
+    "session:chat:message": (payload: { message: string; createdAt: string }) => void;
     "session:leave": () => void;
     "session:microphone-toggle": (payload: { value: boolean }) => void;
 }
@@ -100,9 +94,7 @@ type SessionServer = Server<
         origin: process.env.CLIENT_CORS_ORIGIN ?? "http://192.168.1.100:3103",
     },
 })
-export class SessionsGateway
-    implements OnGatewayConnection, OnGatewayDisconnect
-{
+export class SessionsGateway implements OnGatewayConnection, OnGatewayDisconnect {
     @WebSocketServer()
     private server!: SessionServer;
 
@@ -138,10 +130,7 @@ export class SessionsGateway
                         ),
                     )
                     .catch((error) => {
-                        console.log(
-                            "Delete user session online status from cache error",
-                            error,
-                        );
+                        console.log("Delete user session online status from cache error", error);
                     });
             }
         }
@@ -154,14 +143,9 @@ export class SessionsGateway
             if (!token) {
                 throw new Error("Missing access token");
             }
-            const user = await this.jwtService.verifyAsync<UserJwtPayload>(
-                token,
-                {
-                    secret: this.configService.getOrThrow(
-                        "USER_AUTH_JWT_SECRET",
-                    ),
-                },
-            );
+            const user = await this.jwtService.verifyAsync<UserJwtPayload>(token, {
+                secret: this.configService.getOrThrow("USER_AUTH_JWT_SECRET"),
+            });
 
             client.data.user = user;
 
@@ -182,17 +166,15 @@ export class SessionsGateway
         }
         const sessionId = this.validateSessionId(payload.sessionId);
         const user = this.getAuthenticatedUser(client);
-        const sessionInDb =
-            await this.sessionsServiceDb.findByIdAndUserIdWithSenderAndRecipient(
-                sessionId,
-                user.id,
-            );
+        const sessionInDb = await this.sessionsServiceDb.findByIdAndUserIdWithSenderAndRecipient(
+            sessionId,
+            user.id,
+        );
 
         if (!sessionInDb) {
             throw new WsException("Session not found");
         }
-        const recipientUser =
-            sessionInDb.creatorId !== user.id ? user : sessionInDb.customer;
+        const recipientUser = sessionInDb.creatorId !== user.id ? user : sessionInDb.customer;
 
         if (!recipientUser) {
             throw new WsException("User not found");
@@ -228,18 +210,12 @@ export class SessionsGateway
     ): Promise<{ sessionId: number }> {
         const sessionId = this.validateSessionId(payload.sessionId);
         const user = this.getAuthenticatedUser(client);
-        const isParticipant = await this.sessionsServiceDb.isUserParticipant(
-            sessionId,
-            user.id,
-        );
+        const isParticipant = await this.sessionsServiceDb.isUserParticipant(sessionId, user.id);
 
         if (!isParticipant) {
             throw new WsException("Session not found");
         }
-        const sessionInDb =
-            await this.sessionsServiceDb.findByIdWithCreatorAndCustomer(
-                sessionId,
-            );
+        const sessionInDb = await this.sessionsServiceDb.findByIdWithCreatorAndCustomer(sessionId);
 
         await client.join(this.getSessionRoomName(sessionId));
 
@@ -249,41 +225,27 @@ export class SessionsGateway
                 : sessionInDb?.creator;
 
         if (sendToUser) {
-            const joinSessionMailFrom = this.configService.getOrThrow(
-                "JOIN_SESSION_MAIL_FROM",
-            );
-            const baseSessionLink =
-                this.configService.getOrThrow("BASE_SESSION_LINK");
+            const joinSessionMailFrom = this.configService.getOrThrow("JOIN_SESSION_MAIL_FROM");
+            const baseSessionLink = this.configService.getOrThrow("BASE_SESSION_LINK");
             const userInSessionOnlineCacheTTL = this.configService.getOrThrow(
                 "USER_IN_SESSION_ONLINE_TTL",
             );
 
-            const cacheKey = generateCacheKeyForUserOnlineStatus(
-                sessionId,
-                user.id,
-            );
+            const cacheKey = generateCacheKeyForUserOnlineStatus(sessionId, user.id);
 
             this.cacheManager
-                .set(
-                    cacheKey,
-                    String(sessionId),
-                    Number(userInSessionOnlineCacheTTL),
-                )
+                .set(cacheKey, String(sessionId), Number(userInSessionOnlineCacheTTL))
                 .catch((error) => {
-                    console.log(
-                        "Set user session online status in cache error",
-                        error,
-                    );
+                    console.log("Set user session online status in cache error", error);
                 });
 
             this.mailerService
                 .sendMailWithHtml({
                     from: joinSessionMailFrom,
                     to: sendToUser.email,
-                    subject:
-                        this.mailerService.getUserStartedSessionLetterSubject(
-                            (sendToUser.language as "ru" | "en" | "uk") ?? "en",
-                        ),
+                    subject: this.mailerService.getUserStartedSessionLetterSubject(
+                        (sendToUser.language as "ru" | "en" | "uk") ?? "en",
+                    ),
                     html: this.mailerService.getTemplateForSessionStartNotification(
                         user.username,
                         (sendToUser.language as "ru" | "en" | "uk") ?? "en",
@@ -323,10 +285,7 @@ export class SessionsGateway
                     ),
                 )
                 .catch((error) => {
-                    console.log(
-                        "Delete user session online status from cache error",
-                        error,
-                    );
+                    console.log("Delete user session online status from cache error", error);
                 });
         }
 
@@ -340,10 +299,7 @@ export class SessionsGateway
     ) {
         const sessionId = this.validateSessionId(payload.sessionId);
         const user = this.getAuthenticatedUser(client);
-        const isParticipant = await this.sessionsServiceDb.isUserParticipant(
-            sessionId,
-            user.id,
-        );
+        const isParticipant = await this.sessionsServiceDb.isUserParticipant(sessionId, user.id);
         if (!isParticipant) {
             throw new WsException("Session not found");
         }

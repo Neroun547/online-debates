@@ -10,8 +10,6 @@ export class AddedUniqueIndexToLockTable1786658724287 implements MigrationInterf
     }
 
     public async down(queryRunner: QueryRunner): Promise<void> {
-        await queryRunner.query(
-            `DROP INDEX \`UQ_slots_lock_user_subject\` ON \`slots_lock\``,
-        );
+        await queryRunner.query(`DROP INDEX \`UQ_slots_lock_user_subject\` ON \`slots_lock\``);
     }
 }

@@ -11,10 +11,7 @@ export class UsersSubjectsController {
     constructor(private subjectsService: SubjectsService) {}
 
     @Get()
-    async getUserSubjects(
-        @User() user: UserDomainInterface,
-        @Query() query: GetSubjectsDto,
-    ) {
+    async getUserSubjects(@User() user: UserDomainInterface, @Query() query: GetSubjectsDto) {
         return await this.subjectsService.getByCategoryIdWithCategoryAndUser({
             page: query.page,
             limit: query.limit,

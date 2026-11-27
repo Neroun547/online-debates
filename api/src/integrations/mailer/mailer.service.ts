@@ -60,11 +60,7 @@ export class MailerService {
         );
     }
 
-    getTemplateForBookedSession(
-        datetime: string,
-        username: string,
-        lang: "en" | "ru" | "uk",
-    ) {
+    getTemplateForBookedSession(datetime: string, username: string, lang: "en" | "ru" | "uk") {
         const baseUrl = this.configService.getOrThrow("BASE_URL");
 
         if (lang === "uk") {
@@ -98,10 +94,7 @@ export class MailerService {
         }
     }
 
-    getTemplateForBookedPermanentSession(
-        username: string,
-        lang: "en" | "ru" | "uk",
-    ) {
+    getTemplateForBookedPermanentSession(username: string, lang: "en" | "ru" | "uk") {
         const baseUrl = this.configService.getOrThrow("BASE_URL");
 
         if (lang === "uk") {

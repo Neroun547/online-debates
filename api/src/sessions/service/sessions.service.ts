@@ -49,15 +49,14 @@ export class SessionsService {
         if (!userInDb) {
             throw new NotFoundException({ message: "User not found" });
         }
-        const data =
-            await this.sessionsServiceDb.getSessionsByDateRangeAndUserId({
-                dateFrom: params.dateFrom,
-                dateTo: params.dateTo,
-                limit: params.limit,
-                page: params.page,
-                status: params.status,
-                userId: params.userId,
-            });
+        const data = await this.sessionsServiceDb.getSessionsByDateRangeAndUserId({
+            dateFrom: params.dateFrom,
+            dateTo: params.dateTo,
+            limit: params.limit,
+            page: params.page,
+            status: params.status,
+            userId: params.userId,
+        });
 
         const result = await Promise.all(
             data.map(async (item) => {
@@ -70,17 +69,13 @@ export class SessionsService {
                     const userOnlineStatusInCache = await this.cacheService.get(
                         generateCacheKeyForUserOnlineStatus(
                             item.id,
-                            item.customerId !== params.userId
-                                ? item.customerId
-                                : item.creatorId,
+                            item.customerId !== params.userId ? item.customerId : item.creatorId,
                         ),
                     );
 
                     return {
                         ...item,
-                        isAnotherUserInSession: userOnlineStatusInCache
-                            ? true
-                            : false,
+                        isAnotherUserInSession: userOnlineStatusInCache ? true : false,
                         slot: {
                             ...item.slot,
                             startTime: parseTimes.startTime,
@@ -91,22 +86,15 @@ export class SessionsService {
                     const userOnlineStatusInCache = await this.cacheService.get(
                         generateCacheKeyForUserOnlineStatus(
                             item.id,
-                            item.customerId !== params.userId
-                                ? item.customerId
-                                : item.creatorId,
+                            item.customerId !== params.userId ? item.customerId : item.creatorId,
                         ),
                     );
 
                     return {
                         ...item,
-                        isAnotherUserInSession: userOnlineStatusInCache
-                            ? true
-                            : false,
+                        isAnotherUserInSession: userOnlineStatusInCache ? true : false,
                         isPermanent: true,
-                        createdAt: parseMessageDateForRecipient(
-                            item.createdAt,
-                            userInDb.timezone,
-                        ),
+                        createdAt: parseMessageDateForRecipient(item.createdAt, userInDb.timezone),
                     };
                 }
             }),
@@ -115,11 +103,7 @@ export class SessionsService {
         return result.filter((item) => item !== undefined);
     }
 
-    async bookSession(
-        slotId: number,
-        userId: number,
-        currentUserDateTime: string,
-    ) {
+    async bookSession(slotId: number, userId: number, currentUserDateTime: string) {
         const slotInDb = await this.slotsServiceDb.findByIdWithUser(slotId);
 
         if (!slotInDb || !slotInDb.user) {
@@ -174,10 +158,7 @@ export class SessionsService {
                 ),
             })
             .catch((error) => {
-                console.log(
-                    `Book session send mail error. Slot id: ${slotInDb.id}.`,
-                    error,
-                );
+                console.log(`Book session send mail error. Slot id: ${slotInDb.id}.`, error);
             });
     }
 
@@ -187,30 +168,26 @@ export class SessionsService {
         categoryId: number;
         subjectId: number;
     }): Promise<number> {
-        const permanentSessionInDb =
-            await this.sessionsServiceDb.findPermanentSession({
-                customerId: params.customerId,
-                creatorId: params.creatorId,
-                subjectId: params.subjectId,
-            });
+        const permanentSessionInDb = await this.sessionsServiceDb.findPermanentSession({
+            customerId: params.customerId,
+            creatorId: params.creatorId,
+            subjectId: params.subjectId,
+        });
 
         if (permanentSessionInDb) {
             return permanentSessionInDb.id;
         }
-        const creatorInDb = await this.usersServiceDb.findById(
-            params.creatorId,
-        );
+        const creatorInDb = await this.usersServiceDb.findById(params.creatorId);
 
         if (!creatorInDb) {
             throw new NotFoundException({ message: "Creator not found" });
         }
-        const savedSessionId =
-            await this.sessionsServiceDb.savePermanentSession({
-                customerId: params.customerId,
-                creatorId: params.creatorId,
-                categoryId: params.categoryId,
-                subjectId: params.subjectId,
-            });
+        const savedSessionId = await this.sessionsServiceDb.savePermanentSession({
+            customerId: params.customerId,
+            creatorId: params.creatorId,
+            categoryId: params.categoryId,
+            subjectId: params.subjectId,
+        });
         if (!savedSessionId) {
             throw new InternalServerErrorException({
                 message: "Save session failed",
@@ -263,11 +240,10 @@ export class SessionsService {
         sessionId: number;
         userId: number;
     }): Promise<GetMessagesResponseDto> {
-        const sessionInDb =
-            await this.sessionsServiceDb.findByIdAndUserIdWithSenderAndRecipient(
-                params.sessionId,
-                params.userId,
-            );
+        const sessionInDb = await this.sessionsServiceDb.findByIdAndUserIdWithSenderAndRecipient(
+            params.sessionId,
+            params.userId,
+        );
 
         if (!sessionInDb) {
             throw new NotFoundException({ message: "User session not found" });
@@ -279,34 +255,27 @@ export class SessionsService {
         );
 
         const currentUser =
-            params.userId === sessionInDb.creatorId
-                ? sessionInDb.creator
-                : sessionInDb.customer;
+            params.userId === sessionInDb.creatorId ? sessionInDb.creator : sessionInDb.customer;
         const secondUser =
-            params.userId !== sessionInDb.creatorId
-                ? sessionInDb.creator
-                : sessionInDb.customer;
+            params.userId !== sessionInDb.creatorId ? sessionInDb.creator : sessionInDb.customer;
 
         if (!currentUser || !secondUser) {
             throw new NotFoundException({ message: "Users not found" });
         }
-        const countAllSessionMessages =
-            await this.messagesServiceDb.countBySessionId(params.sessionId);
+        const countAllSessionMessages = await this.messagesServiceDb.countBySessionId(
+            params.sessionId,
+        );
 
         return {
             messages: messages
                 .map((item) => ({
                     id: item.id,
                     content: item.content,
-                    createdAt: parseMessageDateForRecipient(
-                        item.createdAt,
-                        currentUser.timezone,
-                    ),
+                    createdAt: parseMessageDateForRecipient(item.createdAt, currentUser.timezone),
                     isSender: item.senderId === params.userId,
                 }))
                 .sort((a, b) => a.id - b.id),
-            isLoadMoreAvailable:
-                countAllSessionMessages > params.skip + params.limit,
+            isLoadMoreAvailable: countAllSessionMessages > params.skip + params.limit,
         };
     }
 }

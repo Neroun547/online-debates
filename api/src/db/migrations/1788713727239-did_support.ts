@@ -10,12 +10,8 @@ export class DidSupport1788713727239 implements MigrationInterface {
         await queryRunner.query(
             `ALTER TABLE \`slots_lock\` DROP FOREIGN KEY \`FK_d05d18cf5958447826402f31fc7\``,
         );
-        await queryRunner.query(
-            `DROP INDEX \`UQ_slots_lock_user_subject\` ON \`slots_lock\``,
-        );
-        await queryRunner.query(
-            `ALTER TABLE \`slots_lock\` CHANGE \`userId\` \`userId\` int NULL`,
-        );
+        await queryRunner.query(`DROP INDEX \`UQ_slots_lock_user_subject\` ON \`slots_lock\``);
+        await queryRunner.query(`ALTER TABLE \`slots_lock\` CHANGE \`userId\` \`userId\` int NULL`);
         await queryRunner.query(
             `CREATE UNIQUE INDEX \`UQ_slots_lock_user_subject\` ON \`slots_lock\` (\`userId\`, \`subjectId\`)`,
         );
@@ -28,9 +24,7 @@ export class DidSupport1788713727239 implements MigrationInterface {
         await queryRunner.query(
             `ALTER TABLE \`slots_lock\` DROP FOREIGN KEY \`FK_d05d18cf5958447826402f31fc7\``,
         );
-        await queryRunner.query(
-            `DROP INDEX \`UQ_slots_lock_user_subject\` ON \`slots_lock\``,
-        );
+        await queryRunner.query(`DROP INDEX \`UQ_slots_lock_user_subject\` ON \`slots_lock\``);
         await queryRunner.query(
             `ALTER TABLE \`slots_lock\` CHANGE \`userId\` \`userId\` int NOT NULL`,
         );

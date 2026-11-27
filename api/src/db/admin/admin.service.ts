@@ -12,9 +12,7 @@ import { AdminMapper } from "./admin.mapper";
 
 @Injectable()
 export class AdminServiceDb {
-    constructor(
-        @InjectRepository(Admin) private repository: Repository<Admin>,
-    ) {}
+    constructor(@InjectRepository(Admin) private repository: Repository<Admin>) {}
 
     async updateById(id: number, data: UpdateAdminInterface): Promise<void> {
         await this.repository.update({ id: id }, data);

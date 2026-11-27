@@ -27,9 +27,7 @@ interface UserJwtPayload {
         origin: process.env.CLIENT_CORS_ORIGIN ?? "http://localhost:3103",
     },
 })
-export class UserStateWebsocketGateway
-    implements OnGatewayConnection, OnGatewayDisconnect
-{
+export class UserStateWebsocketGateway implements OnGatewayConnection, OnGatewayDisconnect {
     @WebSocketServer()
     private server;
 
@@ -40,17 +38,11 @@ export class UserStateWebsocketGateway
     ) {}
 
     async handleConnection(client: Socket) {
-        if (
-            !client.handshake ||
-            !client.handshake.auth ||
-            !client.handshake.auth.token
-        ) {
+        if (!client.handshake || !client.handshake.auth || !client.handshake.auth.token) {
             throw new WsException("Auth error");
         }
         try {
-            const user = await this.extractUserFromToken(
-                client.handshake.auth.token,
-            );
+            const user = await this.extractUserFromToken(client.handshake.auth.token);
 
             client.data.user = user;
         } catch (error) {
@@ -69,9 +61,7 @@ export class UserStateWebsocketGateway
     private extractUserFromClient(client: Socket): UserJwtPayload | null {
         return client.data && client.data.user ? client.data.user : null;
     }
-    private async extractUserFromToken(
-        token: string | undefined,
-    ): Promise<UserJwtPayload | null> {
+    private async extractUserFromToken(token: string | undefined): Promise<UserJwtPayload | null> {
         if (!token) {
             return null;
         }

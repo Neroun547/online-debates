@@ -24,9 +24,7 @@ export class SessionsServiceDb {
         private em: EntityManager,
     ) {}
 
-    async findByIdWithCreatorAndCustomer(
-        id: number,
-    ): Promise<SessionsDomainInterface | null> {
+    async findByIdWithCreatorAndCustomer(id: number): Promise<SessionsDomainInterface | null> {
         const data = await this.sessionsRepository.findOne({
             where: { id: id },
             relations: { creator: true, customer: true },
@@ -76,9 +74,7 @@ export class SessionsServiceDb {
         }
         return SessionsMapper.toDomain(data);
     }
-    async getBookedNowSessions(
-        userId: number,
-    ): Promise<SessionsDomainInterface[]> {
+    async getBookedNowSessions(userId: number): Promise<SessionsDomainInterface[]> {
         const data = await this.sessionsRepository.find({
             where: [{ creatorId: userId }, { customerId: userId }],
             relations: { customer: true, creator: true },
@@ -157,9 +153,7 @@ export class SessionsServiceDb {
                 status: SessionsStatus.BOOKED,
                 creatorId: params.creatorId,
                 customerId: params.customerId,
-                createdAt: DateTime.fromJSDate(new Date())
-                    .toUTC()
-                    .toFormat("yyyy-MM-dd HH:mm:ss"),
+                createdAt: DateTime.fromJSDate(new Date()).toUTC().toFormat("yyyy-MM-dd HH:mm:ss"),
                 subjectId: params.subjectId,
             });
             const saved = await tx.save(sessionModel);
@@ -171,10 +165,7 @@ export class SessionsServiceDb {
     async existsById(id: number): Promise<boolean> {
         return await this.sessionsRepository.exists({ where: { id: id } });
     }
-    async isUserParticipant(
-        sessionId: number,
-        userId: number,
-    ): Promise<boolean> {
+    async isUserParticipant(sessionId: number, userId: number): Promise<boolean> {
         return await this.sessionsRepository.exists({
             where: [
                 { id: sessionId, creatorId: userId },
@@ -326,9 +317,7 @@ export class SessionsServiceDb {
                 status: SessionsStatus.BOOKED,
                 creatorId: params.slotAuthorId,
                 customerId: params.userId,
-                createdAt: DateTime.fromJSDate(new Date())
-                    .toUTC()
-                    .toFormat("yyyy-MM-dd HH:mm:ss"),
+                createdAt: DateTime.fromJSDate(new Date()).toUTC().toFormat("yyyy-MM-dd HH:mm:ss"),
                 subjectId: params.subjectId,
             });
             await tx.save(sessionModel);

@@ -13,9 +13,7 @@ export class AdminMapper {
         };
     }
 
-    static toDomainWithSecureParams(
-        data: Admin,
-    ): AdminDomainInterfaceWithSecureParams {
+    static toDomainWithSecureParams(data: Admin): AdminDomainInterfaceWithSecureParams {
         return {
             id: data.id,
             email: data.email,

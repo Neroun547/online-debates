@@ -12,8 +12,6 @@ export class ChangedUserStatus1785861654046 implements MigrationInterface {
 
     public async down(queryRunner: QueryRunner): Promise<void> {
         await queryRunner.query(`ALTER TABLE \`users\` DROP COLUMN \`status\``);
-        await queryRunner.query(
-            `ALTER TABLE \`users\` ADD \`status\` varchar(255) NOT NULL`,
-        );
+        await queryRunner.query(`ALTER TABLE \`users\` ADD \`status\` varchar(255) NOT NULL`);
     }
 }

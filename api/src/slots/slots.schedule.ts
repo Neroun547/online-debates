@@ -15,9 +15,7 @@ export class SlotsSchedule {
     /*
         Delete slots every 24 hours
     */
-    @Interval(
-        SCHEDULE_DELETE_SLOTS_AND_SESSIONS_AND_GENERATE_NEW_SLOTS_INTERVAL,
-    )
+    @Interval(SCHEDULE_DELETE_SLOTS_AND_SESSIONS_AND_GENERATE_NEW_SLOTS_INTERVAL)
     async slotsSchedule() {
         const now = new Date();
         // Delete old sessions and slots
@@ -33,14 +31,10 @@ export class SlotsSchedule {
     /*
         Generate slots for next 3 month every 24 hours
     */
-    @Interval(
-        SCHEDULE_DELETE_SLOTS_AND_SESSIONS_AND_GENERATE_NEW_SLOTS_INTERVAL,
-    )
+    @Interval(SCHEDULE_DELETE_SLOTS_AND_SESSIONS_AND_GENERATE_NEW_SLOTS_INTERVAL)
     generateSlots() {
         const now = new Date();
-        const threeMonthAfter = DateTime.fromJSDate(now)
-            .plus({ months: 3 })
-            .toFormat("yyyy-MM-dd");
+        const threeMonthAfter = DateTime.fromJSDate(now).plus({ months: 3 }).toFormat("yyyy-MM-dd");
         // Generate new slots
         this.slotsServiceDb.generateNewSlots(threeMonthAfter).catch((error) => {
             console.log("Schedule generate slots error:", error);

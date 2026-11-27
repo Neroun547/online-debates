@@ -40,15 +40,8 @@ export class SubjectsController {
 
     @UseGuards(AuthGuard)
     @Post()
-    async createSubject(
-        @Body() body: CreateSubjectDto,
-        @User() user: UserDomainInterface,
-    ) {
-        await this.subjectsService.createSubject(
-            body.name,
-            body.categoryId,
-            user.id,
-        );
+    async createSubject(@Body() body: CreateSubjectDto, @User() user: UserDomainInterface) {
+        await this.subjectsService.createSubject(body.name, body.categoryId, user.id);
 
         return;
     }

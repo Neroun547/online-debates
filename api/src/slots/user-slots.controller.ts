@@ -13,21 +13,12 @@ export class UsersSlotsController {
     constructor(private slotsService: SlotsService) {}
 
     @Get("templates")
-    async getUserTemplates(
-        @Query() query: GetUserTemplatesDto,
-        @User() user: UserDomainInterface,
-    ) {
-        return await this.slotsService.getTemplatesByUserIdAndSubjectId(
-            user.id,
-            query.subjectId,
-        );
+    async getUserTemplates(@Query() query: GetUserTemplatesDto, @User() user: UserDomainInterface) {
+        return await this.slotsService.getTemplatesByUserIdAndSubjectId(user.id, query.subjectId);
     }
 
     @Get("single-slots")
-    async getSingleSlots(
-        @Query() query: GetUserSingleSlotsDto,
-        @User() user: UserDomainInterface,
-    ) {
+    async getSingleSlots(@Query() query: GetUserSingleSlotsDto, @User() user: UserDomainInterface) {
         return await this.slotsService.getSingleSlots({
             ...query,
             userId: user.id,

@@ -45,15 +45,8 @@ export class BookingSlotsController {
     }
 
     @Post("session")
-    async bookSession(
-        @Body() body: BookSessionDto,
-        @User() user: UserDomainInterface,
-    ) {
-        await this.sessionsService.bookSession(
-            body.slotId,
-            user.id,
-            body.currentUserDateTime,
-        );
+    async bookSession(@Body() body: BookSessionDto, @User() user: UserDomainInterface) {
+        await this.sessionsService.bookSession(body.slotId, user.id, body.currentUserDateTime);
 
         return;
     }

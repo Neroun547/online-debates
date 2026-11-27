@@ -1,14 +1,7 @@
 import { Injectable, NotFoundException } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
 import { User, UserSex } from "./user.entity";
-import {
-    Between,
-    EntityManager,
-    Like,
-    Not,
-    Repository,
-    UpdateResult,
-} from "typeorm";
+import { Between, EntityManager, Like, Not, Repository, UpdateResult } from "typeorm";
 import { UserMapper } from "./user.mapper";
 import {
     UpdateUserInterface,
@@ -47,9 +40,7 @@ export class UserServiceDb {
         return data.map((item) => UserMapper.toDomain(item));
     }
 
-    async findByIdWithSubjects(
-        id: number,
-    ): Promise<UserDomainInterface | null> {
+    async findByIdWithSubjects(id: number): Promise<UserDomainInterface | null> {
         const [data, subjects] = await Promise.all([
             this.repository.findOne({ where: { id } }),
             this.em
@@ -165,10 +156,7 @@ export class UserServiceDb {
         }
         return UserMapper.toDomain(data);
     }
-    async findByEmailAndNotId(
-        email: string,
-        userId: number,
-    ): Promise<UserDomainInterface | null> {
+    async findByEmailAndNotId(email: string, userId: number): Promise<UserDomainInterface | null> {
         const data = await this.repository.findOne({
             where: { email: email, id: Not(userId) },
         });
@@ -308,10 +296,7 @@ export class UserServiceDb {
             searchParams.email = Like("%" + params.usernameOrEmail + "%");
             searchParams.username = Like("%" + params.usernameOrEmail + "%");
         }
-        if (
-            typeof params.ageFrom === "number" &&
-            typeof params.ageTo === "number"
-        ) {
+        if (typeof params.ageFrom === "number" && typeof params.ageTo === "number") {
             searchParams.age = Between(params.ageFrom, params.ageTo);
         }
         if (params.sex !== FindUsersRequestSexParamEnum.ALL) {
@@ -336,10 +321,7 @@ export class UserServiceDb {
         return { where: searchParams };
     }
 
-    updateUserAvatar(
-        userId: number,
-        filename: string | null,
-    ): Promise<string | null> {
+    updateUserAvatar(userId: number, filename: string | null): Promise<string | null> {
         return this.em.transaction("READ COMMITTED", async (tx) => {
             const userInDb = await tx
                 .createQueryBuilder(User, "user")

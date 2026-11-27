@@ -10,7 +10,6 @@ import { DateTime } from "luxon";
 import { SessionsServiceDb } from "src/db/sessions/sessions.service";
 import { SlotsServiceDb } from "src/db/slots/slots.service";
 import { UserServiceDb } from "src/db/user/user.service";
-import { SessionsDomainInterface } from "src/db/sessions/interfaces/sessions.interfaces";
 import { parseStartTimeAndEndTimeForCustomer } from "src/slots/utils/utils";
 import { MessagesServiceDb } from "src/db/messages/messages.service";
 import type { GetMessagesResponseDto } from "../dto/get-messages-response.dto";

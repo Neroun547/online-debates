@@ -1,6 +1,5 @@
 import {
     BadRequestException,
-    ConflictException,
     Injectable,
     InternalServerErrorException,
     NotFoundException,
@@ -192,7 +191,7 @@ export class SlotsService {
                 userId,
                 data.subjectId,
             );
-        } catch (error: any) {
+        } catch {
             throw new InternalServerErrorException({
                 message: "Save template transaction failed",
             });

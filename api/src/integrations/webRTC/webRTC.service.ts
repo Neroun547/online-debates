@@ -2,6 +2,10 @@ import { BadRequestException, Injectable, NotFoundException } from "@nestjs/comm
 import { ConfigService } from "@nestjs/config";
 import * as mediasoup from "mediasoup";
 import { InitWebRTCSessionResponseInterface } from "src/sessions/dto/init-webRTC-session-response.dto";
+import { TransportConnectRequestDto } from "../../sessions/dto/transport-connect-request.dto";
+import { TransportProduceRequestDto } from "../../sessions/dto/transport-produce-request.dto";
+import { TransportProduceDataRequestDto } from "src/sessions/dto/transport-produce-data-request.dto";
+import { TransportProduceKind } from "../../sessions/dto/transport-produce-request.dto";
 
 interface UserTransporters {
     consumeTransporter?: mediasoup.types.WebRtcTransport;
@@ -112,7 +116,7 @@ export class WebRTCService {
 
         if (!room) {
             const router = await this.worker.createRouter({
-                //@ts-ignore
+                //@ts-expect-error: IDK why type wrong -_-
                 mediaCodecs,
             });
 
@@ -166,7 +170,7 @@ export class WebRTCService {
     }
 
     async transportConnect(
-        body,
+        body: TransportConnectRequestDto,
         sessionId: number,
         direction: "send" | "recv",
         userId: number,
@@ -201,7 +205,11 @@ export class WebRTCService {
         }
     }
 
-    async produce(body, sessionId: number, userId: number): Promise<string | undefined> {
+    async produce(
+        body: TransportProduceRequestDto,
+        sessionId: number,
+        userId: number,
+    ): Promise<string | undefined> {
         const transporters = this.getTransporters(userId, sessionId);
 
         if (!transporters) {
@@ -219,13 +227,13 @@ export class WebRTCService {
         const room = rooms.get(sessionId);
         const userInMap = room?.users.get(userId);
 
-        if (userInMap && body.kind === "video") {
+        if (userInMap && body.kind === TransportProduceKind.VIDEO) {
             room?.users.set(userId, {
                 ...userInMap,
                 producerVideoId: producer.id,
             });
         }
-        if (userInMap && body.kind === "audio") {
+        if (userInMap && body.kind === TransportProduceKind.AUDIO) {
             room?.users.set(userId, {
                 ...userInMap,
                 producerAudioId: producer.id,
@@ -234,7 +242,7 @@ export class WebRTCService {
         return producer.id;
     }
 
-    async produceData(body, sessionId: number, userId: number) {
+    async produceData(body: TransportProduceDataRequestDto, sessionId: number, userId: number) {
         const transporters = this.getTransporters(userId, sessionId);
 
         if (!transporters) {
@@ -327,7 +335,7 @@ export class WebRTCService {
         };
     }
 
-    async getProducerData(currentUserId: number, sessionId: number) {
+    getProducerData(currentUserId: number, sessionId: number) {
         const room = rooms.get(sessionId);
 
         if (!room) {

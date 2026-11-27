@@ -21,5 +21,9 @@ export class DidSetNullUserDeleteSubject1786132078141 implements MigrationInterf
         `);
     }
 
-    public async down(queryRunner: QueryRunner): Promise<void> {}
+    public async down(queryRunner: QueryRunner): Promise<void> {
+        await queryRunner.query(
+            `ALTER TABLE \`subjects\` ADD CONSTRAINT \`FK_1000d5972b49885132c3dec02c5\` FOREIGN KEY (\`userId\`) REFERENCES \`users\`(\`id\`) ON DELETE NO ACTION ON UPDATE NO ACTION`,
+        );
+    }
 }

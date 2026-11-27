@@ -1,5 +1,5 @@
 import { Type } from "class-transformer";
-import { IsDateString, IsInt, Min, Max } from "class-validator";
+import { IsDateString, IsInt } from "class-validator";
 
 export class GetUserSingleSlotsCountDto {
     @IsDateString()

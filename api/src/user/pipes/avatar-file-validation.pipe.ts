@@ -1,7 +1,6 @@
 import {
     PipeTransform,
     Injectable,
-    ArgumentMetadata,
     BadRequestException,
     InternalServerErrorException,
 } from "@nestjs/common";
@@ -10,7 +9,12 @@ import { rename } from "fs/promises";
 
 @Injectable()
 export class AvatarFileValidationPipe implements PipeTransform {
-    async transform(value: any, metadata: ArgumentMetadata) {
+    async transform(value: {
+        mimetype: string;
+        path: string;
+        filename: string;
+        [key: string]: any;
+    }) {
         const maxSize = process.env.USER_AVATAR_MAX_SIZE
             ? Number(process.env.USER_AVATAR_MAX_SIZE)
             : 31457280;
@@ -25,7 +29,7 @@ export class AvatarFileValidationPipe implements PipeTransform {
         }
         try {
             await rename(value.path, value.path + fileExtension);
-        } catch (error) {
+        } catch {
             throw new InternalServerErrorException({
                 message: "Failed to save file",
             });

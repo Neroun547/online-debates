@@ -9,7 +9,6 @@ import { UserDomainInterface } from "src/db/user/interfaces/user.interfaces";
 import { AdminServiceDb } from "src/db/admin/admin.service";
 import { GetSubjectsResponseDto } from "../dto/get-subjects-response.dto";
 import { AdminUpdateSubjectDto } from "../dto/admin-update-subject.dto";
-import { UserStatus } from "src/db/user/user.entity";
 
 @Injectable()
 export class SubjectsService {
@@ -28,20 +27,18 @@ export class SubjectsService {
         }
         const data = await this.usersServiceDb.findInSubject(subjectId, page, limit);
 
-        return Promise.all(
-            data.map(async (user: UserDomainInterface) => {
-                if (user.id === userId) {
-                    return {
-                        ...user,
-                        isTheSameUser: true,
-                    };
-                }
+        return data.map((user: UserDomainInterface) => {
+            if (user.id === userId) {
                 return {
                     ...user,
-                    isAvailableForPermanentSessions: user.isAvailableForPermanentSessions,
+                    isTheSameUser: true,
                 };
-            }),
-        );
+            }
+            return {
+                ...user,
+                isAvailableForPermanentSessions: user.isAvailableForPermanentSessions,
+            };
+        });
     }
     async getSubjectWithUserAndCategoryById(
         id: number,

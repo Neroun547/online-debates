@@ -1,4 +1,4 @@
-import { Body, Controller, Post, Req, UseGuards } from "@nestjs/common";
+import { Body, Controller, Post, UseGuards } from "@nestjs/common";
 import { AuthGuard } from "src/user/auth/auth.guard";
 import { SessionsService } from "./service/sessions.service";
 import { BookSessionNowDto } from "./dto/book-session-now.dto";

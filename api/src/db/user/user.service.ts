@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
-import { User, UserSex } from "./user.entity";
+import { User } from "./user.entity";
 import { Between, EntityManager, Like, Not, Repository, UpdateResult } from "typeorm";
 import { UserMapper } from "./user.mapper";
 import {
@@ -14,6 +14,7 @@ import { SlotsMapper } from "../slots/slots.mapper";
 import { DateTime } from "luxon";
 import { Subject } from "../subjects/subject.entity";
 import { FindUsersRequestSexParamEnum } from "src/user/dto/find-users-request.dto";
+import { FindOperator } from "typeorm";
 
 @Injectable()
 export class UserServiceDb {
@@ -285,7 +286,12 @@ export class UserServiceDb {
         ageTo?: number;
         sex?: FindUsersRequestSexParamEnum;
     }): { where: any } {
-        const searchParams: any = {
+        const searchParams: {
+            username: undefined | FindOperator<string>;
+            email: undefined | FindOperator<string>;
+            age: undefined | FindOperator<number>;
+            sex: undefined | FindUsersRequestSexParamEnum;
+        } = {
             username: undefined,
             email: undefined,
             age: undefined,

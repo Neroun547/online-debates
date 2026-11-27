@@ -1,7 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import { SupportServiceDb } from "src/db/support/support.service";
 import { DateTime } from "luxon";
-import { SupportDomainInterface } from "src/db/support/interfaces/support.interfaces";
 import { GetSupportItemsResponseInterface } from "../dto/get-support-items-response.interface";
 
 @Injectable()

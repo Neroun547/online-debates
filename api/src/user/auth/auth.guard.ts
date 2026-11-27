@@ -1,6 +1,16 @@
 import { CanActivate, ExecutionContext, Injectable, UnauthorizedException } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import { JwtService } from "@nestjs/jwt";
+import { UserDomainInterface } from "src/db/user/interfaces/user.interfaces";
+import { Request } from "express";
+
+interface UserRequest extends Request {
+    user?: UserDomainInterface;
+}
+
+export interface AuthUserRequest extends Request {
+    user: UserDomainInterface;
+}
 
 @Injectable()
 export class AuthGuard implements CanActivate {
@@ -11,7 +21,7 @@ export class AuthGuard implements CanActivate {
 
     async canActivate(context: ExecutionContext): Promise<boolean> {
         try {
-            const request = context.switchToHttp().getRequest();
+            const request: UserRequest = context.switchToHttp().getRequest();
             const token = this.extractTokenFromRequest(request);
 
             if (!token) {
@@ -30,7 +40,7 @@ export class AuthGuard implements CanActivate {
         return true;
     }
 
-    private extractTokenFromRequest(request): string | null {
+    private extractTokenFromRequest(request: Request): string | null {
         if (!request.headers.authorization) {
             return null;
         }

@@ -11,6 +11,7 @@ import { UserStatus } from "src/db/user/user.entity";
 import { JwtService } from "@nestjs/jwt";
 import { ConfigService } from "@nestjs/config";
 import * as dotenv from "dotenv";
+import { UserDomainInterface } from "src/db/user/interfaces/user.interfaces";
 
 dotenv.config();
 
@@ -19,6 +20,12 @@ interface UserJwtPayload {
     email: string;
     username: string;
     timezone: string;
+}
+
+interface SocketWithData extends Socket {
+    data: {
+        user: UserJwtPayload | null;
+    };
 }
 
 @WebSocketGateway({
@@ -37,7 +44,7 @@ export class UserStateWebsocketGateway implements OnGatewayConnection, OnGateway
         private configService: ConfigService,
     ) {}
 
-    async handleConnection(client: Socket) {
+    async handleConnection(client: SocketWithData) {
         if (!client.handshake || !client.handshake.auth || !client.handshake.auth.token) {
             throw new WsException("Auth error");
         }
@@ -45,11 +52,11 @@ export class UserStateWebsocketGateway implements OnGatewayConnection, OnGateway
             const user = await this.extractUserFromToken(client.handshake.auth.token);
 
             client.data.user = user;
-        } catch (error) {
+        } catch {
             throw new WsException("Auth error");
         }
     }
-    async handleDisconnect(client: Socket) {
+    async handleDisconnect(client: SocketWithData) {
         const user = this.extractUserFromClient(client);
 
         if (user) {
@@ -58,7 +65,7 @@ export class UserStateWebsocketGateway implements OnGatewayConnection, OnGateway
             });
         }
     }
-    private extractUserFromClient(client: Socket): UserJwtPayload | null {
+    private extractUserFromClient(client: SocketWithData): UserJwtPayload | null {
         return client.data && client.data.user ? client.data.user : null;
     }
     private async extractUserFromToken(token: string | undefined): Promise<UserJwtPayload | null> {
@@ -66,7 +73,7 @@ export class UserStateWebsocketGateway implements OnGatewayConnection, OnGateway
             return null;
         }
         const jwtSecret = this.configService.getOrThrow("USER_AUTH_JWT_SECRET");
-        const user = await this.jwtService.verifyAsync(token, {
+        const user: UserDomainInterface = await this.jwtService.verifyAsync(token, {
             secret: jwtSecret,
         });
 

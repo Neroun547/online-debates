@@ -102,8 +102,8 @@ export class AuthService {
         };
     }
     private checkPassword(hash: string, password: string): boolean {
-        const hashKey = this.configService.getOrThrow("PASSWORD_HASH_KEY");
-        const hashAlg = this.configService.getOrThrow("PASSWORD_HASH_ALGORITHM");
+        const hashKey: string = this.configService.getOrThrow("PASSWORD_HASH_KEY");
+        const hashAlg: string = this.configService.getOrThrow("PASSWORD_HASH_ALGORITHM");
 
         const passwordToHash = createHmac(hashAlg, hashKey).update(password).digest("hex");
 

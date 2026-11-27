@@ -38,8 +38,8 @@ export class AdminAuthService {
     }
 
     validatePassword(password: string, hash: string): boolean {
-        const hashAlg = this.configService.getOrThrow("ADMIN_AUTH_HASH_ALGORITHM");
-        const hashKey = this.configService.getOrThrow("ADMIN_AUTH_PASSWORD_SECRET");
+        const hashAlg: string = this.configService.getOrThrow("ADMIN_AUTH_HASH_ALGORITHM");
+        const hashKey: string = this.configService.getOrThrow("ADMIN_AUTH_PASSWORD_SECRET");
 
         const passwordToHash = createHmac(hashAlg, hashKey).update(password).digest("hex");
 

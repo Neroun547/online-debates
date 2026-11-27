@@ -14,7 +14,7 @@ export class AdminAuthController {
 
     @UseGuards(AdminAuthGuard)
     @Get()
-    async isAuth() {
+    isAuth() {
         return;
     }
 }

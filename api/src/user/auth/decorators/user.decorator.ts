@@ -1,9 +1,10 @@
 import { createParamDecorator, ExecutionContext, UnauthorizedException } from "@nestjs/common";
 import { UserDomainInterface } from "src/db/user/interfaces/user.interfaces";
+import { AuthUserRequest } from "../auth.guard";
 
 export const User = createParamDecorator<UserDomainInterface>(
     (data: unknown, ctx: ExecutionContext): UserDomainInterface => {
-        const request = ctx.switchToHttp().getRequest();
+        const request: AuthUserRequest = ctx.switchToHttp().getRequest();
 
         if (!request.user) {
             throw new UnauthorizedException();

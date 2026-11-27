@@ -50,8 +50,8 @@ export class AdminService {
         if (!isOldPasswordValid) {
             throw new ForbiddenException({ message: "Old password not valid" });
         }
-        const hashAlg = this.configService.getOrThrow("ADMIN_AUTH_HASH_ALGORITHM");
-        const hashKey = this.configService.getOrThrow("ADMIN_AUTH_PASSWORD_SECRET");
+        const hashAlg: string = this.configService.getOrThrow("ADMIN_AUTH_HASH_ALGORITHM");
+        const hashKey: string = this.configService.getOrThrow("ADMIN_AUTH_PASSWORD_SECRET");
 
         const newPasswordHash = createHmac(hashAlg, hashKey)
             .update(params.newPassword)

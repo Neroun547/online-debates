@@ -21,11 +21,11 @@ export class WebRTCController {
     ) {}
 
     @Get("producer-data")
-    async getProducerData(
+    getProducerData(
         @Param("sessionId", new ParseIntPipe()) sessionId: number,
         @User() user: UserDomainInterface,
     ) {
-        return await this.webRTCService.getProducerData(user.id, sessionId);
+        return this.webRTCService.getProducerData(user.id, sessionId);
     }
 
     @Post("init")

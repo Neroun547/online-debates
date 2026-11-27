@@ -93,8 +93,8 @@ export class UserService {
         if (!userInDb) {
             throw new NotFoundException({ message: "User not found" });
         }
-        const passwordHashAlg = this.configService.getOrThrow("PASSWORD_HASH_ALGORITHM");
-        const passwordHashKey = this.configService.getOrThrow("PASSWORD_HASH_KEY");
+        const passwordHashAlg: string = this.configService.getOrThrow("PASSWORD_HASH_ALGORITHM");
+        const passwordHashKey: string = this.configService.getOrThrow("PASSWORD_HASH_KEY");
 
         const oldPasswordHash = createHmac(passwordHashAlg, passwordHashKey)
             .update(params.oldPassword)
@@ -236,7 +236,7 @@ export class UserService {
         }
         try {
             parsedDataFromCache = JSON.parse(dataInCache as string);
-        } catch (error) {
+        } catch {
             throw new InternalServerErrorException({
                 message: "Parse data from cache error",
             });

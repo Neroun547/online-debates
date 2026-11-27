@@ -188,7 +188,7 @@ export class SessionsGateway implements OnGatewayConnection, OnGatewayDisconnect
                 sessionId: sessionId,
                 date: payload.date,
             });
-        } catch (error) {
+        } catch {
             throw new WsException("Save message error");
         }
         this.server
@@ -225,9 +225,10 @@ export class SessionsGateway implements OnGatewayConnection, OnGatewayDisconnect
                 : sessionInDb?.creator;
 
         if (sendToUser) {
-            const joinSessionMailFrom = this.configService.getOrThrow("JOIN_SESSION_MAIL_FROM");
-            const baseSessionLink = this.configService.getOrThrow("BASE_SESSION_LINK");
-            const userInSessionOnlineCacheTTL = this.configService.getOrThrow(
+            const joinSessionMailFrom: string =
+                this.configService.getOrThrow("JOIN_SESSION_MAIL_FROM");
+            const baseSessionLink: string = this.configService.getOrThrow("BASE_SESSION_LINK");
+            const userInSessionOnlineCacheTTL: string = this.configService.getOrThrow(
                 "USER_IN_SESSION_ONLINE_TTL",
             );
 

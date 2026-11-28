@@ -47,7 +47,6 @@ export default defineNuxtPlugin((nuxtApp): SocketPluginResult => {
 			}
 
 			if (isAuth && userStore.getToken && !userStateSocket.connected) {
-				console.log("User state socket connect");
 				userStateSocket.connect();
 			} else if (!isAuth && userStateSocket.connected) {
 				userStateSocket.disconnect();

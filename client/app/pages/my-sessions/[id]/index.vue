@@ -292,6 +292,14 @@ async function createConsumer(payload: NewProducerPayload) {
 		removeConsumer();
 		throw new Error(sessionsStore.errorMessage ?? "Failed to resume consumer");
 	}
+	
+	remoteVideoElement?.value?.play()
+	.then(() => {
+		console.log("Remote video played successfully")
+	})
+	.catch(error => {
+		console.log("Remote video play error", error);
+	});
 }
 
 async function getRecvTransport(
@@ -441,6 +449,14 @@ async function createSendTransport() {
 
 			if (localVideoElement.value) {
 				localVideoElement.value.srcObject = localStream;
+
+				localVideoElement.value.play()
+				.then(() => {
+					console.log("Local video played successfully");
+				})
+				.catch(error => {
+					console.log("Local video play error", error);
+				});
 			}
 			const videoTrack = localStream.getVideoTracks()[0];
 			const audioTrack = localStream.getAudioTracks()[0];

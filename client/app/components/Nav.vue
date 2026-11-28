@@ -17,7 +17,7 @@
 			>
 				<UIcon name="lucide:menu" class="text-black" />
 			</button>
-			<div :class="[appStore.isSideNavHidden ? '' : 'max-[1300px]:ml-5']">
+			<div :class="[appStore.isSideNavHidden ? '' : 'max-[1300px]:ml-5 max-[400px]:ml-1 max-[400px]:text-sm']">
 				{{ isUserOnlineText }}
 			</div>
 			<div class="ml-3">
@@ -25,6 +25,9 @@
 			</div>
 		</div>
 		<div class="flex items-center mr-2">
+			<div class="mr-5 max-[400px]:mr-2">
+				<LanguageSelect/>
+			</div>
 			<div>
 				<ULink to="/settings">
 					<UIcon name="lucide:settings" class="h-[24px] w-[24px]" />

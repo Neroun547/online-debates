@@ -224,6 +224,10 @@
 		}
 	},
 	"userSlots": {
+		"schedule": {
+			"title": "Slots schedule",
+			"hint": "Tip: You can enable a day of the week and create a time slot when others can book a session with you."
+		},
 		"title": "My slots",
 		"category": "Category",
 		"subject": "Subject",

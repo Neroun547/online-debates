@@ -45,6 +45,8 @@
 		<div :class="[isSlotsBlockDisabled ? 'blur-sm' : '']">
 			<div class="mt-10">
 				<div class="border rounded border-gray-300 shadow">
+					<h2 class="text-2xl p-5">{{ $t("userSlots.schedule.title") }}</h2>
+					<p class="text-sm p-5 pt-0 font-bold italic">{{ $t("userSlots.schedule.hint") }}</p>
 					<div v-for="slot in slots" class="p-5 border-b-gray-300 border-b">
 						<div class="flex">
 							<UCheckbox

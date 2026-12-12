@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run lint:*)",
+      "Bash(npm run format:*)",
+      "Bash(npm run test:*)",
+      "Bash(npm run typecheck:*)",
+      "Bash(npx eslint:*)",
+      "Bash(npx nuxt typecheck:*)"
+    ],
+    "deny": ["Read(**/.env)", "Read(**/.env.*)"]
+  }
+}

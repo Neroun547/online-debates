@@ -6,15 +6,20 @@ import type { GetMessagesResponseInterface } from "./interfaces/get-messages-res
 export const useSupportStore = defineStore("support", {
     state: (): BaseStoreInterface => ({
         isError: false,
-        errorMessage: undefined
+        errorMessage: undefined,
     }),
     actions: {
-        async getMessages(params: GetMessagesRequestInterface): Promise<undefined | GetMessagesResponseInterface> {
-            try {   
+        async getMessages(
+            params: GetMessagesRequestInterface,
+        ): Promise<undefined | GetMessagesResponseInterface> {
+            try {
                 this.clearError();
 
-                return await useApiFetch<GetMessagesResponseInterface>(`/admin/support/?page=${params.page}&limit=${params.limit}`, { method: "GET" });
-            } catch(error: any) {
+                return await useApiFetch<GetMessagesResponseInterface>(
+                    `/admin/support/?page=${params.page}&limit=${params.limit}`,
+                    { method: "GET" },
+                );
+            } catch (error: any) {
                 this.setError(error.response._data.message);
             }
         },
@@ -25,7 +30,6 @@ export const useSupportStore = defineStore("support", {
         setError(error: any) {
             this.isError = true;
             this.errorMessage = getErrorMessage(error);
-        }
-    }
+        },
+    },
 });
-

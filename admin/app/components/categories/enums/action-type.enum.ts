@@ -1,5 +1,4 @@
 export enum ActionType {
-    update="UPDATE",
-    delete="DELETE"
+    update = "UPDATE",
+    delete = "DELETE",
 }
-

@@ -13,23 +13,26 @@ export const useAuthStore = defineStore("auth", {
         userId: 0,
         isError: false,
         errorMessage: "",
-        isAuth: false
+        isAuth: false,
     }),
     actions: {
         async auth(data: AuthRequestInterface) {
             try {
                 this.clearErrorState();
 
-                const response = await useApiFetch<AuthResponseInterface>("/admin/auth", { method: "POST", body: { email: data.email, password: data.password } });
+                const response = await useApiFetch<AuthResponseInterface>("/admin/auth", {
+                    method: "POST",
+                    body: { email: data.email, password: data.password },
+                });
 
-                if(response) {
+                if (response) {
                     this.setIsAuth(true);
                     this.setToken(response.token);
-                
+
                     this.email = response.email;
                     this.userId = response.id;
                 }
-            } catch(error: any) {
+            } catch (error: any) {
                 this.setError(error.response._data.message);
             }
         },
@@ -38,18 +41,21 @@ export const useAuthStore = defineStore("auth", {
                 this.clearErrorState();
 
                 await useApiFetch("/admin/auth", { method: "GET" });
-            } catch(error: any) {
+            } catch (error: any) {
                 this.setError(error.response._data.message);
             }
         },
         async changeEmail(newEmail: string) {
             try {
-                this.clearErrorState(),
+                this.clearErrorState();
 
-                await useApiFetch("/admin/email", { method: "PATCH", body: { email: newEmail } });
+                await useApiFetch("/admin/email", {
+                    method: "PATCH",
+                    body: { email: newEmail },
+                });
 
                 this.email = newEmail;
-            } catch(error: any) {
+            } catch (error: any) {
                 this.setError(error.response._data.message);
             }
         },
@@ -58,7 +64,7 @@ export const useAuthStore = defineStore("auth", {
                 this.clearErrorState();
 
                 await useApiFetch("/admin/password", { method: "PATCH", body: params });
-            } catch(error: any) {
+            } catch (error: any) {
                 this.setError(error.response._data.message);
             }
         },
@@ -81,14 +87,13 @@ export const useAuthStore = defineStore("auth", {
         clearErrorState() {
             this.isError = false;
             this.errorMessage = "";
-        }
+        },
     },
     getters: {
-        getToken: (state) => state.token
+        getToken: (state) => state.token,
     },
     persist: {
         storage: piniaPluginPersistedstate.localStorage(),
         pick: ["token", "email", "userId", "isAuth"],
     },
 });
-

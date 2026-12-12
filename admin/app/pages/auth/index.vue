@@ -1,23 +1,23 @@
 <template>
-  <div>
-    <BaseUserCredentialsForm
-      title="Log in"
-      submit-button-label="Log in"
-      :form-fields="formFields"
-      v-model:form-state="formState"
-      class="m-auto mt-50"
-      @submit="auth"
-      :show-error-message="isError"
-      :error-message="errorMessage"
-      :is-loading="isLoading"
-      :show-success-message="isSuccess"
-      :success-message="successMessage"
-    />
-  </div>
+    <div>
+        <BaseUserCredentialsForm
+            v-model:form-state="formState"
+            title="Log in"
+            submit-button-label="Log in"
+            :form-fields="formFields"
+            class="m-auto mt-50"
+            :show-error-message="isError"
+            :error-message="errorMessage"
+            :is-loading="isLoading"
+            :show-success-message="isSuccess"
+            :success-message="successMessage"
+            @submit="auth"
+        />
+    </div>
 </template>
 <script setup lang="ts">
 import BaseUserCredentialsForm, {
-  type FormFieldItem,
+    type FormFieldItem,
 } from "~/components/BaseUserCredentialsForm.vue";
 import { useAuthStore } from "../../store/auth/auth.store";
 
@@ -27,25 +27,25 @@ const authStore = useAuthStore();
 
 const isLoading = ref<boolean>(false);
 const formState = ref({
-  email: "",
-  password: "",
+    email: "",
+    password: "",
 });
 
 const formFields: FormFieldItem[] = [
-  {
-    name: "email",
-    value: "",
-    type: "text",
-    placeholder: "Email",
-    label: "Email",
-  },
-  {
-    name: "password",
-    value: "",
-    type: "password",
-    placeholder: "Password",
-    label: "Password",
-  },
+    {
+        name: "email",
+        value: "",
+        type: "text",
+        placeholder: "Email",
+        label: "Email",
+    },
+    {
+        name: "password",
+        value: "",
+        type: "password",
+        placeholder: "Password",
+        label: "Password",
+    },
 ];
 
 const isError = ref<boolean>(false);
@@ -55,33 +55,33 @@ const isSuccess = ref<boolean>(false);
 const successMessage = ref<string>("");
 
 function clearSuccessAndErrorState() {
-  isError.value = false;
-  isSuccess.value = false;
+    isError.value = false;
+    isSuccess.value = false;
 
-  errorMessage.value = "";
-  successMessage.value = "";
+    errorMessage.value = "";
+    successMessage.value = "";
 }
 
 async function auth() {
-  isLoading.value = true;
+    isLoading.value = true;
 
-  clearSuccessAndErrorState();
+    clearSuccessAndErrorState();
 
-  await authStore.auth({
-    email: formState.value.email,
-    password: formState.value.password,
-  });
+    await authStore.auth({
+        email: formState.value.email,
+        password: formState.value.password,
+    });
 
-  isLoading.value = false;
+    isLoading.value = false;
 
-  if (authStore.isError) {
-    isError.value = true;
-    errorMessage.value = authStore.errorMessage ?? "";
-  } else {
-    isSuccess.value = true;
-    successMessage.value = "Auth success";
+    if (authStore.isError) {
+        isError.value = true;
+        errorMessage.value = authStore.errorMessage ?? "";
+    } else {
+        isSuccess.value = true;
+        successMessage.value = "Auth success";
 
-    router.push("/");
-  }
+        router.push("/");
+    }
 }
 </script>

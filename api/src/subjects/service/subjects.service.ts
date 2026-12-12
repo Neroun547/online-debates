@@ -73,6 +73,26 @@ export class SubjectsService {
             isLoadMoreAvailable: countByCategory > currentSkipElements,
         };
     }
+    async getUserSubjects(params: {
+        userId: number;
+        page: number;
+        limit: number;
+        categoryId?: number;
+    }): Promise<GetByCategoryIdWithCategoryAndUserResponseDto> {
+        const currentSkipElements = params.page * params.limit;
+        const count = await this.getCountByCategoryIdAndUserId(params.categoryId, params.userId);
+        const data = await this.subjectsServiceDb.findWithCategoryTranslatesAndUserByUserId(
+            params.userId,
+            params.page,
+            params.limit,
+            params.categoryId,
+        );
+
+        return {
+            data: data,
+            isLoadMoreAvailable: count > currentSkipElements,
+        };
+    }
     async createSubject(name: string, categoryId: number, userId: number | null) {
         const categoryInDb = await this.categoryServiceDb.findById(categoryId);
 

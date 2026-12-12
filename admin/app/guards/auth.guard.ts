@@ -5,8 +5,7 @@ export async function authGuard() {
 
     await authStore.checkAuth();
 
-    if(authStore.isError) {
+    if (authStore.isError) {
         window.location.href = "/auth";
     }
 }
-

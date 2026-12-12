@@ -3,4 +3,3 @@ export interface AuthResponseInterface {
     email: string;
     id: number;
 }
-

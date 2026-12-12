@@ -23,4 +23,3 @@ export interface GetSubjectsResponseInterface {
     data: SubjectItem[];
     count: number;
 }
-

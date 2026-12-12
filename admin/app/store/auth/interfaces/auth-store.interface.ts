@@ -1,9 +1,9 @@
 import type { BaseStoreInterface } from "../../interfaces/base-store.interface";
 
 export enum UserStatus {
-    ONLINE="online",
-    BUSY="busy",
-    OFFLINE="offline"
+    ONLINE = "online",
+    BUSY = "busy",
+    OFFLINE = "offline",
 }
 
 export interface AuthStoreInterface extends BaseStoreInterface {
@@ -12,4 +12,3 @@ export interface AuthStoreInterface extends BaseStoreInterface {
     userId: number;
     isAuth: boolean;
 }
-

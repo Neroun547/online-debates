@@ -12,10 +12,10 @@ export class UsersSubjectsController {
 
     @Get()
     async getUserSubjects(@User() user: UserDomainInterface, @Query() query: GetSubjectsDto) {
-        return await this.subjectsService.getByCategoryIdWithCategoryAndUser({
+        return await this.subjectsService.getUserSubjects({
+            userId: user.id,
             page: query.page,
             limit: query.limit,
-            userId: user.id,
             categoryId: query.categoryId,
         });
     }

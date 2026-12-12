@@ -7,6 +7,3 @@ export interface CreateUserRequestInterface {
     description?: string;
     sex: "male" | "female";
 }
-
-
-

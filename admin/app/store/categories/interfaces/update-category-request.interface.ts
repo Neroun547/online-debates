@@ -5,4 +5,3 @@ export interface UpdateCategoryRequestDto {
     translateNameRu: string;
     emoji?: string;
 }
-

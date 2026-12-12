@@ -8,7 +8,7 @@ import type { CreateCategoryRequestInterface } from "./interfaces/create-categor
 export const useCategoriesStore = defineStore("categories", {
     state: (): BaseStoreInterface => ({
         isError: false,
-        errorMessage: undefined
+        errorMessage: undefined,
     }),
     actions: {
         async createCategory(data: CreateCategoryRequestInterface) {
@@ -16,7 +16,7 @@ export const useCategoriesStore = defineStore("categories", {
                 this.clearError();
 
                 await useApiFetch("/admin/categories", { method: "POST", body: data });
-            } catch(error: any) {
+            } catch (error: any) {
                 this.setError(error.response._data.message);
             }
         },
@@ -24,16 +24,22 @@ export const useCategoriesStore = defineStore("categories", {
             try {
                 this.clearError();
 
-                if(!searchName) {
-                    const response = await useApiFetch<GetCategoriesResponseInterface>(`/admin/categories?page=${page}&limit=${limit}`, { method: "GET" });
+                if (!searchName) {
+                    const response = await useApiFetch<GetCategoriesResponseInterface>(
+                        `/admin/categories?page=${page}&limit=${limit}`,
+                        { method: "GET" },
+                    );
 
                     return response;
                 } else {
-                    const response = await useApiFetch<GetCategoriesResponseInterface>(`/admin/categories?page=${page}&limit=${limit}&searchName=${searchName}`, { method: "GET" });
+                    const response = await useApiFetch<GetCategoriesResponseInterface>(
+                        `/admin/categories?page=${page}&limit=${limit}&searchName=${searchName}`,
+                        { method: "GET" },
+                    );
 
                     return response;
                 }
-            } catch(error: any) {
+            } catch (error: any) {
                 this.setError(error.response._data.message);
             }
         },
@@ -42,7 +48,7 @@ export const useCategoriesStore = defineStore("categories", {
                 this.clearError();
 
                 await useApiFetch(`/admin/categories/` + id, { method: "DELETE" });
-            } catch(error: any) {
+            } catch (error: any) {
                 this.setError(error.response._data.message);
             }
         },
@@ -51,7 +57,7 @@ export const useCategoriesStore = defineStore("categories", {
                 this.clearError();
 
                 await useApiFetch(`/admin/categories/` + id, { method: "PUT", body: data });
-            } catch(error: any) {
+            } catch (error: any) {
                 this.setError(error);
             }
         },
@@ -62,7 +68,6 @@ export const useCategoriesStore = defineStore("categories", {
         setError(error: any) {
             this.isError = true;
             this.errorMessage = getErrorMessage(error);
-        }
-    }
+        },
+    },
 });
-

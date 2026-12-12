@@ -7,7 +7,7 @@ import type { UpdateUserInterface } from "./interfaces/update-user-request.inter
 export const useUsersStore = defineStore("users", {
     state: (): BaseStoreInterface => ({
         isError: false,
-        errorMessage: undefined
+        errorMessage: undefined,
     }),
     actions: {
         async getUsers(params: {
@@ -20,11 +20,13 @@ export const useUsersStore = defineStore("users", {
 
                 let query = `?page=${params.page}&limit=${params.limit}`;
 
-                if(params.searchUsername) {
+                if (params.searchUsername) {
                     query += "&searchUsername=" + params.searchUsername;
                 }
-                return await useApiFetch<GetUsersResponseInterface>("/admin/users" + query, { method: "GET" });
-            } catch(error: any) {
+                return await useApiFetch<GetUsersResponseInterface>("/admin/users" + query, {
+                    method: "GET",
+                });
+            } catch (error: any) {
                 this.setError(error.response._data.message);
             }
         },
@@ -33,18 +35,21 @@ export const useUsersStore = defineStore("users", {
                 this.clearError();
 
                 await useApiFetch("/admin/users/" + params.id, {
-                    method: "PUT", 
+                    method: "PUT",
                     body: {
                         username: params.username,
                         email: params.email,
                         timezone: params.timezone,
-                        password: (params.password && params.password.length >= 8) ? params.password : undefined,
+                        password:
+                            params.password && params.password.length >= 8
+                                ? params.password
+                                : undefined,
                         age: params.age,
                         description: params.description,
-                        sex: params.sex
-                    } 
-                })
-            } catch(error: any) {
+                        sex: params.sex,
+                    },
+                });
+            } catch (error: any) {
                 this.setError(error.response._data.message);
             }
         },
@@ -53,7 +58,7 @@ export const useUsersStore = defineStore("users", {
                 this.clearError();
 
                 await useApiFetch("/admin/users/" + userId, { method: "DELETE" });
-            } catch(error: any) {   
+            } catch (error: any) {
                 this.setError(error.response._data.message);
             }
         },
@@ -62,7 +67,7 @@ export const useUsersStore = defineStore("users", {
                 this.clearError();
 
                 await useApiFetch("/admin/users/", { method: "POST", body: data });
-            } catch(error: any) {
+            } catch (error: any) {
                 this.setError(error.response._data.message);
             }
         },
@@ -73,6 +78,6 @@ export const useUsersStore = defineStore("users", {
         setError(error: any) {
             this.isError = true;
             this.errorMessage = getErrorMessage(error);
-        }
-    }
+        },
+    },
 });

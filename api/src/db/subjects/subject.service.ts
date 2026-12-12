@@ -98,6 +98,27 @@ export class SubjectServiceDb {
 
         return data.map((item) => SubjectMapper.toDomain(item));
     }
+    async findWithCategoryTranslatesAndUserByUserId(
+        userId: number,
+        page: number,
+        limit: number,
+        categoryId?: number,
+    ): Promise<SubjectDomainInterface[]> {
+        const data = await this.repository.find({
+            relations: {
+                category: { translates: true },
+                user: true,
+            },
+            where: {
+                userId: userId,
+                categoryId: categoryId,
+            },
+            take: limit,
+            skip: (page - 1) * limit,
+        });
+
+        return data.map((item) => SubjectMapper.toDomain(item));
+    }
     async findById(id: number): Promise<SubjectDomainInterface | null> {
         const data = await this.repository.findOne({ where: { id: id } });
 

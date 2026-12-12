@@ -1,12 +1,11 @@
 // @ts-check
+import eslintPluginPrettierRecommended from "eslint-plugin-prettier/recommended";
 import withNuxt from "./.nuxt/eslint.config.mjs";
 
-export default withNuxt({
-	rules: {
-		"@stylistic/indent": ["error", "tab", { SwitchCase: 1 }],
-		"@stylistic/indent-binary-ops": ["error", "tab"],
-		"@stylistic/no-tabs": "off",
-		"@stylistic/quotes": ["error", "double", { avoidEscape: true }],
-		"vue/html-indent": "off"
-	}
+export default withNuxt(eslintPluginPrettierRecommended, {
+    rules: {
+        "@typescript-eslint/no-explicit-any": "off",
+        "prettier/prettier": ["error", { endOfLine: "auto" }],
+        "vue/multi-word-component-names": "off",
+    },
 });

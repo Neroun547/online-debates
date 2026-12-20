@@ -24,6 +24,8 @@ import { Messages } from "./db/messages/messages.entity";
 import { SupportModule } from "./support/support.module";
 import { Support } from "./db/support/support.entity";
 import { CategoriesTranslates } from "./db/translates/categories/categories-translates.entity";
+import { Post } from "./db/posts/post.entity";
+import { PostsModule } from "./posts/posts.module";
 
 @Module({
     imports: [
@@ -50,6 +52,7 @@ import { CategoriesTranslates } from "./db/translates/categories/categories-tran
                 Messages,
                 Support,
                 CategoriesTranslates,
+                Post,
             ],
             type: "mariadb",
         }),
@@ -61,6 +64,7 @@ import { CategoriesTranslates } from "./db/translates/categories/categories-tran
         SlotsModule,
         SessionsModule,
         SupportModule,
+        PostsModule,
     ],
     controllers: [AppController],
     providers: [AppService],

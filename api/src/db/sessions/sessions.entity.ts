@@ -11,6 +11,7 @@ import { User } from "../user/user.entity";
 import { Slots } from "../slots/slots.entity";
 import { Messages } from "../messages/messages.entity";
 import { Subject } from "../subjects/subject.entity";
+import { Post } from "../posts/post.entity";
 
 export enum SessionsStatus {
     BOOKED = "booked",
@@ -23,8 +24,8 @@ export class Sessions {
     @PrimaryGeneratedColumn()
     id!: number;
 
-    @Column({ nullable: true })
-    slotId!: number | null;
+    @Column()
+    slotId!: number;
 
     @Column({
         type: "enum",
@@ -43,6 +44,9 @@ export class Sessions {
 
     @Column({ nullable: true })
     subjectId!: number;
+
+    @Column()
+    postId!: number;
 
     @ManyToOne(() => Subject, {
         nullable: true,
@@ -69,11 +73,17 @@ export class Sessions {
     @OneToOne(() => Slots, (slot) => slot.id, {
         onDelete: "CASCADE",
         onUpdate: "CASCADE",
-        nullable: true,
     })
     @JoinColumn({ name: "slotId" })
     slot!: Slots;
 
     @OneToMany(() => Messages, (messages: Messages) => messages.session)
     messages!: Messages[];
+
+    @ManyToOne(() => Post, (post) => post.sessions, {
+        onDelete: "CASCADE",
+        onUpdate: "CASCADE",
+    })
+    @JoinColumn({ name: "postId" })
+    post!: Post;
 }

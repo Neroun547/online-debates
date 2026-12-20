@@ -12,7 +12,6 @@ export interface UserInterface {
     timezone: string;
     language: string | null;
     avatarFilename: string | null;
-    isAvailableForPermanentSessions: boolean;
     age: number;
     sex: UserSex;
     description: string | null;
@@ -28,7 +27,6 @@ export interface UserWithSecureParams {
     timezone: string;
     language: string | null;
     avatarFilename: string | null;
-    isAvailableForPermanentSessions: boolean;
     age: number;
     description: string | null;
     sex: UserSex;
@@ -46,7 +44,6 @@ export interface UpdateUserInterface {
     timezone?: string;
     language?: string | null;
     avatarFilename?: string | null;
-    isAvailableForPermanentSessions?: boolean;
     age?: number;
     description?: string;
     sex?: UserSex;
@@ -61,7 +58,6 @@ export interface UserDomainInterface {
     timezone: string;
     language: string | null;
     avatarFilename: string | null;
-    isAvailableForPermanentSessions: boolean;
     age: number;
     description: string | null;
     sex: UserSex;

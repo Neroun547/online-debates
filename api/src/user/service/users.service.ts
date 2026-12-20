@@ -50,7 +50,6 @@ export class UserService {
             age: user.age,
             subjects: user.subjects,
             email: user.email,
-            isAvailableForPermanentSessions: user.isAvailableForPermanentSessions,
             timezone: user.timezone,
             status: user.status,
             sex: user.sex,
@@ -116,7 +115,6 @@ export class UserService {
         email?: string;
         username?: string;
         timezone?: string;
-        isAvailableForPermanentSessions?: boolean;
         oldUsername: string;
         oldEmail: string;
         oldTimeZone: string;
@@ -183,9 +181,6 @@ export class UserService {
         if (params.timezone && params.timezone !== params.oldTimeZone) {
             updateData.timezone = params.timezone;
         }
-        if (typeof params.isAvailableForPermanentSessions === "boolean") {
-            updateData.isAvailableForPermanentSessions = params.isAvailableForPermanentSessions;
-        }
         if (Object.keys(updateData).length) {
             if (updateData.username) {
                 const userWithTheSameUsernameInDb =
@@ -213,10 +208,6 @@ export class UserService {
                 params.timezone && params.timezone !== params.oldTimeZone
                     ? params.timezone
                     : params.oldTimeZone,
-            isAvailableForPermanentSessions:
-                typeof params.isAvailableForPermanentSessions === "boolean"
-                    ? params.isAvailableForPermanentSessions
-                    : userInDb.isAvailableForPermanentSessions,
             language: userInDb.language,
             status: userInDb.status,
             avatarFilename: userInDb.avatarFilename,
@@ -258,7 +249,6 @@ export class UserService {
             email: parsedDataFromCache.email,
             username: userInDb.username,
             timezone: userInDb.timezone,
-            isAvailableForPermanentSessions: userInDb.isAvailableForPermanentSessions,
             language: userInDb.language,
             status: userInDb.status,
             avatarFilename: userInDb.avatarFilename,
@@ -314,7 +304,6 @@ export class UserService {
             status: UserStatus.OFFLINE,
             timezone: params.timezone,
             language: null,
-            isAvailableForPermanentSessions: true,
             avatarFilename: null,
             age: params.age,
             description: params.description ? params.description : null,
@@ -450,7 +439,6 @@ export class UserService {
                 timezone: user.timezone,
                 language: user.language,
                 avatarFilename: filename,
-                isAvailableForPermanentSessions: user.isAvailableForPermanentSessions,
                 age: user.age,
                 description: user.description,
                 sex: user.sex,

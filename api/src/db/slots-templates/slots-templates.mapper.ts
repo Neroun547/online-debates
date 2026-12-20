@@ -13,6 +13,7 @@ export class SlotsTemplatesMapper {
             endTime: params.endTime,
             userId: params.userId,
             subjectId: params.subjectId,
+            postId: params.postId,
             lastSlotCreation: params.lastSlotCreation,
         };
     }

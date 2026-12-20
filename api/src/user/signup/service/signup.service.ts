@@ -56,7 +56,6 @@ export class SignupService {
                 isConfirmed: false,
                 status: UserStatus.OFFLINE,
                 timezone: body.timezone,
-                isAvailableForPermanentSessions: true,
                 language: null,
                 avatarFilename: null,
                 description: body.description ? body.description : null,

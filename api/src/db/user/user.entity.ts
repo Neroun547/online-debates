@@ -3,6 +3,7 @@ import { Subject } from "../subjects/subject.entity";
 import { Slots } from "../slots/slots.entity";
 import { SlotsLock } from "../slots-lock/slots-lock.entity";
 import { Messages } from "../messages/messages.entity";
+import { Post } from "../posts/post.entity";
 
 export enum UserStatus {
     ONLINE = "online",
@@ -42,9 +43,6 @@ export class User {
     @Column({ type: "varchar", length: 50, nullable: true })
     timezone!: string;
 
-    @Column({ type: "bool", default: true })
-    isAvailableForPermanentSessions!: boolean;
-
     @Column({ nullable: true, type: "varchar" })
     language!: string | null;
 
@@ -71,4 +69,7 @@ export class User {
 
     @OneToMany(() => Messages, (messages: Messages) => messages.user)
     messages?: Messages[];
+
+    @OneToMany(() => Post, (posts: Post) => posts.user)
+    posts?: Post[];
 }

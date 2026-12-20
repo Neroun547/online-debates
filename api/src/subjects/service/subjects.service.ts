@@ -36,7 +36,6 @@ export class SubjectsService {
             }
             return {
                 ...user,
-                isAvailableForPermanentSessions: user.isAvailableForPermanentSessions,
             };
         });
     }

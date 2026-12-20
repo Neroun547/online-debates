@@ -130,7 +130,6 @@ export class UserController {
             oldEmail: user.email,
             oldUsername: user.username,
             oldTimeZone: user.timezone,
-            isAvailableForPermanentSessions: body.isAvailableForPermanentSessions,
         });
 
         return { token: result.token, isMailSent: result.isMailSent };
@@ -166,7 +165,6 @@ export class UserController {
             username: user.username,
             email: user.email,
             timezone: user.timezone,
-            isAvailableForPermanentSessions: user.isAvailableForPermanentSessions,
             age: user.age,
             description: user.description,
             sex: user.sex,

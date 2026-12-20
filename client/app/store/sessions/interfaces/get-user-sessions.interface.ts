@@ -33,7 +33,7 @@ export interface UserSessionInterface {
     isAnotherUserInSession: boolean;
     creator?: SessionUserInterface;
     customer?: SessionUserInterface;
-    slot?: SessionSlotInterface;
+    slot: SessionSlotInterface;
 }
 
 export interface GetUserSessionsRequestInterface {

@@ -128,19 +128,6 @@
                             >
                                 <TimezoneSelect v-model="user.timezone" />
                             </UFormField>
-                            <UFormField
-                                :label="$t('settings.availableForPermanentSessions')"
-                                name="isAvailableForPermanentSessions"
-                                class="mt-5 w-full"
-                            >
-                                <USwitch
-                                    v-model="user.isAvailableForPermanentSessions"
-                                    color="success"
-                                />
-                                <p class="italic mt-5 text-xs">
-                                    {{ $t("settings.permanentSessionsDescription") }}
-                                </p>
-                            </UFormField>
 
                             <div class="mt-5">
                                 <label for="" class="text-sm font-bold">
@@ -261,7 +248,6 @@ const updateEmailUserSchema = z.object({
     email: z.string().email(),
     username: z.string().trim().min(6).max(50),
     timezone: z.string(),
-    isAvailableForPermanentSessions: z.boolean(),
 });
 
 const updatePasswordSchema = computed(() =>
@@ -293,7 +279,6 @@ const user = ref<GetUserInfoResponseInterface>({
     username: "",
     email: "",
     timezone: "",
-    isAvailableForPermanentSessions: true,
     description: "",
     age: 14,
     sex: "male",
@@ -363,7 +348,6 @@ async function getUser() {
         user.value.username = data.username;
         user.value.email = data.email;
         user.value.timezone = data.timezone;
-        user.value.isAvailableForPermanentSessions = data.isAvailableForPermanentSessions;
 
         aboutMySelfFormState.age = data.age;
         aboutMySelfFormState.description = data.description ? data.description : "";
@@ -376,7 +360,6 @@ async function updateUserPersonalInfo() {
         username: user.value.username,
         email: user.value.email,
         timezone: user.value.timezone,
-        isAvailableForPermanentSessions: user.value.isAvailableForPermanentSessions,
     });
 
     isConfirmNewEmailModalShow.value = result.isMailSent;

@@ -7,7 +7,6 @@ export interface FindByIdWithSubjectsResponseDto {
     avatarFilename: string | null;
     age: number;
     email: string;
-    isAvailableForPermanentSessions: boolean;
     timezone: string;
     status: UserStatus;
     sex: UserSex;

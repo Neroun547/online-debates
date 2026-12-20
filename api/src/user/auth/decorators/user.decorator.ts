@@ -15,7 +15,6 @@ export const User = createParamDecorator<UserDomainInterface>(
             email: request.user.email,
             status: request.user.status,
             timezone: request.user.timezone,
-            isAvailableForPermanentSessions: request.user.isAvailableForPermanentSessions,
             language: request.user.language,
             avatarFilename: request.user.avatarFilename,
             age: request.user.age,

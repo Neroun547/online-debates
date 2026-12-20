@@ -4,22 +4,24 @@ import { SlotDomainInterface } from "src/db/slots/interfaces/slots.interfaces";
 
 export interface SessionsInterface {
     id?: number;
-    slotId: number | null;
+    slotId: number;
     status: SessionsStatus;
     creatorId: number;
     customerId: number;
     createdAt: Date | string;
     subjectId: number | null;
+    postId: number;
 }
 
 export interface SessionsDomainInterface {
     id: number;
-    slotId: number | null;
+    slotId: number;
     status: SessionsStatus;
     creatorId: number;
     customerId: number;
     createdAt: Date | string;
     subjectId: number | null;
+    postId: number;
     creator?: UserDomainInterface;
     customer?: UserDomainInterface;
     slot?: SlotDomainInterface;

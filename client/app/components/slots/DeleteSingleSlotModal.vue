@@ -1,8 +1,8 @@
 <template>
     <UModal
         v-model:open="isModalOpen"
-        :title="$t('userSlots.DeleteSingleSlotModal.title')"
-        :description="$t('userSlots.DeleteSingleSlotModal.description')"
+        :title="$t('createPost.DeleteSingleSlotModal.title')"
+        :description="$t('createPost.DeleteSingleSlotModal.description')"
     >
         <template #body>
             <div class="flex gap-3">
@@ -10,7 +10,7 @@
 
                 <div>
                     <p class="text-sm text-gray-700 dark:text-gray-300">
-                        {{ $t("userSlots.DeleteSingleSlotModal.content") }}
+                        {{ $t("createPost.DeleteSingleSlotModal.content") }}
                     </p>
 
                     <dl
@@ -19,7 +19,7 @@
                     >
                         <div v-if="props.startTime" class="flex justify-between gap-6">
                             <dt class="text-gray-500 dark:text-gray-400 max-md:text-xs">
-                                {{ $t("userSlots.DeleteSingleSlotModal.dateFrom") }}
+                                {{ $t("createPost.DeleteSingleSlotModal.dateFrom") }}
                             </dt>
                             <dd class="font-medium text-gray-900 dark:text-white max-md:text-xs">
                                 {{ props.startTime }}
@@ -27,7 +27,7 @@
                         </div>
                         <div v-if="props.endTime" class="flex justify-between gap-6">
                             <dt class="text-gray-500 dark:text-gray-400 max-md:text-xs">
-                                {{ $t("userSlots.DeleteSingleSlotModal.dateTo") }}
+                                {{ $t("createPost.DeleteSingleSlotModal.dateTo") }}
                             </dt>
                             <dd class="font-medium text-gray-900 dark:text-white max-md:text-xs">
                                 {{ props.endTime }}
@@ -41,14 +41,14 @@
         <template #footer>
             <div class="flex w-full justify-end gap-3">
                 <UButton
-                    :label="$t('userSlots.DeleteSingleSlotModal.cancel')"
+                    :label="$t('createPost.DeleteSingleSlotModal.cancel')"
                     color="neutral"
                     variant="outline"
                     class="cursor-pointer max-sm:text-xs"
                     @click="isModalOpen = false"
                 />
                 <UButton
-                    :label="$t('userSlots.DeleteSingleSlotModal.deleteSlot')"
+                    :label="$t('createPost.DeleteSingleSlotModal.deleteSlot')"
                     icon="i-lucide-trash-2"
                     color="error"
                     class="cursor-pointer max-sm:text-xs"

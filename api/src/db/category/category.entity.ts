@@ -1,6 +1,7 @@
 import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from "typeorm";
 import { Subject } from "../subjects/subject.entity";
 import { CategoriesTranslates } from "../translates/categories/categories-translates.entity";
+import { Post } from "../posts/post.entity";
 
 @Entity({ name: "categories" })
 export class Category {
@@ -21,4 +22,7 @@ export class Category {
 
     @OneToMany(() => CategoriesTranslates, (translate: CategoriesTranslates) => translate.category)
     translates!: CategoriesTranslates[];
+
+    @OneToMany(() => Post, (post: Post) => post.category)
+    posts!: Post[];
 }

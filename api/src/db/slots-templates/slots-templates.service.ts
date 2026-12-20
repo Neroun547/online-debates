@@ -2,7 +2,10 @@ import { Injectable } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
 import { SlotsTemplates } from "./slots-templates.entity";
 import { EntityManager, IsNull, Not, Repository } from "typeorm";
-import { SlotsTemplatesInterface } from "./interfaces/slots-templates.interface";
+import {
+    SlotsTemplatesDomainInterface,
+    SlotsTemplatesInterface,
+} from "./interfaces/slots-templates.interface";
 import { SlotsTemplatesMapper } from "./slots-templates.mapper";
 import { Slots } from "../slots/slots.entity";
 import { DateTime } from "luxon";
@@ -206,5 +209,14 @@ export class SlotsTemplatesServiceDb {
             }
         }
         return weekdayArr;
+    }
+
+    async findByUserIdAndPostId(
+        userId: number,
+        postId: number,
+    ): Promise<SlotsTemplatesDomainInterface[]> {
+        const data = await this.repository.find({ where: { userId: userId, postId: postId } });
+
+        return data.map((item) => SlotsTemplatesMapper.toDomain(item));
     }
 }

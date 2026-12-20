@@ -1,5 +1,4 @@
 import { DateTime } from "luxon";
-import { useSessionsStore } from "~/store/sessions/sessions.store";
 import { useSlotsStore } from "~/store/slots/slots.store";
 import type { GetSlotsForBookingResponseInterface } from "~/store/slots/interfaces/get-slots-for-booking-response.interface";
 import type { GetUsersBySubjectResponseInterface } from "~/store/user/interfaces/get-users-by-subject-response.interface";
@@ -14,7 +13,6 @@ export function useBookSession(params: UseBookSessionParams) {
     const { t } = useI18n();
     const toast = useToast();
 
-    const sessionsStore = useSessionsStore();
     const slotsStore = useSlotsStore();
 
     const availableDatesForBookingCalendar = ref();
@@ -122,35 +120,6 @@ export function useBookSession(params: UseBookSessionParams) {
         isBookingButtonLoading.value = false;
     }
 
-    async function startSessionNow(userId: number, subjectId?: number, categoryId?: number) {
-        if (!categoryId && !params.categoryId) {
-            return;
-        }
-        const response = await sessionsStore.startSessionNow({
-            userId,
-            subjectId: params.subjectId ? params.subjectId : Number(subjectId),
-            categoryId: params.categoryId ? params.categoryId : Number(categoryId),
-        });
-
-        if (sessionsStore.isError) {
-            toast.add({
-                title: t("subjects.error"),
-                description: sessionsStore.errorMessage,
-                color: "error",
-            });
-            return;
-        }
-
-        if (response && typeof response.sessionId === "number") {
-            toast.add({
-                title: t("subjects.success"),
-                description: t("subjects.sessionBookedSuccessfully"),
-            });
-
-            window.location.href = "/my-sessions/" + response.sessionId;
-        }
-    }
-
     async function getAvailableDates(
         dateFrom: string,
         dateTo: string,
@@ -192,7 +161,6 @@ export function useBookSession(params: UseBookSessionParams) {
         bookSession,
         loadSlots,
         openBookSessionModal,
-        startSessionNow,
         availableDatesForBookingCalendar,
         defaultSelectedDate: defaultSelectedDate,
     };

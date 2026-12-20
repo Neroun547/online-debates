@@ -25,35 +25,35 @@
             </div>
             <div class="block m-auto mt-5">
                 <ULink
-                    to="/user/slots"
+                    to="/user/create-post"
                     active-class="text-primary"
                     inactive-class="text-black"
                     class="flex items-center"
                 >
                     <UIcon name="lucide:calendar-plus-2" class="block mr-2" />
-                    <div class="text-left w-full">{{ $t("sideNav.mySlots") }}</div>
+                    <div class="text-left w-full">{{ $t("sideNav.createPost") }}</div>
                 </ULink>
             </div>
             <div class="block m-auto mt-5">
                 <ULink
-                    to="/user/subjects"
-                    active-class="text-primary"
-                    inactive-class="text-black"
-                    class="flex items-center"
-                >
-                    <UIcon name="lucide:notebook" class="block mr-2" />
-                    <div class="text-left w-full">{{ $t("sideNav.mySubjects") }}</div>
-                </ULink>
-            </div>
-            <div class="block m-auto mt-5">
-                <ULink
-                    to="/my-sessions"
+                    to="/user/sessions"
                     active-class="text-primary"
                     inactive-class="text-black"
                     class="flex items-center"
                 >
                     <UIcon name="lucide:clipboard-clock" class="block mr-2" />
-                    <div>{{ $t("sideNav.mySessions") }}</div>
+                    <div>{{ $t("sideNav.bookedSessions") }}</div>
+                </ULink>
+            </div>
+            <div class="block m-auto mt-5">
+                <ULink
+                    to="/user/posts"
+                    active-class="text-primary"
+                    inactive-class="text-black"
+                    class="flex items-center"
+                >
+                    <UIcon name="lucide:clipboard-clock" class="block mr-2" />
+                    <div>{{ $t("sideNav.myPosts") }}</div>
                 </ULink>
             </div>
             <div class="block m-auto mt-5">

@@ -53,14 +53,15 @@
         "cancel": "Cancel"
     },
     "sideNav": {
-        "mySlots": "My slots",
+        "createPost": "Create post",
         "mySubjects": "My subjects",
         "categories": "Categories",
-        "mySessions": "My sessions",
+        "bookedSessions": "Booked sessions",
         "settings": "Settings",
         "support": "Support",
         "exit": "Exit",
-        "users": "Users"
+        "users": "Users",
+        "myPosts": "My posts"
     },
     "settings": {
         "title": "Settings",
@@ -68,8 +69,6 @@
         "email": "Email",
         "username": "Username",
         "timezone": "Timezone",
-        "availableForPermanentSessions": "Is available for permanent sessions",
-        "permanentSessionsDescription": "By enabling this option, users can establish a persistent session with you to communicate with you at any time.",
         "language": "Language",
         "savePersonalData": "Save new personal data",
         "changePassword": "Change password",
@@ -126,7 +125,6 @@
         "status": "Status",
         "itsYou": "It's you",
         "bookSession": "Book session",
-        "startSessionNow": "Start session now",
         "error": "Error",
         "success": "Success",
         "sessionBookedSuccessfully": "Session booked successfully",
@@ -180,8 +178,6 @@
         "statusOnline": "Online",
         "statusOffline": "Offline",
         "statusBusy": "Busy",
-        "permanentBookedWithYou": "This is a permanent session. Booked with you at {date}",
-        "permanentCreatedByYou": "This is a permanent session. You created it at {date}",
         "startAt": "Start at {date}",
         "startNow": "Start now",
         "start": "Start",
@@ -192,8 +188,7 @@
         "anotherUserInSession": "The other user is already in the session",
         "anotherUserNotInSession": "The other user is not in the session yet",
         "microphoneOff": "Your microphone was disabled",
-        "anotherUserMicrophoneDisabled": "Microphone was disabled",
-        "permanentSession": "Permanent session"
+        "anotherUserMicrophoneDisabled": "Microphone was disabled"
     },
     "mySubjects": {
         "title": "My subjects",
@@ -230,18 +225,19 @@
             "confirmButtonText": "Delete subject"
         }
     },
-    "userSlots": {
+    "createPost": {
         "schedule": {
             "title": "Slots schedule",
             "hint": "Tip: You can enable a day of the week and create a time slot when others can book a session with you."
         },
-        "title": "My slots",
+        "title": "Create post",
         "category": "Category",
         "subject": "Subject",
+        "description": "Post description",
+        "descriptionPlaceholder": "Tell what you want to discuss in this post...",
         "addSlot": "Add slot",
         "from": "From",
         "to": "To",
-        "saveSchedule": "Save schedule",
         "singleSlots": "Single slots",
         "createSingleSlot": "Create single slot",
         "dateFrom": "Date from",
@@ -256,13 +252,10 @@
         "deleteSingleSlot": "Delete single slot",
         "error": "Error",
         "success": "Success",
-        "deletedSuccessfully": "Deleted successfully",
         "categoryRequired": "Category is required.",
         "subjectRequired": "Subject is required.",
         "timeFromAfterTimeTo": "Start time ({from}) cannot be later than end time ({to}).",
         "timeConflict": "Time conflict: {from}–{to} overlaps with {conflictFrom}–{conflictTo}.",
-        "scheduleSavedSuccessfully": "Schedule saved successfully",
-        "slotCreatedSuccessfully": "Slot created successfully",
         "CreateSingleSlotModal": {
             "title": "Create single slot",
             "timeFrom": "Time from",
@@ -277,7 +270,16 @@
             "dateTo": "Date to",
             "cancel": "Cancel",
             "deleteSlot": "Delete slot"
-        }
+        },
+        "addPost": "Add post",
+        "postCreatedSuccessfully": "Post created successfully",
+        "slotsRequired": "Add at least one slot to the schedule or a single slot.",
+        "fixScheduleErrors": "Fix the errors in the slots schedule.",
+        "noAvailableSlots": "All slots of this post overlap with your other slots or are in the past.",
+        "slotTooShort": "A slot must last at least 10 minutes.",
+        "singleSlotsLimit": "You can add at most {count} single slots.",
+        "singleSlotInPast": "A single slot must start in the future.",
+        "singleSlotTooFar": "A single slot must start within 3 months."
     },
     "sessionChat": {
         "ariaLabel": "Session chat",
@@ -453,5 +455,45 @@
     },
     "privacyPolicy": {
         "title": "Privacy policy"
+    },
+    "subjectSelect": {
+        "placeholder": "Select subject",
+        "searchPlaceholder": "Search subjects...",
+        "searchOrCreatePlaceholder": "Search or type a new subject...",
+        "loadMore": "Load more",
+        "createSubject": "Create subject \"{name}\"",
+        "createHint": "No suitable subject? Type its name to create your own.",
+        "createSuccess": "Success",
+        "createdSuccessfully": "Subject \"{name}\" created and selected",
+        "createdSelectManually": "Subject \"{name}\" created. Select it in the list.",
+        "createError": "Could not create subject"
+    },
+    "myPosts": {
+        "title": "My posts",
+        "edit": "Edit",
+        "delete": "Delete",
+        "noPosts": "You have no posts yet",
+        "noDescription": "No description",
+        "deletePostError": "Failed to delete the post",
+        "deletedSuccessfully": "Post deleted",
+        "deletePostModal": {
+            "title": "Delete post",
+            "description": "This action cannot be undone",
+            "content": "Are you sure you want to delete the post on the subject \"{subject}\"? Its slots and sessions will be deleted too.",
+            "confirmButtonText": "Delete post"
+        }
+    },
+    "common": {
+        "subject": "Subject",
+        "category": "Category"
+    },
+    "editPost": {
+        "title": "Edit post",
+        "backToPosts": "Back to my posts",
+        "notFound": "Post not found",
+        "cancel": "Discard changes",
+        "save": "Save changes",
+        "savedSuccessfully": "Post saved",
+        "loadError": "Failed to load the post"
     }
 }

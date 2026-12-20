@@ -117,13 +117,6 @@
                                     {{ getUserSexLabel(user.sex) }}
                                 </p>
                             </div>
-                            <div
-                                v-if="user.isAvailableForPermanentSessions"
-                                class="mt-3 flex items-center gap-1.5 text-xs font-medium text-emerald-600 dark:text-emerald-400"
-                            >
-                                <UIcon name="lucide:circle-check" class="size-4" />
-                                {{ t("settings.availableForPermanentSessions") }}
-                            </div>
                         </div>
 
                         <div
@@ -137,14 +130,6 @@
                                 @click="openBookSessionModal(user)"
                             >
                                 {{ t("subjects.bookSession") }}
-                            </UButton>
-                            <UButton
-                                v-if="user.isAvailableForPermanentSessions"
-                                icon="lucide:video"
-                                class="cursor-pointer justify-center"
-                                @click="startSessionNow(user.id)"
-                            >
-                                {{ t("subjects.startSessionNow") }}
                             </UButton>
                         </div>
                     </div>
@@ -204,7 +189,6 @@ const {
     bookSession,
     loadSlots,
     openBookSessionModal,
-    startSessionNow,
     availableDatesForBookingCalendar,
     defaultSelectedDate,
 } = useBookSession({

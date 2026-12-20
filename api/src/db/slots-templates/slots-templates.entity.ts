@@ -1,6 +1,7 @@
-import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from "typeorm";
+import { Column, Entity, ManyToOne, PrimaryGeneratedColumn, JoinColumn } from "typeorm";
 import { User } from "../user/user.entity";
 import { Subject } from "../subjects/subject.entity";
+import { Post } from "../posts/post.entity";
 
 @Entity()
 export class SlotsTemplates {
@@ -22,6 +23,9 @@ export class SlotsTemplates {
     @Column()
     subjectId!: number;
 
+    @Column()
+    postId!: number;
+
     @Column({ type: "datetime" })
     lastSlotCreation!: Date;
 
@@ -30,4 +34,8 @@ export class SlotsTemplates {
 
     @ManyToOne(() => Subject, { onDelete: "CASCADE", onUpdate: "CASCADE" })
     subject!: Subject;
+
+    @ManyToOne(() => Post, { onDelete: "CASCADE", onUpdate: "CASCADE" })
+    @JoinColumn({ name: "postId" })
+    post!: Post;
 }

@@ -80,19 +80,6 @@
                     >
                         {{ t("subjects.bookSession") }}
                     </UButton>
-                    <UButton
-                        v-if="profile.isAvailableForPermanentSessions"
-                        icon="lucide:video"
-                        class="cursor-pointer justify-center"
-                        @click="
-                            () =>
-                                subject.category
-                                    ? startSessionNow(userId, subject.id, subject.category.id)
-                                    : undefined
-                        "
-                    >
-                        {{ t("subjects.startSessionNow") }}
-                    </UButton>
                 </div>
             </div>
         </div>
@@ -112,7 +99,6 @@ interface UserProfile {
     avatarFilename: string | null;
     description: string;
     email: string;
-    isAvailableForPermanentSessions: boolean;
     timezone: string;
     status: string;
     sex: "male" | "female";
@@ -137,7 +123,6 @@ const {
     bookSession,
     loadSlots,
     openBookSessionModal,
-    startSessionNow,
     availableDatesForBookingCalendar,
     defaultSelectedDate,
 } = useBookSession({
@@ -150,7 +135,6 @@ const profile = reactive<UserProfile>({
     avatarFilename: null as string | null,
     description: "",
     email: "",
-    isAvailableForPermanentSessions: false,
     timezone: "",
     status: "",
     sex: "male",
@@ -177,7 +161,6 @@ async function loadUserData() {
         profile.age = response.age;
         profile.avatarFilename = response.avatarFilename;
         profile.email = response.email;
-        profile.isAvailableForPermanentSessions = response.isAvailableForPermanentSessions;
         profile.timezone = response.timezone;
         profile.description = response.description ?? "";
         profile.status = response.status;
@@ -209,7 +192,6 @@ function localOpenBookingModal(subjectId: number) {
             username: profile.username,
             status: profile.status,
             timezone: profile.timezone,
-            isAvailableForPermanentSessions: profile.isAvailableForPermanentSessions,
             avatarFilename: profile.avatarFilename,
             sex: profile.sex,
         },

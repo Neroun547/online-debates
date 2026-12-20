@@ -106,6 +106,7 @@ export class SlotsServiceDb {
                                 userId: userId,
                                 subjectId: subjectId,
                                 slotsTemplateId: template.id,
+                                postId: template.postId,
                             });
 
                             await tx.save(model);
@@ -400,5 +401,31 @@ export class SlotsServiceDb {
         );
 
         return data;
+    }
+
+    async findSingleSlotsByPostIdAndUserId(
+        postId: number,
+        userId: number,
+    ): Promise<SlotDomainInterface[]> {
+        const slots = await this.slotsRepository.find({
+            where: { postId: postId, userId: userId, slotsTemplateId: IsNull() },
+        });
+
+        return slots.map((item) => SlotsMapper.toDomain(item));
+    }
+
+    async findTemplateSlotsByPostIdAndUserId(
+        postId: number,
+        userId: number,
+    ): Promise<SlotDomainInterface[]> {
+        const slots = await this.slotsRepository
+            .createQueryBuilder("s")
+            .select("*")
+            .where("s.slotsTemplateId IS NOT NULL")
+            .andWhere("s.postId = :postId", { postId: postId })
+            .andWhere("s.userId = :userId", { userId: userId })
+            .execute();
+
+        return slots.map((item) => SlotsMapper.toDomain(item));
     }
 }

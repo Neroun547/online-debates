@@ -8,7 +8,6 @@ export interface GetUserByIdWithSubjectsResponseInterface {
     age: number;
     subjects: SubjectItem[];
     email: string;
-    isAvailableForPermanentSessions: boolean;
     timezone: string;
     status: UserStatus;
     sex: "male" | "female";

@@ -1,10 +1,4 @@
-import {
-    BadRequestException,
-    Inject,
-    Injectable,
-    InternalServerErrorException,
-    NotFoundException,
-} from "@nestjs/common";
+import { BadRequestException, Inject, Injectable, NotFoundException } from "@nestjs/common";
 import { GetAllUserSessionsStatus } from "../dto/get-all-user-sessions-request.dto";
 import { DateTime } from "luxon";
 import { SessionsServiceDb } from "src/db/sessions/sessions.service";
@@ -81,20 +75,6 @@ export class SessionsService {
                             endTime: parseTimes.endTime,
                         },
                     };
-                } else if (item.customer && item.creator) {
-                    const userOnlineStatusInCache = await this.cacheService.get(
-                        generateCacheKeyForUserOnlineStatus(
-                            item.id,
-                            item.customerId !== params.userId ? item.customerId : item.creatorId,
-                        ),
-                    );
-
-                    return {
-                        ...item,
-                        isAnotherUserInSession: userOnlineStatusInCache ? true : false,
-                        isPermanent: true,
-                        createdAt: parseMessageDateForRecipient(item.createdAt, userInDb.timezone),
-                    };
                 }
             }),
         );
@@ -159,59 +139,6 @@ export class SessionsService {
             .catch((error) => {
                 console.log(`Book session send mail error. Slot id: ${slotInDb.id}.`, error);
             });
-    }
-
-    async bookSessionNow(params: {
-        creatorId: number;
-        customerId: number;
-        categoryId: number;
-        subjectId: number;
-    }): Promise<number> {
-        const permanentSessionInDb = await this.sessionsServiceDb.findPermanentSession({
-            customerId: params.customerId,
-            creatorId: params.creatorId,
-            subjectId: params.subjectId,
-        });
-
-        if (permanentSessionInDb) {
-            return permanentSessionInDb.id;
-        }
-        const creatorInDb = await this.usersServiceDb.findById(params.creatorId);
-
-        if (!creatorInDb) {
-            throw new NotFoundException({ message: "Creator not found" });
-        }
-        const savedSessionId = await this.sessionsServiceDb.savePermanentSession({
-            customerId: params.customerId,
-            creatorId: params.creatorId,
-            categoryId: params.categoryId,
-            subjectId: params.subjectId,
-        });
-        if (!savedSessionId) {
-            throw new InternalServerErrorException({
-                message: "Save session failed",
-            });
-        }
-        const bookingSessionMailerFrom = this.configService.getOrThrow(
-            "BOOKING_SESSION_MAILER_FROM",
-        );
-
-        this.mailerService
-            .sendMailWithHtml({
-                from: bookingSessionMailerFrom,
-                to: creatorInDb.email,
-                subject: this.mailerService.getSubjectForBookedSessionMail(
-                    (creatorInDb.language as "ru" | "en" | "uk") ?? "en",
-                ),
-                html: this.mailerService.getTemplateForBookedPermanentSession(
-                    creatorInDb.username,
-                    (creatorInDb.language as "ru" | "en" | "uk") ?? "en",
-                ),
-            })
-            .catch((error) => {
-                console.log("Book permanent session send mail error", error);
-            });
-        return savedSessionId;
     }
 
     async saveMessageAndReturn(params: {

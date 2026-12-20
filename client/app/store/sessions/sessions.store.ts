@@ -14,8 +14,6 @@ import type { TransportProduceDataRequestInterface } from "./interfaces/transpor
 import type { TransportProduceRequestInterface } from "./interfaces/transport-produce-request.interface";
 import type { TransportConnectRequestInterface } from "./interfaces/transport-connect-request.interface";
 import type { GetChatMessagesResponseInterface } from "./interfaces/get-chat-messages-response.interface";
-import type { StartSessionNowRequestInterface } from "./interfaces/start-session-now-request.interface";
-import type { StartSessionNowResponseInterface } from "./interfaces/start-session-now-response.interface";
 
 interface ConsumeResponseInterface {
     id: string;
@@ -30,20 +28,6 @@ export const useSessionsStore = defineStore("sessions", {
         isError: false,
     }),
     actions: {
-        async startSessionNow(
-            params: StartSessionNowRequestInterface,
-        ): Promise<StartSessionNowResponseInterface | undefined> {
-            try {
-                this.clearErrorState();
-
-                return await useApiFetch<StartSessionNowResponseInterface>("/sessions/book-now", {
-                    method: "POST",
-                    body: params,
-                });
-            } catch (error: any) {
-                this.setError(error.response._data.message);
-            }
-        },
         async consume(
             params: ConsumeRequestInterface,
         ): Promise<ConsumeResponseInterface | undefined> {

@@ -3,6 +3,7 @@ import { User } from "../user/user.entity";
 import { Category } from "../category/category.entity";
 import { SlotsLock } from "../slots-lock/slots-lock.entity";
 import { Sessions } from "../sessions/sessions.entity";
+import { Post } from "../posts/post.entity";
 
 @Entity({ name: "subjects" })
 export class Subject {
@@ -38,4 +39,7 @@ export class Subject {
 
     @OneToMany(() => Sessions, (sessions) => sessions.subject)
     sessions!: Sessions[];
+
+    @OneToMany(() => Post, (posts) => posts.subject)
+    posts!: Post[];
 }

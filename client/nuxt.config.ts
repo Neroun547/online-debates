@@ -43,6 +43,7 @@ export default defineNuxtConfig({
 
     routeRules: {
         "/": { prerender: true },
+        "/user/slots": { redirect: "/user/create-post" },
     },
     devServer: {
         port: Number(process.env.DEV_PORT),

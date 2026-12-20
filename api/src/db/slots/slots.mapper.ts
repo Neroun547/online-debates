@@ -13,6 +13,7 @@ export class SlotsMapper {
             userId: model.userId,
             subjectId: model.subjectId,
             slotsTemplateId: model.slotsTemplateId,
+            postId: model.postId,
             session: model.session ? SessionsMapper.toDomain(model.session) : undefined,
             user: model.user ? UserMapper.toDomain(model.user) : undefined,
             subject: model.subject ? SubjectMapper.toDomain(model.subject) : undefined,
@@ -26,6 +27,9 @@ export class SlotsMapper {
         model.userId = data.userId;
         model.subjectId = data.subjectId;
         model.slotsTemplateId = data.slotsTemplateId;
+        if (data.postId !== undefined) {
+            model.postId = data.postId;
+        }
 
         return model;
     }

@@ -3,6 +3,7 @@ import { User } from "../user/user.entity";
 import { Subject } from "../subjects/subject.entity";
 import { SlotsTemplates } from "../slots-templates/slots-templates.entity";
 import { Sessions } from "../sessions/sessions.entity";
+import { Post } from "../posts/post.entity";
 
 @Entity()
 export class Slots {
@@ -24,6 +25,9 @@ export class Slots {
     @Column({ nullable: true })
     slotsTemplateId!: number | null;
 
+    @Column({ nullable: false })
+    postId!: number;
+
     @ManyToOne(() => User, { onDelete: "CASCADE", onUpdate: "CASCADE" })
     @JoinColumn({ name: "userId" })
     user!: User;
@@ -42,4 +46,8 @@ export class Slots {
 
     @OneToOne(() => Sessions, (session) => session.slot)
     session!: Sessions;
+
+    @ManyToOne(() => Post, { onDelete: "CASCADE", onUpdate: "CASCADE" })
+    @JoinColumn({ name: "postId" })
+    post!: Post;
 }

@@ -53,14 +53,15 @@
         "cancel": "Скасувати"
     },
     "sideNav": {
-        "mySlots": "Мої слоти",
+        "createPost": "Створити пост",
         "mySubjects": "Мої теми",
         "categories": "Категорії",
-        "mySessions": "Мої сесії",
+        "bookedSessions": "Заброньовані сесії",
         "settings": "Налаштування",
         "support": "Підтримка",
         "exit": "Вийти",
-        "users": "Користувачі"
+        "users": "Користувачі",
+        "myPosts": "Мої пости"
     },
     "settings": {
         "title": "Налаштування",
@@ -68,8 +69,6 @@
         "email": "Електронна пошта",
         "username": "Ім’я користувача",
         "timezone": "Часовий пояс",
-        "availableForPermanentSessions": "Доступний для постійних сесій",
-        "permanentSessionsDescription": "Увімкнувши цю опцію, ви дозволите користувачам створювати з вами постійну сесію та зв’язуватися з вами в будь-який час.",
         "language": "Мова",
         "savePersonalData": "Зберегти нові особисті дані",
         "changePassword": "Змінити пароль",
@@ -126,7 +125,6 @@
         "status": "Статус",
         "itsYou": "Це ви",
         "bookSession": "Забронювати сесію",
-        "startSessionNow": "Розпочати сесію зараз",
         "error": "Помилка",
         "success": "Успішно",
         "sessionBookedSuccessfully": "Сесію успішно заброньовано",
@@ -180,8 +178,6 @@
         "statusOnline": "У мережі",
         "statusOffline": "Не в мережі",
         "statusBusy": "Зайнятий",
-        "permanentBookedWithYou": "Це постійна сесія. Заброньована з вами {date}",
-        "permanentCreatedByYou": "Це постійна сесія. Ви створили її {date}",
         "startAt": "Початок о {date}",
         "startNow": "Розпочати зараз",
         "start": "Розпочати",
@@ -192,8 +188,7 @@
         "anotherUserInSession": "Інший користувач вже в сесії",
         "anotherUserNotInSession": "Інший користувач ще не в сесії",
         "microphoneOff": "Ваш мікрофон був вимкнений",
-        "anotherUserMicrophoneDisabled": "Мікрофон був вимкнений",
-        "permanentSession": "Постійна сесія"
+        "anotherUserMicrophoneDisabled": "Мікрофон був вимкнений"
     },
     "mySubjects": {
         "title": "Мої теми",
@@ -230,18 +225,19 @@
             "confirmButtonText": "Видалити тему"
         }
     },
-    "userSlots": {
+    "createPost": {
         "schedule": {
             "title": "Розклад слотів",
             "hint": "Підказка: ви можете активувати день тижня і створити часовий слот на час коли інші люди зможуть забронювати сесію з вами"
         },
-        "title": "Мої слоти",
+        "title": "Створити пост",
         "category": "Категорія",
         "subject": "Тема",
+        "description": "Опис поста",
+        "descriptionPlaceholder": "Розкажіть, що ви хочете обговорити в цьому пості...",
         "addSlot": "Додати слот",
         "from": "З",
         "to": "До",
-        "saveSchedule": "Зберегти розклад",
         "singleSlots": "Разові слоти",
         "createSingleSlot": "Створити разовий слот",
         "dateFrom": "Дата з",
@@ -256,13 +252,10 @@
         "deleteSingleSlot": "Видалити разовий слот",
         "error": "Помилка",
         "success": "Успішно",
-        "deletedSuccessfully": "Успішно видалено",
         "categoryRequired": "Оберіть категорію.",
         "subjectRequired": "Оберіть тему.",
         "timeFromAfterTimeTo": "Час початку ({from}) не може бути пізнішим за час завершення ({to}).",
         "timeConflict": "Конфлікт часу: інтервал {from}–{to} перетинається з {conflictFrom}–{conflictTo}.",
-        "scheduleSavedSuccessfully": "Розклад успішно збережено",
-        "slotCreatedSuccessfully": "Слот успішно створено",
         "CreateSingleSlotModal": {
             "title": "Створити разовий слот",
             "timeFrom": "Час з",
@@ -277,7 +270,16 @@
             "dateTo": "Дата до",
             "cancel": "Скасувати",
             "deleteSlot": "Видалити слот"
-        }
+        },
+        "addPost": "Додати пост",
+        "postCreatedSuccessfully": "Пост успішно створено",
+        "slotsRequired": "Додайте хоча б один слот у розклад або разовий слот.",
+        "fixScheduleErrors": "Виправте помилки в розкладі слотів.",
+        "noAvailableSlots": "Усі слоти цього поста перетинаються з іншими вашими слотами або вже минули.",
+        "slotTooShort": "Слот має тривати щонайменше 10 хвилин.",
+        "singleSlotsLimit": "Можна додати не більше {count} разових слотів.",
+        "singleSlotInPast": "Разовий слот має починатися в майбутньому.",
+        "singleSlotTooFar": "Разовий слот має починатися не пізніше ніж через 3 місяці."
     },
     "sessionChat": {
         "ariaLabel": "Чат сесії",
@@ -453,5 +455,45 @@
     },
     "privacyPolicy": {
         "title": "Політика конфіденційності"
+    },
+    "subjectSelect": {
+        "placeholder": "Оберіть тему",
+        "searchPlaceholder": "Пошук тем...",
+        "searchOrCreatePlaceholder": "Пошук або назва нової теми...",
+        "loadMore": "Завантажити ще",
+        "createSubject": "Створити тему «{name}»",
+        "createHint": "Немає потрібної теми? Введіть її назву, щоб створити власну.",
+        "createSuccess": "Успішно",
+        "createdSuccessfully": "Тему «{name}» створено та обрано",
+        "createdSelectManually": "Тему «{name}» створено. Оберіть її у списку.",
+        "createError": "Не вдалося створити тему"
+    },
+    "myPosts": {
+        "title": "Мої пости",
+        "edit": "Редагувати",
+        "delete": "Видалити",
+        "noPosts": "У вас ще немає постів",
+        "noDescription": "Без опису",
+        "deletePostError": "Не вдалося видалити пост",
+        "deletedSuccessfully": "Пост видалено",
+        "deletePostModal": {
+            "title": "Видалення поста",
+            "description": "Цю дію не можна скасувати",
+            "content": "Ви впевнені, що хочете видалити пост на тему «{subject}»? Його слоти та сесії також будуть видалені.",
+            "confirmButtonText": "Видалити пост"
+        }
+    },
+    "common": {
+        "subject": "Тема",
+        "category": "Категорія"
+    },
+    "editPost": {
+        "title": "Редагування поста",
+        "backToPosts": "До моїх постів",
+        "notFound": "Пост не знайдено",
+        "cancel": "Скасувати зміни",
+        "save": "Зберегти зміни",
+        "savedSuccessfully": "Пост збережено",
+        "loadError": "Не вдалося завантажити пост"
     }
 }

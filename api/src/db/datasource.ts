@@ -12,6 +12,7 @@ import { SlotsLock } from "./slots-lock/slots-lock.entity";
 import { Messages } from "./messages/messages.entity";
 import { Support } from "./support/support.entity";
 import { CategoriesTranslates } from "./translates/categories/categories-translates.entity";
+import { Post } from "./posts/post.entity";
 
 dotenv.config();
 
@@ -36,6 +37,7 @@ export default new DataSource({
         Messages,
         Support,
         CategoriesTranslates,
+        Post,
     ],
     migrations: [join(process.cwd(), "src/db/migrations/*{.ts,.js}")],
     migrationsTableName: "migrations",

@@ -16,6 +16,7 @@ export class SessionsMapper {
             creator: model.creator ? UserMapper.toDomain(model.creator) : undefined,
             customer: model.customer ? UserMapper.toDomain(model.customer) : undefined,
             subjectId: model.subjectId,
+            postId: model.postId,
         };
     }
 

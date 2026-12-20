@@ -5,6 +5,7 @@ export interface SlotsTemplatesInterface {
     endTime: string;
     userId: number;
     subjectId: number;
+    postId?: number;
     lastSlotCreation: Date;
 }
 
@@ -15,5 +16,6 @@ export interface SlotsTemplatesDomainInterface {
     endTime: string;
     userId: number;
     subjectId: number;
+    postId: number;
     lastSlotCreation: Date;
 }

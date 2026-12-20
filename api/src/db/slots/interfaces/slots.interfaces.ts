@@ -9,6 +9,7 @@ export interface SlotsInterface {
     userId: number;
     subjectId: number;
     slotsTemplateId: number | null;
+    postId?: number;
 }
 
 export interface CreateSingleSlotInterface {
@@ -27,6 +28,7 @@ export interface SlotDomainInterface {
     userId: number;
     subjectId: number;
     slotsTemplateId: number | null;
+    postId: number;
     session?: SessionsDomainInterface;
     user?: UserDomainInterface;
     subject?: SubjectDomainInterface;

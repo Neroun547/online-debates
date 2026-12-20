@@ -9,6 +9,11 @@ const props = defineProps({
         type: Number,
         default: 20,
     },
+    // The already selected category. It is shown even when it is not on the loaded pages.
+    selectedItem: {
+        type: Object as PropType<CategoryItem>,
+        default: undefined,
+    },
 });
 
 const selectedCategoryId = defineModel<number | null>({ default: null });
@@ -43,9 +48,9 @@ async function loadCategories(targetPage = 1, reset = false) {
             return;
         }
 
-        categories.value = reset
-            ? response.data.map((item) => mapCategoryWithTranslate(item))
-            : [...categories.value, ...response.data].map((item) => mapCategoryWithTranslate(item));
+        const loaded = reset ? response.data : [...categories.value, ...response.data];
+
+        categories.value = withSelectedItem(loaded).map((item) => mapCategoryWithTranslate(item));
 
         page.value = targetPage;
         isLoadMoreAvailable.value = response.isLoadMoreAvailable;
@@ -58,6 +63,20 @@ async function loadCategories(targetPage = 1, reset = false) {
             loading.value = false;
         }
     }
+}
+
+// Adds selectedItem to the start of the list, once.
+function withSelectedItem(items: CategoryItem[]): CategoryItem[] {
+    const result: CategoryItem[] = [];
+    const ids = new Set<number>();
+
+    for (const item of props.selectedItem ? [props.selectedItem, ...items] : items) {
+        if (!ids.has(item.id)) {
+            ids.add(item.id);
+            result.push(item);
+        }
+    }
+    return result;
 }
 
 function mapCategoryWithTranslate(category: CategoryItem) {

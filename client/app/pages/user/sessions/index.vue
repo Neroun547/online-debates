@@ -167,42 +167,12 @@
                         </div>
                     </div>
 
-                    <div v-if="session.slot" class="text-left sm:text-right">
+                    <div class="text-left sm:text-right">
                         <p class="font-medium text-highlighted max-sm:text-sm">
                             {{ session.slot.startTime }}
                         </p>
                         <p class="mt-1 text-sm text-muted max-sm:text-xs">
                             {{ formatSessionTime(session.slot.startTime, session.slot.endTime) }}
-                        </p>
-                    </div>
-                    <div
-                        v-if="
-                            !session.slot &&
-                            session.createdAt &&
-                            session.creatorId === userStore.userId
-                        "
-                    >
-                        <p class="font-medium text-highlighted max-sm:text-xs">
-                            {{
-                                $t("mySessions.permanentBookedWithYou", {
-                                    date: session.createdAt,
-                                })
-                            }}
-                        </p>
-                    </div>
-                    <div
-                        v-if="
-                            !session.slot &&
-                            session.createdAt &&
-                            session.creatorId !== userStore.userId
-                        "
-                    >
-                        <p class="font-medium text-highlighted max-sm:text-xs">
-                            {{
-                                $t("mySessions.permanentCreatedByYou", {
-                                    date: session.createdAt,
-                                })
-                            }}
                         </p>
                     </div>
                 </div>
@@ -211,21 +181,18 @@
                     class="mt-4 flex flex-wrap gap-x-6 gap-y-2 border-t border-default pt-4 text-sm text-muted items-center"
                 >
                     <div class="max-w-[200px] w-full">
-                        <span v-if="session.slot">{{ session.slot.subject?.category?.name }}</span>
-                        <span v-if="session.slot" class="ml-5">{{
-                            session.slot.subject?.name
-                        }}</span>
+                        <span>{{ session.slot.subject?.category?.name }}</span>
+                        <span class="ml-5">{{ session.slot.subject?.name }}</span>
                     </div>
                     <div class="ml-auto">
                         <UTooltip
                             v-if="
-                                !isSessionStarted(session.slot?.startTime ?? '') &&
-                                session.status === 'booked' &&
-                                session.slot
+                                !isSessionStarted(session.slot.startTime) &&
+                                session.status === 'booked'
                             "
                             :text="
                                 $t('mySessions.startAt', {
-                                    date: session.slot?.startTime,
+                                    date: session.slot.startTime,
                                 })
                             "
                         >
@@ -237,20 +204,9 @@
                         </UTooltip>
                         <UTooltip
                             v-if="
-                                isSessionStarted(session.slot?.startTime ?? '') &&
-                                session.status === 'booked' &&
-                                session.slot
+                                isSessionStarted(session.slot.startTime) &&
+                                session.status === 'booked'
                             "
-                            :text="$t('mySessions.startNow')"
-                        >
-                            <UButton
-                                :label="$t('mySessions.start')"
-                                class="cursor-pointer max-sm:text-xs"
-                                @click="startSession(session.id)"
-                            />
-                        </UTooltip>
-                        <UTooltip
-                            v-if="session.status === 'booked' && !session.slot"
                             :text="$t('mySessions.startNow')"
                         >
                             <UButton
@@ -431,9 +387,6 @@ function isSentinelVisible(): boolean {
 }
 
 function getSessionRoleLabel(session: UserSessionInterface): string {
-    if (!session.slot) {
-        return t("mySessions.permanentSession");
-    }
     return session.creatorId === userStore.userId
         ? t("mySessions.bookedWithMe")
         : t("mySessions.myBooking");

@@ -7,6 +7,7 @@ import { SubjectModuleDb } from "src/db/subjects/subject.module";
 import { UserModuleDb } from "src/db/user/user.module";
 import { SlotsModuleDb } from "src/db/slots/slots.module";
 import { SlotsTemplatesModuleDb } from "src/db/slots-templates/slots-templates.module";
+import { PostsController } from "./posts.controller";
 
 @Module({
     imports: [
@@ -17,7 +18,7 @@ import { SlotsTemplatesModuleDb } from "src/db/slots-templates/slots-templates.m
         SlotsModuleDb,
         SlotsTemplatesModuleDb,
     ],
-    controllers: [UserPostsController],
+    controllers: [UserPostsController, PostsController],
     providers: [PostsService],
 })
 export class PostsModule {}

@@ -3,5 +3,4 @@ export interface AppStoreInterface {
     isSideNavHidden: boolean;
     isGoBackButtonVisible: boolean;
     goBackAction: (() => void) | undefined;
-    isSessionPage: boolean;
 }

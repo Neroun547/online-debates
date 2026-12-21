@@ -9,7 +9,7 @@ import {
 } from "class-validator";
 import { Type } from "class-transformer";
 import { CreateSingleSlotDto } from "./create-single-slot.dto";
-import { SlotItemInTemplateDto } from "src/slots/dto/create-slots-template.dto";
+import { SlotItemInTemplateDto } from "./slot-item-template.dto";
 
 export class UpdatePostDto {
     // Weekly schedule: slots are generated from it for the next 3 months.

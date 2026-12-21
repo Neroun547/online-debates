@@ -115,7 +115,7 @@ import SlotsSchedule from "~/components/slots/SlotsSchedule.vue";
 import SingleSlots from "~/components/slots/SingleSlots.vue";
 import type { SlotItem } from "~/store/slots/interfaces/slot-item.interface";
 import type { SingleSlotItem } from "~/store/slots/interfaces/single-slot-item.interface";
-import type { GetPostResponseInterface } from "~/store/posts/interfaces/get-post-response.interface";
+import type { GetUserPostResponseInterface } from "~/store/posts/interfaces/get-user-post-response.interface";
 
 const { t } = useI18n();
 const route = useRoute();
@@ -126,7 +126,7 @@ const postsStore = usePostsStore();
 
 const postId = computed(() => Number(route.params.id));
 
-const post = ref<GetPostResponseInterface>();
+const post = ref<GetUserPostResponseInterface>();
 const isNotFound = ref(false);
 const isLoadError = ref(false);
 const isSaveButtonLoading = ref(false);
@@ -197,7 +197,7 @@ async function loadPost() {
         isNotFound.value = true;
         return;
     }
-    const response = await postsStore.getPost(postId.value);
+    const response = await postsStore.getUserPost(postId.value);
 
     if (response.isNotFound) {
         isNotFound.value = true;

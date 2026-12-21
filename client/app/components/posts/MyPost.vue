@@ -52,7 +52,7 @@
 </template>
 
 <script setup lang="ts">
-import type { GetPostsResponseItemInterface } from "~/store/posts/interfaces/get-posts-response-item.interface";
+import type { GetPostsResponseItemInterface } from "~/store/posts/interfaces/get-user-posts-response-item.interface";
 
 interface Props {
     post: GetPostsResponseItemInterface;

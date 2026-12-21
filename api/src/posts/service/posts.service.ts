@@ -2,7 +2,7 @@ import { BadRequestException, Injectable, NotFoundException } from "@nestjs/comm
 import { DateTime } from "luxon";
 import { CreatePostDto } from "../dto/create-post.dto";
 import { CreateSingleSlotDto } from "../dto/create-single-slot.dto";
-import { SlotItemInTemplateDto } from "src/slots/dto/create-slots-template.dto";
+import { SlotItemInTemplateDto } from "../dto/slot-item-template.dto";
 import { PostsServiceDb } from "src/db/posts/post.service";
 import {
     CreatePostWithSlotsInterface,
@@ -17,6 +17,7 @@ import type { GetPostForEditResponseInterface } from "../dto/get-post-for-edit-r
 import { SlotsServiceDb } from "src/db/slots/slots.service";
 import { SlotsTemplatesServiceDb } from "src/db/slots-templates/slots-templates.service";
 import { UpdatePostDto } from "../dto/update-post.dto";
+import type { GetPostsResponseInterface } from "../dto/get-posts-response.dto";
 
 const SLOTS_GENERATION_MONTHS = 3;
 const MIN_SLOT_DURATION_SECONDS = 600; // 10 minutes
@@ -87,7 +88,7 @@ export class PostsService {
         await this.postServiceDb.createWithSlots(postData);
     }
 
-    async getPosts(filters: { page: number; take: number; userId: number }): Promise<{
+    async getUserPosts(filters: { page: number; take: number; userId: number }): Promise<{
         data: Array<PostDomainInterface>;
         isLoadMoreAvailable: boolean;
     }> {
@@ -128,8 +129,8 @@ export class PostsService {
     async updatePost(id: number, userId: number, data: UpdatePostDto) {
         const postInDb = await this.postServiceDb.findByIdAndUserId(id, userId);
 
-        if(!postInDb) {
-          throw new NotFoundException({ message: "Post not found" });
+        if (!postInDb) {
+            throw new NotFoundException({ message: "Post not found" });
         }
         const templates = data.slots ?? [];
         const singleSlots = data.singleSlots ?? [];
@@ -176,6 +177,21 @@ export class PostsService {
         };
 
         await this.postServiceDb.updateWithSlots(postData);
+    }
+
+    async getPosts(filters: { page: number; take: number }): Promise<GetPostsResponseInterface> {
+        const data = await this.postServiceDb.getPosts({
+            page: filters.page,
+            take: filters.take,
+        });
+        const total = await this.postServiceDb.count();
+
+        return {
+            currentPage: filters.page,
+            take: filters.take,
+            total: total,
+            items: data,
+        };
     }
 
     private validateTemplates(templates: SlotItemInTemplateDto[]): void {

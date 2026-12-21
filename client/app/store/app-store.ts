@@ -6,7 +6,6 @@ export const useAppStore = defineStore("appStore", {
         isSideNavHidden: false,
         isGoBackButtonVisible: false,
         goBackAction: undefined,
-        isSessionPage: false,
     }),
     actions: {
         setIsLoading(value: boolean) {
@@ -20,9 +19,6 @@ export const useAppStore = defineStore("appStore", {
         },
         setGoBackAction(action: () => void) {
             this.goBackAction = action;
-        },
-        setIsSessionPage(value: boolean) {
-            this.isSessionPage = value;
         },
     },
     getters: {

@@ -43,7 +43,7 @@
 <script setup lang="ts">
 import { useAppStore } from "~/store/app-store";
 import { usePostsStore } from "~/store/posts/posts.store";
-import type { GetPostsResponseItemInterface } from "~/store/posts/interfaces/get-posts-response-item.interface";
+import type { GetPostsResponseItemInterface } from "~/store/posts/interfaces/get-user-posts-response-item.interface";
 import MyPost from "~/components/posts/MyPost.vue";
 import LoadMoreButton from "~/components/LoadMoreButton.vue";
 import BaseDeleteModal from "~/components/BaseDeleteModal.vue";
@@ -127,7 +127,7 @@ async function deletePost(post: GetPostsResponseItemInterface): Promise<boolean>
 }
 
 async function getPosts() {
-    const response = await postsStore.getPosts({ take: take.value, page: page.value });
+    const response = await postsStore.getUserPosts({ take: take.value, page: page.value });
 
     if (response) {
         posts.value.push(...response.data);

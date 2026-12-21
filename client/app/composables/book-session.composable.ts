@@ -3,6 +3,9 @@ import { useSlotsStore } from "~/store/slots/slots.store";
 import type { GetSlotsForBookingResponseInterface } from "~/store/slots/interfaces/get-slots-for-booking-response.interface";
 import type { GetUsersBySubjectResponseInterface } from "~/store/user/interfaces/get-users-by-subject-response.interface";
 
+type BookingUser = Pick<GetUsersBySubjectResponseInterface, "id"> &
+    Partial<GetUsersBySubjectResponseInterface>;
+
 interface UseBookSessionParams {
     categoryId?: number;
     subjectId?: number;
@@ -20,17 +23,15 @@ export function useBookSession(params: UseBookSessionParams) {
     const isSlotsLoading = ref(false);
     const isBookingButtonLoading = ref(false);
     const isBookSessionModalOpen = ref(false);
-    const activeBookingUser = ref<GetUsersBySubjectResponseInterface>();
+    const activeBookingUser = ref<BookingUser>();
     const bookingSlots = ref<GetSlotsForBookingResponseInterface[]>([]);
 
     const currentSubjectId = ref();
     const currentUserId = ref();
     const defaultSelectedDate = ref();
 
-    async function openBookSessionModal(
-        user: GetUsersBySubjectResponseInterface,
-        subjectId?: number,
-    ) {
+    // Only the user id is needed: any user object with an id can be passed.
+    async function openBookSessionModal(user: BookingUser, subjectId?: number) {
         if (!subjectId && !params.subjectId) {
             return;
         }

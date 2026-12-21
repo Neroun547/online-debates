@@ -1,19 +1,14 @@
-import { ConflictException, Injectable, NotFoundException } from "@nestjs/common";
+import { Injectable } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
 import { Slots } from "./slots.entity";
 import { EntityManager, IsNull, Repository } from "typeorm";
-import {
-    CreateSingleSlotInterface,
-    SlotDomainInterface,
-    SlotsInterface,
-} from "./interfaces/slots.interfaces";
+import { SlotDomainInterface, SlotsInterface } from "./interfaces/slots.interfaces";
 import { SlotsMapper } from "./slots.mapper";
 import { SessionsStatus } from "../sessions/sessions.entity";
 import { SlotsTemplates } from "../slots-templates/slots-templates.entity";
 import { DateTime } from "luxon";
 import { getDateForSlot, getDateStringForSaveSlot } from "src/slots/utils/utils";
 import { SlotsLock } from "../slots-lock/slots-lock.entity";
-import { SlotsLockMapper } from "../slots-lock/slots-lock.mapper";
 import { User } from "../user/user.entity";
 
 @Injectable()
@@ -169,70 +164,6 @@ export class SlotsServiceDb {
 
         return data.map((slot) => SlotsMapper.toDomain(slot));
     }
-    async deleteSlotByUserIdAndId(userId: number, slotId: number): Promise<void> {
-        await this.slotsRepository.delete({ userId: userId, id: slotId });
-    }
-    async findSingleSlotByUserIdAndSlotIdWithSession(
-        userId: number,
-        slotId: number,
-    ): Promise<SlotDomainInterface | null> {
-        const data = await this.slotsRepository
-            .createQueryBuilder("s")
-            .leftJoinAndSelect("s.session", "session")
-            .where("s.id = :id", { id: slotId })
-            .andWhere("s.userId = :userId", { userId: userId })
-            .andWhere("s.slotsTemplateId IS NULL")
-            .getOne();
-
-        if (!data) {
-            return null;
-        }
-        return SlotsMapper.toDomain(data);
-    }
-    async findSingleSlots(params: {
-        userId: number;
-        dateFrom: string;
-        dateTo: string;
-        subjectId: number;
-        page: number;
-        limit: number;
-    }): Promise<SlotDomainInterface[]> {
-        const data = await this.slotsRepository
-            .createQueryBuilder("s")
-            .where({
-                userId: params.userId,
-                subjectId: params.subjectId,
-                slotsTemplateId: IsNull(),
-            })
-            .andWhere("s.startTime >= :startTime AND s.endTime <= :endTime", {
-                startTime: params.dateFrom,
-                endTime: params.dateTo,
-            })
-            .offset((params.page - 1) * params.limit)
-            .limit(params.limit)
-            .getMany();
-
-        return data.map((item) => SlotsMapper.toDomain(item));
-    }
-    async getTotalSingleSlots(params: {
-        userId: number;
-        dateFrom: string;
-        dateTo: string;
-        subjectId: number;
-    }): Promise<number> {
-        return await this.slotsRepository
-            .createQueryBuilder("s")
-            .where({
-                userId: params.userId,
-                subjectId: params.subjectId,
-                slotsTemplateId: IsNull(),
-            })
-            .andWhere("s.startTime >= :startTime AND s.endTime <= :endTime", {
-                startTime: params.dateFrom,
-                endTime: params.dateTo,
-            })
-            .getCount();
-    }
     async countConflictSlotByDateRange(
         startTime: string,
         endTime: string,
@@ -314,76 +245,6 @@ export class SlotsServiceDb {
             )
             .getCount();
     }
-    async saveSingleSlot(data: CreateSingleSlotInterface) {
-        const slotsLockInDb = await this.em.findOne(SlotsLock, {
-            where: { userId: data.userId, subjectId: data.subjectId },
-        });
-
-        if (!slotsLockInDb) {
-            const slotsLockModel = SlotsLockMapper.toSave({
-                userId: data.userId,
-                subjectId: data.subjectId,
-            });
-            await this.em
-                .createQueryBuilder()
-                .insert()
-                .into(SlotsLock)
-                .values({ ...slotsLockModel })
-                .orIgnore()
-                .execute();
-        }
-        return this.em.transaction("READ COMMITTED", async (tx) => {
-            await tx
-                .createQueryBuilder(SlotsLock, "slotsLock")
-                .setLock("pessimistic_write")
-                .where("slotsLock.userId = :userId AND slotsLock.subjectId = :subjectId", {
-                    userId: data.userId,
-                    subjectId: data.subjectId,
-                })
-                .getOneOrFail();
-
-            const userInDb = await tx.findOne(User, {
-                where: { id: data.userId },
-            });
-
-            if (!userInDb) {
-                throw new NotFoundException({ message: "User not found" });
-            }
-            const startTimeSlot = getDateStringForSaveSlot(
-                DateTime.fromFormat(data.startTime, "yyyy-MM-dd HH:mm").toFormat("yyyy-MM-dd"),
-                DateTime.fromFormat(data.startTime, "yyyy-MM-dd HH:mm").toFormat("HH:mm"),
-                userInDb.timezone,
-            );
-            const endTimeSlot = getDateStringForSaveSlot(
-                DateTime.fromFormat(data.endTime, "yyyy-MM-dd HH:mm").toFormat("yyyy-MM-dd"),
-                DateTime.fromFormat(data.endTime, "yyyy-MM-dd HH:mm").toFormat("HH:mm"),
-                userInDb.timezone,
-            );
-
-            const conflictsCount = await this.countConflictSlotByDateRange(
-                startTimeSlot,
-                endTimeSlot,
-                data.userId,
-                data.subjectId,
-                tx,
-            );
-
-            if (conflictsCount > 0) {
-                throw new ConflictException({
-                    message: "OVERLAPS_WITH_ANOTHER_SLOT",
-                });
-            }
-            const model = SlotsMapper.toSave({
-                startTime: startTimeSlot,
-                endTime: endTimeSlot,
-                userId: data.userId,
-                subjectId: data.subjectId,
-                slotsTemplateId: data.slotsTemplateId,
-            });
-            await tx.save(model);
-        });
-    }
-
     async saveMany(data: SlotsInterface[]) {
         const modelsArr = data.map((item) => SlotsMapper.toSave(item));
 
@@ -410,21 +271,6 @@ export class SlotsServiceDb {
         const slots = await this.slotsRepository.find({
             where: { postId: postId, userId: userId, slotsTemplateId: IsNull() },
         });
-
-        return slots.map((item) => SlotsMapper.toDomain(item));
-    }
-
-    async findTemplateSlotsByPostIdAndUserId(
-        postId: number,
-        userId: number,
-    ): Promise<SlotDomainInterface[]> {
-        const slots = await this.slotsRepository
-            .createQueryBuilder("s")
-            .select("*")
-            .where("s.slotsTemplateId IS NOT NULL")
-            .andWhere("s.postId = :postId", { postId: postId })
-            .andWhere("s.userId = :userId", { userId: userId })
-            .execute();
 
         return slots.map((item) => SlotsMapper.toDomain(item));
     }

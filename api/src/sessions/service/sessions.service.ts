@@ -111,7 +111,7 @@ export class SessionsService {
             slotId: slotId,
             userId: userId,
             slotAuthorId: slotInDb.userId,
-            subjectId: null,
+            subjectId: slotInDb.subjectId,
         });
 
         const bookingSessionMailerFrom = this.configService.getOrThrow(

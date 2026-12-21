@@ -37,14 +37,6 @@ export class SessionsServiceDb {
             `UPDATE sessions AS session INNER JOIN slots AS slot ON slot.id = session.slotId SET session.status = '${SessionsStatus.COMPLETED}' WHERE slot.endTime < '${date10MinPrev}' AND session.status = '${SessionsStatus.BOOKED}'`,
         );
     }
-    async getBookedNowSessions(userId: number): Promise<SessionsDomainInterface[]> {
-        const data = await this.sessionsRepository.find({
-            where: [{ creatorId: userId }, { customerId: userId }],
-            relations: { customer: true, creator: true },
-        });
-
-        return data.map((item) => SessionsMapper.toDomain(item));
-    }
     async existsById(id: number): Promise<boolean> {
         return await this.sessionsRepository.exists({ where: { id: id } });
     }

@@ -6,7 +6,6 @@ import { getErrorMessage } from "~/utils/get-error-message";
 import type { AuthResponseInterface } from "./interfaces/auth-response.interface";
 import type { SignupRequestInterface } from "./interfaces/signup-request.interface";
 import type { GetUserInfoResponseInterface } from "./interfaces/get-user-data-response.interface";
-import type { UpdateUsernameResponseInterface } from "./interfaces/update-username-response.interface";
 import type { UpdateUserDataResponseInterface } from "./interfaces/update-user-data-response.interface";
 import type { UpdatePersonalInfoRequestInterface } from "./interfaces/update-personal-info-request.interface";
 import type { GetUsersBySubjectResponseInterface } from "./interfaces/get-users-by-subject-response.interface";
@@ -179,38 +178,6 @@ export const useUserStore = defineStore("user", {
                 this.setError(error.response._data.message);
             }
             return { isMailSent: false };
-        },
-        async updateEmail(email: string) {
-            try {
-                this.clearErrorState();
-
-                const response = await useApiFetch<UpdateUserDataResponseInterface>(
-                    "/user/personal-data",
-                    { method: "PATCH", body: { email: email } },
-                );
-
-                if (response) {
-                    this.setToken(response.token);
-                }
-            } catch (error: any) {
-                this.setError(error.response._data.message);
-            }
-        },
-        async updateUsername(username: string) {
-            try {
-                this.clearErrorState();
-
-                const response = await useApiFetch<UpdateUsernameResponseInterface>(
-                    "/user/personal-data",
-                    { method: "PATCH", body: { username: username } },
-                );
-
-                if (response) {
-                    this.setToken(response.token);
-                }
-            } catch (error: any) {
-                this.setError(error.response._data.message);
-            }
         },
         async updateIsOnlineState(value: boolean) {
             this.isOnline = value;

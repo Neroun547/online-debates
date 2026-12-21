@@ -75,7 +75,6 @@
 import { useAppStore } from "~/store/app-store";
 import PaginationSubjectSelect from "~/components/subjects/PaginationSubjectSelect.vue";
 import PaginationCategoriesSelect from "~/components/subjects/PaginationCategoriesSelect.vue";
-import { useSlotsStore } from "~/store/slots/slots.store";
 import { usePostsStore } from "~/store/posts/posts.store";
 import SlotsSchedule from "~/components/slots/SlotsSchedule.vue";
 import SingleSlots from "~/components/slots/SingleSlots.vue";
@@ -84,7 +83,6 @@ import type { SingleSlotItem } from "~/store/slots/interfaces/single-slot-item.i
 
 const { t } = useI18n();
 
-const slotsStore = useSlotsStore();
 const postsStore = usePostsStore();
 const toast = useToast();
 
@@ -142,27 +140,6 @@ function validateCategoryAndSubject(): boolean {
         isSubjectValidationError.value = false;
     }
     return !isSubjectValidationError.value && !isCategoryValidationError.value;
-}
-
-async function getTemplateSlots() {
-    if (selectedSubjectId.value) {
-        const response = await slotsStore.getTimeSlots(selectedSubjectId.value);
-
-        if (response && response.length) {
-            slots.value = slots.value.map((slot) => {
-                const currentSlotInResponse = response.find(
-                    (item) => item.weekday === slot.weekday,
-                );
-
-                if (currentSlotInResponse) {
-                    return {
-                        ...currentSlotInResponse,
-                    };
-                }
-                return slot;
-            });
-        }
-    }
 }
 
 function setInitialValueToSlots() {
@@ -243,7 +220,6 @@ watch(selectedCategoryId, () => {
 watch(selectedSubjectId, () => {
     setInitialValueToSlots();
     validateCategoryAndSubject();
-    getTemplateSlots();
 });
 
 onMounted(() => {

@@ -1,12 +1,5 @@
-import {
-    BadRequestException,
-    Injectable,
-    NotFoundException,
-} from "@nestjs/common";
-import {
-    parseDateForCustomer,
-    parseStartTimeAndEndTimeForCustomer,
-} from "../utils/utils";
+import { BadRequestException, Injectable, NotFoundException } from "@nestjs/common";
+import { parseDateForCustomer, parseStartTimeAndEndTimeForCustomer } from "../utils/utils";
 import { SlotsServiceDb } from "src/db/slots/slots.service";
 import { UserServiceDb } from "src/db/user/user.service";
 

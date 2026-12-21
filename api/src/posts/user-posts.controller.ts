@@ -15,7 +15,7 @@ import { PostsService } from "./service/posts.service";
 import { AuthGuard } from "src/user/auth/auth.guard";
 import { User } from "src/user/auth/decorators/user.decorator";
 import type { UserDomainInterface } from "src/db/user/interfaces/user.interfaces";
-import { GetPostsDto } from "./dto/get-posts.dto";
+import { GetUserPostsDto } from "./dto/get-user-posts.dto";
 import { UpdatePostDto } from "./dto/update-post.dto";
 
 @Controller("user/posts")
@@ -32,8 +32,8 @@ export class UserPostsController {
 
     @UseGuards(AuthGuard)
     @Get()
-    async getPosts(@Query() query: GetPostsDto, @User() user: UserDomainInterface) {
-        return await this.postService.getPosts({
+    async getPosts(@Query() query: GetUserPostsDto, @User() user: UserDomainInterface) {
+        return await this.postService.getUserPosts({
             take: query.take,
             page: query.page,
             userId: user.id,
@@ -59,9 +59,13 @@ export class UserPostsController {
 
     @UseGuards(AuthGuard)
     @Put(":id")
-    async updatePost(@Body() body: UpdatePostDto, @User() user: UserDomainInterface, @Param("id", new ParseIntPipe()) id: number) {
-      await this.postService.updatePost(id, user.id, body);
+    async updatePost(
+        @Body() body: UpdatePostDto,
+        @User() user: UserDomainInterface,
+        @Param("id", new ParseIntPipe()) id: number,
+    ) {
+        await this.postService.updatePost(id, user.id, body);
 
-      return;
+        return;
     }
 }

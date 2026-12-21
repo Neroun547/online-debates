@@ -9,7 +9,7 @@
                     class="flex items-center"
                 >
                     <UIcon name="lucide:list" class="block mr-2" />
-                    <div class="text-left w-full">{{ $t("sideNav.categories") }}</div>
+                    <div class="text-left w-full">{{ $t("sideNav.homeFeed") }}</div>
                 </ULink>
             </div>
             <div class="block m-auto mt-5">

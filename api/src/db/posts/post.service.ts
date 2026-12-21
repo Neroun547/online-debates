@@ -1,4 +1,4 @@
-import { ConflictException, Injectable, NotFoundException } from "@nestjs/common";
+import { Injectable, NotFoundException } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
 import { EntityManager, In, Repository } from "typeorm";
 import { Post } from "./post.entity";
@@ -6,7 +6,6 @@ import {
     CreatePostWithSlotsInterface,
     PostDomainInterface,
     PostInterface,
-    PostSlotTimeRange,
 } from "./interfaces/post.interfaces";
 import { PostMapper } from "./post.mapper";
 import { User } from "../user/user.entity";
@@ -14,10 +13,7 @@ import { Slots } from "../slots/slots.entity";
 import { SlotsMapper } from "../slots/slots.mapper";
 import { SlotsTemplatesMapper } from "../slots-templates/slots-templates.mapper";
 import { UpdatePostWithSlotsInterface } from "./interfaces/post.interfaces";
-import { SlotsSchedule } from "src/slots/slots.schedule";
 import { SlotsTemplates } from "../slots-templates/slots-templates.entity";
-import { Sessions } from "../sessions/sessions.entity";
-import { single } from "rxjs";
 
 @Injectable()
 export class PostsServiceDb {
@@ -121,7 +117,7 @@ export class PostsServiceDb {
 
     async updateWithSlots(data: UpdatePostWithSlotsInterface) {
         const { post, templates, singleSlots } = data;
-        this.em.transaction("READ COMMITTED", async (tx) => {
+        return this.em.transaction("READ COMMITTED", async (tx) => {
             const userInDb = await tx
                 .createQueryBuilder(User, "user")
                 .setLock("pessimistic_write")
@@ -133,8 +129,16 @@ export class PostsServiceDb {
             }
             const slotModels: Array<Slots> = [];
 
-            await tx.update(Post, { id: post.id }, { subjectId: post.subjectId, categoryId: post.categoryId, description: post.description });
-            
+            await tx.update(
+                Post,
+                { id: post.id },
+                {
+                    subjectId: post.subjectId,
+                    categoryId: post.categoryId,
+                    description: post.description,
+                },
+            );
+
             for (const slot of singleSlots) {
                 slotModels.push(
                     SlotsMapper.toSave({
@@ -176,9 +180,10 @@ export class PostsServiceDb {
                 }
             }
             // Delete old slot before save
-            const slotsIds = await tx.sql`SELECT slots.id FROM slots slots LEFT JOIN sessions ON sessions.id=slots.id WHERE slots.postId=${post.id} AND sessions.id IS NULL;`;
+            const slotsIds: Array<{ id: number }> =
+                await tx.sql`SELECT slots.id FROM slots slots LEFT JOIN sessions ON sessions.id=slots.id WHERE slots.postId=${post.id} AND sessions.id IS NULL;`;
 
-            await tx.delete(Slots, { id: In(slotsIds.map(item => item.id)) } );
+            await tx.delete(Slots, { id: In(slotsIds.map((item) => item.id)) });
             await tx.insert(Slots, slotModels);
         });
     }
@@ -200,52 +205,18 @@ export class PostsServiceDb {
             ...parsedFilters,
             take: filters.take,
             skip: (filters.page - 1) * filters.take,
-            relations: { category: true, subject: true },
+            relations: { category: true, subject: true, user: true },
         });
 
         return data.map((item) => PostMapper.toDomain(item));
     }
 
-    async count(filters: { userId?: number }): Promise<number> {
+    async count(filters?: { userId?: number }): Promise<number> {
         const parsedFilters: any = {};
 
-        if (filters.userId) {
+        if (filters && filters.userId) {
             parsedFilters.userId = filters.userId;
         }
         return await this.repository.count({ where: { ...parsedFilters } });
-    }
-
-    // Existing slots of the user that may overlap the given ranges, as UTC strings.
-    private async findUserSlotRanges(
-        tx: EntityManager,
-        userId: number,
-        ranges: PostSlotTimeRange[],
-    ): Promise<PostSlotTimeRange[]> {
-        if (!ranges.length) {
-            return [];
-        }
-        const from = ranges.reduce(
-            (min, range) => (range.startTime < min ? range.startTime : min),
-            ranges[0].startTime,
-        );
-        const to = ranges.reduce(
-            (max, range) => (range.endTime > max ? range.endTime : max),
-            ranges[0].endTime,
-        );
-
-        return await tx
-            .createQueryBuilder(Slots, "slot")
-            .select("DATE_FORMAT(slot.startTime, '%Y-%m-%d %H:%i:%s')", "startTime")
-            .addSelect("DATE_FORMAT(slot.endTime, '%Y-%m-%d %H:%i:%s')", "endTime")
-            .where("slot.userId = :userId", { userId })
-            .andWhere("slot.startTime <= :to AND slot.endTime >= :from", { from, to })
-            .getRawMany<PostSlotTimeRange>();
-    }
-
-    // Ranges are "yyyy-MM-dd HH:mm:ss" strings, so string comparison is chronological.
-    private hasConflict(occupied: PostSlotTimeRange[], range: PostSlotTimeRange): boolean {
-        return occupied.some(
-            (item) => item.startTime <= range.endTime && item.endTime >= range.startTime,
-        );
     }
 }

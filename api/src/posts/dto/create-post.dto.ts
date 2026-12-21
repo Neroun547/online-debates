@@ -8,7 +8,7 @@ import {
     ValidateNested,
 } from "class-validator";
 import { Type } from "class-transformer";
-import { SlotItemInTemplateDto } from "src/slots/dto/create-slots-template.dto";
+import { SlotItemInTemplateDto } from "./slot-item-template.dto";
 import { CreateSingleSlotDto } from "./create-single-slot.dto";
 
 export class CreatePostDto {

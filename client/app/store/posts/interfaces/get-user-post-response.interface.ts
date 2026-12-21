@@ -6,7 +6,7 @@ import type {
 } from "./create-post-request.interface";
 
 // GET /user/posts/:id
-export interface GetPostResponseInterface {
+export interface GetUserPostResponseInterface {
     id: number;
     description: string;
     categoryId: number;

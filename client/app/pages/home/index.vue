@@ -11,23 +11,19 @@
                 {{ $t("categories.createTopicDescription") }}
             </p>
         </div>
-        <BaseList :items="categories" />
-        <LoadMoreButton
-            v-if="isLoadMoreButtonShow"
-            :is-loading="isLoadMoreButtonLoading"
-            class="m-auto block mt-15 max-sm:text-xs"
-            @load-more="incrementPage"
-        />
+        <MainCategoriesList :categories="categories" class="mt-10" />
+        <PostsList />
     </div>
 </template>
 
 <script setup lang="ts">
 import { userAuthGuard } from "~/guards/user-auth.guard";
 import { useCategoriesStore } from "~/store/categories/categories.store";
-import LoadMoreButton from "~/components/LoadMoreButton.vue";
 import { useAppStore } from "~/store/app-store";
 import type { ListItem } from "~/components/BaseList.vue";
 import type { CategoryItem } from "~/store/categories/interfaces/get-categories-response.interface";
+import MainCategoriesList from "~/components/categories/MainCategoriesList.vue";
+import PostsList from "~/components/posts/PostsList.vue";
 
 const appStore = useAppStore();
 const categoriesStore = useCategoriesStore();
@@ -70,10 +66,6 @@ function getCategoryItemTranslate(category: CategoryItem) {
         return category.translateNameRu;
     }
     return category.name;
-}
-
-function incrementPage() {
-    page.value += 1;
 }
 
 watch(page, () => {

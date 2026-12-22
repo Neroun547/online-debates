@@ -8,13 +8,17 @@
                     <UIcon name="i-lucide-file-text" class="size-5" />
                 </span>
                 <div class="flex flex-col">
-                    <div>{{ $t("common.category") }}: {{ props.post.category.name }}</div>
-                    <div>{{ $t("common.subject") }}: {{ props.post.subject.name }}</div>
+                    <div>
+                        {{ $t("common.category") }}:
+                        <span v-if="props.post.categoryEmoji">{{ props.post.categoryEmoji }}</span>
+                        {{ props.post.categoryName }}
+                    </div>
+                    <div>{{ $t("common.subject") }}: {{ props.post.subjectName }}</div>
                     <p
-                        v-if="props.post.description"
+                        v-if="props.post.postDescription"
                         class="min-w-0 whitespace-pre-line break-words text-sm text-highlighted max-sm:text-xs mt-5"
                     >
-                        {{ props.post.description }}
+                        {{ props.post.postDescription }}
                     </p>
                     <p v-else class="text-sm italic text-muted max-sm:text-xs">
                         {{ $t("myPosts.noDescription") }}
@@ -24,7 +28,7 @@
 
             <div class="flex shrink-0 gap-2">
                 <UTooltip :text="$t('myPosts.edit')">
-                    <ULink :to="'/user/posts/' + props.post.id">
+                    <ULink :to="'/user/posts/' + props.post.postId">
                         <UButton
                             icon="i-lucide-pencil"
                             color="neutral"
@@ -52,15 +56,15 @@
 </template>
 
 <script setup lang="ts">
-import type { GetPostsResponseItemInterface } from "~/store/posts/interfaces/get-user-posts-response-item.interface";
+import type { GetPostsResponseItem } from "~/store/posts/interfaces/get-posts-response.interface";
 
 interface Props {
-    post: GetPostsResponseItemInterface;
+    post: GetPostsResponseItem;
 }
 
 const props = defineProps<Props>();
 
 const emit = defineEmits<{
-    "delete-post": [post: GetPostsResponseItemInterface];
+    "delete-post": [post: GetPostsResponseItem];
 }>();
 </script>

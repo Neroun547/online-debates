@@ -1,16 +1,18 @@
-import { CategoryDomainInterface } from "src/db/category/interfaces/category.interfaces";
-import { SubjectDomainInterface } from "src/db/subjects/interfaces/subject.interfaces";
-import { UserDomainInterface } from "src/db/user/interfaces/user.interfaces";
+import { UserStatus } from "src/db/user/user.entity";
 
 export interface GetPostsResponseItem {
-    id: number;
-    description: string;
+    postId: number;
+    postDescription: string;
     userId: number;
+    userStatus: UserStatus;
+    userAvatarFilename: string | null;
     subjectId: number;
+    subjectName: string;
     categoryId: number;
-    subject?: SubjectDomainInterface;
-    category?: CategoryDomainInterface;
-    user?: UserDomainInterface;
+    categoryName: string;
+    categoryEmoji: null | string;
+    likesCount: number;
+    isUserLiked?: boolean;
 }
 
 export interface GetPostsResponseInterface {

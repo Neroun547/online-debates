@@ -13,6 +13,7 @@ import { Messages } from "./messages/messages.entity";
 import { Support } from "./support/support.entity";
 import { CategoriesTranslates } from "./translates/categories/categories-translates.entity";
 import { Post } from "./posts/post.entity";
+import { PostLike } from "./posts-likes/post-like.entity";
 
 dotenv.config();
 
@@ -38,6 +39,7 @@ export default new DataSource({
         Support,
         CategoriesTranslates,
         Post,
+        PostLike,
     ],
     migrations: [join(process.cwd(), "src/db/migrations/*{.ts,.js}")],
     migrationsTableName: "migrations",

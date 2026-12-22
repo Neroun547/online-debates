@@ -7,7 +7,7 @@
         <div v-if="posts.length" class="mt-10 grid gap-4">
             <MyPost
                 v-for="post in posts"
-                :key="post.id"
+                :key="post.postId"
                 :post="post"
                 @delete-post="openDeletePostModal"
                 @edit-post="openEditPostPage"
@@ -31,7 +31,7 @@
             :description="$t('myPosts.deletePostModal.description')"
             :content="
                 $t('myPosts.deletePostModal.content', {
-                    subject: postToDelete?.subject.name,
+                    subject: postToDelete?.subjectName,
                 })
             "
             :confirm-button-text="$t('myPosts.deletePostModal.confirmButtonText')"
@@ -43,14 +43,14 @@
 <script setup lang="ts">
 import { useAppStore } from "~/store/app-store";
 import { usePostsStore } from "~/store/posts/posts.store";
-import type { GetPostsResponseItemInterface } from "~/store/posts/interfaces/get-user-posts-response-item.interface";
+import type { GetPostsResponseItem } from "~/store/posts/interfaces/get-posts-response.interface";
 import MyPost from "~/components/posts/MyPost.vue";
 import LoadMoreButton from "~/components/LoadMoreButton.vue";
 import BaseDeleteModal from "~/components/BaseDeleteModal.vue";
 
 const postsStore = usePostsStore();
 const appStore = useAppStore();
-const posts = ref<GetPostsResponseItemInterface[]>([]);
+const posts = ref<GetPostsResponseItem[]>([]);
 
 const isLoadMoreAvailable = ref<boolean>(false);
 const isLoadMoreButtonLoading = ref<boolean>(false);
@@ -58,7 +58,7 @@ const isPostsLoading = ref<boolean>(true);
 
 const isDeletePostModalOpen = ref<boolean>(false);
 const isDeletePostLoading = ref<boolean>(false);
-const postToDelete = ref<GetPostsResponseItemInterface>();
+const postToDelete = ref<GetPostsResponseItem>();
 
 const toast = useToast();
 const { t } = useI18n();
@@ -66,11 +66,11 @@ const { t } = useI18n();
 const take = ref(20);
 const page = ref(1);
 
-function openEditPostPage(post: GetPostsResponseItemInterface) {
-    navigateTo(`/user/posts/${post.id}`);
+function openEditPostPage(post: GetPostsResponseItem) {
+    navigateTo(`/user/posts/${post.postId}`);
 }
 
-function openDeletePostModal(post: GetPostsResponseItemInterface) {
+function openDeletePostModal(post: GetPostsResponseItem) {
     postToDelete.value = post;
     isDeletePostModalOpen.value = true;
 }
@@ -94,8 +94,8 @@ async function confirmDeletePost() {
     }
 }
 
-async function deletePost(post: GetPostsResponseItemInterface): Promise<boolean> {
-    const isDeleted = await postsStore.deletePost(post.id);
+async function deletePost(post: GetPostsResponseItem): Promise<boolean> {
+    const isDeleted = await postsStore.deletePost(post.postId);
 
     if (postsStore.isError) {
         toast.add({
@@ -113,7 +113,7 @@ async function deletePost(post: GetPostsResponseItemInterface): Promise<boolean>
         return false;
     }
 
-    posts.value = posts.value.filter((item) => item.id !== post.id);
+    posts.value = posts.value.filter((item) => item.postId !== post.postId);
 
     take.value = take.value - 1;
 

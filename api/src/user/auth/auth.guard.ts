@@ -1,10 +1,9 @@
 import { CanActivate, ExecutionContext, Injectable, UnauthorizedException } from "@nestjs/common";
-import { ConfigService } from "@nestjs/config";
-import { JwtService } from "@nestjs/jwt";
 import { UserDomainInterface } from "src/db/user/interfaces/user.interfaces";
 import { Request } from "express";
+import { extractUserFromJwt } from "./utils/extract-user-from-jwt.util";
 
-interface UserRequest extends Request {
+export interface UserRequest extends Request {
     user?: UserDomainInterface;
 }
 
@@ -14,36 +13,21 @@ export interface AuthUserRequest extends Request {
 
 @Injectable()
 export class AuthGuard implements CanActivate {
-    constructor(
-        private jwtService: JwtService,
-        private configService: ConfigService,
-    ) {}
+    constructor() {}
 
     async canActivate(context: ExecutionContext): Promise<boolean> {
         try {
             const request: UserRequest = context.switchToHttp().getRequest();
-            const token = this.extractTokenFromRequest(request);
 
-            if (!token) {
+            const user = await extractUserFromJwt(request);
+
+            if (!user) {
                 throw new UnauthorizedException();
             }
-            const jwtSecret = this.configService.getOrThrow("USER_AUTH_JWT_SECRET");
-
-            const user = await this.jwtService.verifyAsync(token, {
-                secret: jwtSecret,
-            });
-
             request.user = user;
         } catch {
             throw new UnauthorizedException();
         }
         return true;
-    }
-
-    private extractTokenFromRequest(request: Request): string | null {
-        if (!request.headers.authorization) {
-            return null;
-        }
-        return request.headers.authorization.replace("Bearer ", "");
     }
 }

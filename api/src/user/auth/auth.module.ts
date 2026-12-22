@@ -7,10 +7,6 @@ import { UserModuleDb } from "src/db/user/user.module";
 @Module({
     imports: [
         JwtModule.register({
-            signOptions: {
-                //@ts-expect-error: String type is ok
-                expiresIn: String(process.env.USER_AUTH_JWT_EXPIRES_IN),
-            },
             global: true,
         }),
         UserModuleDb,

@@ -1,16 +1,20 @@
-import type { SubjectItem } from "~/store/categories/interfaces/get-subjects-response.interface";
-import type { CategoryItem } from "~/store/categories/interfaces/get-categories-response.interface";
-import type { UserInterface } from "~/store/user/interfaces/user-response.interface";
+import type { UserStatus } from "~/store/user/interfaces/user-response.interface";
 
+// Item of GET /posts and GET /user/posts.
 export interface GetPostsResponseItem {
-    id: number;
-    description: string;
+    postId: number;
+    postDescription: string;
     userId: number;
+    userStatus: UserStatus;
+    userAvatarFilename: string | null;
     subjectId: number;
+    subjectName: string;
     categoryId: number;
-    subject: SubjectItem;
-    category: CategoryItem;
-    user: UserInterface;
+    categoryName: string;
+    categoryEmoji: null | string;
+    // Returned by the API as a string (COUNT from the database).
+    likesCount: number;
+    isUserLiked?: boolean;
 }
 
 export interface GetPostsResponseInterface {

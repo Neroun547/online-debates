@@ -2,11 +2,13 @@ import { useApiFetch } from "~/libs/useApiFetch";
 import type { BaseStoreInterface } from "../base-store.interface";
 import type { CreatePostRequestInterface } from "./interfaces/create-post-request.interface";
 import type { GetUserPostsRequestInterface } from "./interfaces/get-user-posts-request.interface";
-import type { GetUserPostsResponseItemInterface } from "./interfaces/get-user-posts-response-item.interface";
 import type { GetUserPostResponseInterface } from "./interfaces/get-user-post-response.interface";
 import type { UpdatePostRequestInterface } from "./interfaces/update-post-request.interface";
 import type { GetPostsRequestInterface } from "./interfaces/get-posts-request.interface";
-import type { GetPostsResponseInterface } from "./interfaces/get-posts-response.interface";
+import type {
+    GetPostsResponseInterface,
+    GetPostsResponseItem,
+} from "./interfaces/get-posts-response.interface";
 
 export const usePostsStore = defineStore("posts", {
     state: (): BaseStoreInterface => ({
@@ -37,14 +39,13 @@ export const usePostsStore = defineStore("posts", {
         async getUserPosts(
             filters: GetUserPostsRequestInterface,
         ): Promise<
-            | { data: Array<GetUserPostsResponseItemInterface>; isLoadMoreAvailable: boolean }
-            | undefined
+            { data: Array<GetPostsResponseItem>; isLoadMoreAvailable: boolean } | undefined
         > {
             try {
                 this.clearError();
 
                 return await useApiFetch<{
-                    data: Array<GetUserPostsResponseItemInterface>;
+                    data: Array<GetPostsResponseItem>;
                     isLoadMoreAvailable: boolean;
                 }>(`/user/posts?page=${filters.page}&take=${filters.take}`, { method: "GET" });
             } catch (error: any) {
@@ -118,6 +119,24 @@ export const usePostsStore = defineStore("posts", {
                 this.setError(error.response?._data?.message);
             }
             return isDeleted && !this.isError;
+        },
+        async createLike(postId: number) {
+            try {
+                this.clearError();
+
+                await useApiFetch("/post/" + postId + "/like", { method: "POST" });
+            } catch (error: any) {
+                this.setError(error);
+            }
+        },
+        async removeLike(postId: number) {
+            try {
+                this.clearError();
+
+                await useApiFetch("/post/" + postId + "/like", { method: "DELETE" });
+            } catch (error: any) {
+                this.setError(error);
+            }
         },
         clearError() {
             this.isError = false;

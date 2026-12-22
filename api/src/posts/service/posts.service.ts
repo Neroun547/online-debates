@@ -17,7 +17,11 @@ import type { GetPostForEditResponseInterface } from "../dto/get-post-for-edit-r
 import { SlotsServiceDb } from "src/db/slots/slots.service";
 import { SlotsTemplatesServiceDb } from "src/db/slots-templates/slots-templates.service";
 import { UpdatePostDto } from "../dto/update-post.dto";
-import type { GetPostsResponseInterface } from "../dto/get-posts-response.dto";
+import type {
+    GetPostsResponseInterface,
+    GetPostsResponseItem,
+} from "../dto/get-posts-response.dto";
+import { PostLikeServiceDb } from "src/db/posts-likes/post-like.service";
 
 const SLOTS_GENERATION_MONTHS = 3;
 const MIN_SLOT_DURATION_SECONDS = 600; // 10 minutes
@@ -32,6 +36,7 @@ export class PostsService {
         private userServiceDb: UserServiceDb,
         private slotsServiceDb: SlotsServiceDb,
         private slotsTemplateServiceDb: SlotsTemplatesServiceDb,
+        private postLikeServiceDb: PostLikeServiceDb,
     ) {}
 
     /*
@@ -89,7 +94,7 @@ export class PostsService {
     }
 
     async getUserPosts(filters: { page: number; take: number; userId: number }): Promise<{
-        data: Array<PostDomainInterface>;
+        data: Array<GetPostsResponseItem>;
         isLoadMoreAvailable: boolean;
     }> {
         const posts = await this.postServiceDb.getPosts(filters);
@@ -179,7 +184,10 @@ export class PostsService {
         await this.postServiceDb.updateWithSlots(postData);
     }
 
-    async getPosts(filters: { page: number; take: number }): Promise<GetPostsResponseInterface> {
+    async getPosts(
+        filters: { page: number; take: number },
+        userId?: number,
+    ): Promise<GetPostsResponseInterface> {
         const data = await this.postServiceDb.getPosts({
             page: filters.page,
             take: filters.take,
@@ -190,7 +198,19 @@ export class PostsService {
             currentPage: filters.page,
             take: filters.take,
             total: total,
-            items: data,
+            items: userId
+                ? await Promise.all(
+                      data.map(async (item) => ({
+                          ...item,
+                          isUserLiked: userId
+                              ? await this.postLikeServiceDb.existsByUserIdAndPostId(
+                                    userId,
+                                    item.postId,
+                                )
+                              : false,
+                      })),
+                  )
+                : data,
         };
     }
 

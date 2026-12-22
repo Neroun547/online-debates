@@ -8,7 +8,7 @@ import {
     PostInterface,
 } from "./interfaces/post.interfaces";
 import { PostMapper } from "./post.mapper";
-import { User } from "../user/user.entity";
+import { User, UserStatus } from "../user/user.entity";
 import { Slots } from "../slots/slots.entity";
 import { SlotsMapper } from "../slots/slots.mapper";
 import { SlotsTemplatesMapper } from "../slots-templates/slots-templates.mapper";
@@ -188,11 +188,21 @@ export class PostsServiceDb {
         });
     }
 
-    async getPosts(filters: {
-        take: number;
-        page: number;
-        userId?: number;
-    }): Promise<Array<PostDomainInterface>> {
+    async getPosts(filters: { take: number; page: number; userId?: number }): Promise<
+        Array<{
+            postId: number;
+            postDescription: string;
+            userId: number;
+            userStatus: UserStatus;
+            userAvatarFilename: string | null;
+            subjectId: number;
+            subjectName: string;
+            categoryId: number;
+            categoryName: string;
+            categoryEmoji: null | string;
+            likesCount: number;
+        }>
+    > {
         const parsedFilters: any = {
             take: filters.take,
             page: filters.page,
@@ -201,14 +211,27 @@ export class PostsServiceDb {
         if (typeof filters.userId) {
             parsedFilters.userId = filters.userId;
         }
-        const data = await this.repository.find({
-            ...parsedFilters,
-            take: filters.take,
-            skip: (filters.page - 1) * filters.take,
-            relations: { category: true, subject: true, user: true },
-        });
+        const data = await this.repository.sql`SELECT 
+          posts.id as 'postId', 
+          posts.description as 'postDescription',
+          users.id as 'userId',
+          users.status as 'userStatus',
+          users.avatarFilename as 'userAvatarFilename',
+          subjects.id as 'subjectId',
+          subjects.name as 'subjectName',
+          categories.id as 'categoryId',
+          categories.name as 'categoryName',
+          categories.emoji as 'categoryEmoji',   
+          (SELECT COUNT(posts_likes.id) FROM posts_likes WHERE posts_likes.postId=posts.id) as likesCount FROM posts 
+          LEFT JOIN users ON users.id=posts.userId 
+          LEFT JOIN subjects ON subjects.id=posts.subjectId 
+          LEFT JOIN categories ON categories.id=posts.categoryId 
+          LEFT JOIN posts_likes ON posts_likes.postId=posts.id;`;
 
-        return data.map((item) => PostMapper.toDomain(item));
+        if (!data) {
+            return [];
+        }
+        return data.map((item) => ({ ...item, likesCount: Number(item.likesCount) }));
     }
 
     async count(filters?: { userId?: number }): Promise<number> {

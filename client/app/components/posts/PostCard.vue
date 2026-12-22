@@ -18,28 +18,35 @@
                     size="3xl"
                     color="primary"
                     class="size-18 shadow ring-4 ring-primary/10"
-                    :src="getAvatarFilenamePath(props.item.user.avatarFilename)"
+                    :src="getAvatarFilenamePath(props.item.userAvatarFilename)"
                 />
             </div>
             <div class="ml-10 text-sm">
-                <p class="mt-5">{{ props.item.description }}</p>
+                <p class="text-muted">
+                    <span v-if="props.item.categoryEmoji">{{ props.item.categoryEmoji }}</span>
+                    {{ props.item.categoryName }} · {{ props.item.subjectName }}
+                </p>
+                <p class="mt-5 whitespace-pre-line break-words">{{ props.item.postDescription }}</p>
             </div>
         </div>
         <div class="ml-auto block w-max">
             <UButton
                 icon="lucide:message-circle"
-                class="bg-transparent text-black hover:bg-transparent mr-5 cursor-pointer"
+                class="bg-transparent text-black hover:bg-transparent mr-5 cursor-pointer active:bg-transparent"
             />
             <UButton
                 icon="lucide:thumbs-up"
-                class="bg-transparent text-black hover:bg-transparent mr-5 cursor-pointer"
-            />
+                :class="props.item.isUserLiked ? 'bg-transparent text-primary hover:bg-transparent mr-5 cursor-pointer active:bg-transparent' : 'bg-transparent text-black hover:bg-transparent mr-5 cursor-pointer active:bg-transparent'"
+                @click="props.item.isUserLiked ? removeLike() : createLike()"
+            >
+                {{ props.item.likesCount }}
+            </UButton>
             <UButton
                 v-if="!isCustomerAndAuthorTheSame"
                 variant="soft"
                 icon="lucide:calendar-plus"
                 class="cursor-pointer justify-center"
-                @click="openBookSessionModal(props.item.user, props.item.subjectId)"
+                @click="openBookSessionModal({ id: props.item.userId }, props.item.subjectId)"
             >
                 {{ $t("subjects.bookSession") }}
             </UButton>
@@ -52,12 +59,15 @@ import type { GetPostsResponseItem } from "~/store/posts/interfaces/get-posts-re
 import BookSessionModal from "~/components/subjects/BookSessionModal.vue";
 import { useBookSession } from "~/composables/book-session.composable";
 import { useUserStore } from "~/store/user/user.store";
+import { usePostsStore } from "~/store/posts/posts.store";
 
 interface Props {
     item: GetPostsResponseItem;
 }
 const props = defineProps<Props>();
+const emits = defineEmits(["like-switch"])
 
+const postStore = usePostsStore();
 const userStore = useUserStore();
 
 const calendarState = ref({
@@ -82,4 +92,16 @@ const {
 });
 
 const isCustomerAndAuthorTheSame = computed(() => props.item.userId === userStore.userId);
+
+async function createLike() {
+    await postStore.createLike(props.item.postId);
+
+    emits("like-switch", props.item.postId)
+}
+
+async function removeLike() {
+    await postStore.removeLike(props.item.postId);
+
+    emits("like-switch", props.item.postId)
+}
 </script>

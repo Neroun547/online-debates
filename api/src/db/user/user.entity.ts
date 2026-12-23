@@ -5,6 +5,7 @@ import { SlotsLock } from "../slots-lock/slots-lock.entity";
 import { Messages } from "../messages/messages.entity";
 import { Post } from "../posts/post.entity";
 import { PostLike } from "../posts-likes/post-like.entity";
+import { PostComment } from "../posts/comment/post-comment.entity";
 
 export enum UserStatus {
     ONLINE = "online",
@@ -75,5 +76,8 @@ export class User {
     posts?: Post[];
 
     @OneToMany(() => PostLike, (postLike: PostLike) => postLike.user)
-    postsLikes: PostLike[];
+    postsLikes?: PostLike[];
+
+    @OneToMany(() => PostComment, (postComment) => postComment.user)
+    postsComments?: PostComment[];
 }

@@ -1,6 +1,7 @@
 import { CategoryDomainInterface } from "src/db/category/interfaces/category.interfaces";
 import { SubjectDomainInterface } from "src/db/subjects/interfaces/subject.interfaces";
 import { UserDomainInterface } from "src/db/user/interfaces/user.interfaces";
+import { PostCommentDomainInterface } from "../comment/interfaces/post-comment.interfaces";
 
 export interface PostInterface {
     id?: number;
@@ -19,6 +20,7 @@ export interface PostDomainInterface {
     user?: UserDomainInterface;
     subject?: SubjectDomainInterface;
     category?: CategoryDomainInterface;
+    postsComments?: PostCommentDomainInterface[];
 }
 
 // Slot time range in UTC, "yyyy-MM-dd HH:mm:ss".

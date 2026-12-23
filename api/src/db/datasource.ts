@@ -14,6 +14,7 @@ import { Support } from "./support/support.entity";
 import { CategoriesTranslates } from "./translates/categories/categories-translates.entity";
 import { Post } from "./posts/post.entity";
 import { PostLike } from "./posts-likes/post-like.entity";
+import { PostComment } from "./posts/comment/post-comment.entity";
 
 dotenv.config();
 
@@ -40,6 +41,7 @@ export default new DataSource({
         CategoriesTranslates,
         Post,
         PostLike,
+        PostComment,
     ],
     migrations: [join(process.cwd(), "src/db/migrations/*{.ts,.js}")],
     migrationsTableName: "migrations",

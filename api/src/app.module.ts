@@ -27,6 +27,7 @@ import { CategoriesTranslates } from "./db/translates/categories/categories-tran
 import { Post } from "./db/posts/post.entity";
 import { PostsModule } from "./posts/posts.module";
 import { PostLike } from "./db/posts-likes/post-like.entity";
+import { PostComment } from "./db/posts/comment/post-comment.entity";
 
 @Module({
     imports: [
@@ -55,6 +56,7 @@ import { PostLike } from "./db/posts-likes/post-like.entity";
                 CategoriesTranslates,
                 Post,
                 PostLike,
+                PostComment,
             ],
             type: "mariadb",
         }),

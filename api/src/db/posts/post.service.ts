@@ -226,7 +226,7 @@ export class PostsServiceDb {
           LEFT JOIN users ON users.id=posts.userId 
           LEFT JOIN subjects ON subjects.id=posts.subjectId 
           LEFT JOIN categories ON categories.id=posts.categoryId 
-          LEFT JOIN posts_likes ON posts_likes.postId=posts.id;`;
+          LEFT JOIN posts_likes ON posts_likes.postId=posts.id LIMIT ${filters.take} OFFSET ${(filters.page - 1) * filters.take};`;
 
         if (!data) {
             return [];
